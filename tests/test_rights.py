@@ -1,0 +1,85 @@
+"""python3 -m unittest discover tests   (from the repo root)"""
+
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+from rights import (Facts, classify, death_year, scan_ok, PD_BOTH, UK_PROTECTED, US_PROTECTED,  # noqa: E402
+                    UNKNOWN)
+
+Y = 2026
+
+
+class DeathYear(unittest.TestCase):
+    def test_parses(self):
+        self.assertEqual(death_year("1857–1914"), 1914)
+        self.assertEqual(death_year("c. 1760–c. 1849"), 1849)
+        self.assertEqual(death_year("1760-1849"), 1849)
+        self.assertIsNone(death_year("1906–"))
+        self.assertIsNone(death_year(""))
+        self.assertIsNone(death_year(None))
+
+
+class Classify(unittest.TestCase):
+    def check(self, facts, status, free_from=None):
+        v = classify(facts, Y)
+        self.assertEqual(v.status, status, v.reason)
+        if free_from is not None:
+            self.assertEqual(v.free_from, free_from)
+
+    # the four cases in plan §3.2
+    def test_golden_age(self):            # Rackham's pre-1931 books
+        self.check(Facts(1939, 1905, "GB", "GB"), PD_BOTH)
+
+    def test_parrish(self):               # American, published in the US before 1931, died 1966
+        self.check(Facts(1966, 1925, "US", "US"), PD_BOTH)
+
+    def test_nielsen(self):               # Danish, published in London, died 1957
+        self.check(Facts(1957, 1925, "DK", "GB"), UK_PROTECTED, 2028)
+
+    def test_late_rackham(self):          # Rackham's 1935 Poe: URAA
+        self.check(Facts(1939, 1935, "GB", "GB"), US_PROTECTED, 2031)
+
+    def test_uk_artist_us_first_published_isnt_freed(self):
+        self.check(Facts(1966, 1925, "GB", "US"), UK_PROTECTED, 2037)
+
+    def test_unknown_year_assumes_death_year(self):
+        self.check(Facts(1914, None, "NO", "NO"), PD_BOTH)       # Kittelsen
+        self.check(Facts(1945, None, "DE", "DE"), US_PROTECTED)  # Kley, undated
+
+    def test_no_dates(self):
+        self.check(Facts(None, 1890, "JP", "JP"), UNKNOWN)
+        self.check(Facts(None, 1820, "JP", "JP"), PD_BOTH)       # old enough
+        self.check(Facts(None, None, None, None), UNKNOWN)
+
+    def test_missing_nationality_when_it_matters(self):
+        self.check(Facts(1966, 1925, None, "US"), UNKNOWN)
+
+    def test_build_year_releases_work(self):
+        f = Facts(1956, 1920, "GB", "GB")
+        self.assertEqual(classify(f, 2026).status, UK_PROTECTED)
+        self.assertEqual(classify(f, 2027).status, PD_BOTH)
+        g = Facts(1900, 1931, "GB", "GB")
+        self.assertEqual(classify(g, 2026).status, US_PROTECTED)
+        self.assertEqual(classify(g, 2027).status, PD_BOTH)
+
+
+class Scan(unittest.TestCase):
+    def test_free(self):
+        for lic in ("Public domain", "Public Domain Mark (Rijksmuseum)", "CC0 (The Met Open Access)",
+                    "No restrictions (scan: Internet Archive Book Images)"):
+            self.assertEqual(scan_ok(lic, None).status, "ok", lic)
+
+    def test_held(self):
+        self.assertEqual(scan_ok("CC BY-SA 3.0 (scan: Codex)", "free").status, "held")
+        self.assertEqual(scan_ok("Some other licence", "free").status, "held")
+        self.assertEqual(scan_ok("", "bought").status, "held")
+        self.assertEqual(scan_ok(None, None).status, "held")
+        self.assertEqual(scan_ok("", "free").status, "ok")
+        self.assertEqual(scan_ok("", "seller-allows").status, "ok")
+        self.assertEqual(scan_ok("CC BY 4.0", "seller-allows").status, "held")
+
+
+if __name__ == "__main__":
+    unittest.main()

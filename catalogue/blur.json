@@ -1,0 +1,221 @@
+{
+ "_about": "Pictures blurred by eye (plan §9.3) because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Keyed by apelles key (C + image id). Blurring covers every copy of the picture.",
+ "images": [
+  {
+   "key": "C1034000201",
+   "collection": "gallen-kallela",
+   "title": "Conceptio Artis",
+   "why": "a nude man seen from behind"
+  },
+  {
+   "key": "C1035000079",
+   "collection": "hugo-simberg",
+   "title": "Garland Bearer ; Boy Carrying the Garland of Life",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000110",
+   "collection": "hugo-simberg",
+   "title": "Köynnöksenkantajat II",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000124",
+   "collection": "hugo-simberg",
+   "title": "Portrait of Viktor Malmberg",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000140",
+   "collection": "hugo-simberg",
+   "title": "Köynnöstä olkapäällään kantava poika, luonnos Tampereen tuomiokirkon lehterimaalauksia varten",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000152",
+   "collection": "hugo-simberg",
+   "title": "Köynnöksenkantajat. Varhainen luonnos Tampereen tuomiokirkon (Johanneksen kirkko) lehterikaiteeen maalauksiin",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000170",
+   "collection": "hugo-simberg",
+   "title": "Ruusunpoimija",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000182",
+   "collection": "hugo-simberg",
+   "title": "Boy Carrying the Garland of Life",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000204",
+   "collection": "hugo-simberg",
+   "title": "Adam and Eve",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000207",
+   "collection": "hugo-simberg",
+   "title": "Käteen haavoittunut poika ; Jalka- ja käsitutkielmia, luonnoksia Tampereen tuomiokirkon (Johanneksen kirkko) lehterikaiteen maalauksiin",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000213",
+   "collection": "hugo-simberg",
+   "title": "Väinämöinen and Ikiturso",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000246",
+   "collection": "hugo-simberg",
+   "title": "Haavoittunut köynnöksenkantaja, luonnos Tampereen tuomiokirkon (Johanneksen kirkko) lehterikaiteen maalauksiin",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000264",
+   "collection": "hugo-simberg",
+   "title": "Köynnöstä nostava poika, toteuttamaton asentoaihe Tampereen tuomiokirkon lehterimaalauksia varten",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000265",
+   "collection": "hugo-simberg",
+   "title": "Sota ja rauha, luonnos Tampereen tuomiokirkon lasimaalausta varten",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000269",
+   "collection": "hugo-simberg",
+   "title": "Köynnöstä olallaan kantava poika, luonnos Tampereen tuomiokirkon lehterimaalauksia varten. Toteuttamaton asentoaihe",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000279",
+   "collection": "hugo-simberg",
+   "title": "Köynnöstä olallaan kantava poika, luonnos Tampereen tuomiokirkon (Johanneksen kirkko) lehterikaiteen maalauksiin",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000280",
+   "collection": "hugo-simberg",
+   "title": "Haukotteleva malli",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000282",
+   "collection": "hugo-simberg",
+   "title": "Neljä köynnöksenkantajapoikaa, nopeita ylimalkaisia luonnoksia Tampereen tuomiokirkon maalauksia varten",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000283",
+   "collection": "hugo-simberg",
+   "title": "Köynnöstä olkapäällään kantava poika selin, harjoitelma Tampereen tuomiokirkon etelälehterin kolmatta poikaa varten",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000287",
+   "collection": "hugo-simberg",
+   "title": "Vuoristolähteellä",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000300",
+   "collection": "hugo-simberg",
+   "title": "Köynnösta olallaan kantava poika, varhainen luonnos Tampereen tuomiokirkon lehterikaiteen maalauksiin",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000305",
+   "collection": "hugo-simberg",
+   "title": "Köynnöstä nostava poika selin, luonnos poikaan Tampereen tuomiokirkon urkulehterin alta",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000316",
+   "collection": "hugo-simberg",
+   "title": "Malli lämmittelee",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000329",
+   "collection": "hugo-simberg",
+   "title": "Poikia, harjoitelma",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000335",
+   "collection": "hugo-simberg",
+   "title": "Garland Bearers II",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000346",
+   "collection": "hugo-simberg",
+   "title": "Rose Picked by a Squating Boy Who Carries a Garland",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000355",
+   "collection": "hugo-simberg",
+   "title": "Makaava tyttö, malliharjoitelma",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000391",
+   "collection": "hugo-simberg",
+   "title": "Garland Bearer ; Boy Carrying the Garland of Life, study for the Tampere Cathedral fresco",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000395",
+   "collection": "hugo-simberg",
+   "title": "Flowers for Her",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000405",
+   "collection": "hugo-simberg",
+   "title": "Garland Bearers",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000419",
+   "collection": "hugo-simberg",
+   "title": "Garland Bearers II",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000440",
+   "collection": "hugo-simberg",
+   "title": "Enkelin siipiä kynitään",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1035000442",
+   "collection": "hugo-simberg",
+   "title": "Playmates",
+   "why": "nude figures; the museum's words don't say so"
+  },
+  {
+   "key": "C1043000009",
+   "collection": "spears-of-the-dawn",
+   "title": "Nganga's lair",
+   "why": "bare-breasted figures"
+  },
+  {
+   "key": "C1043000020",
+   "collection": "spears-of-the-dawn",
+   "title": "Resting Eternal",
+   "why": "a bare-breasted woman"
+  },
+  {
+   "key": "C1043000034",
+   "collection": "spears-of-the-dawn",
+   "title": "Marabout's spells",
+   "why": "a nude figure"
+  }
+ ]
+}

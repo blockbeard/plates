@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://plates.splatbook.app/sitemap.xml

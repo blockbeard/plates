@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI · Plates</title>
+<meta name="description" content="No picture here was made or changed by AI. Where AI is used in building the site, and the rules for using it from here on.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://plates.splatbook.app/about/ai">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plates">
+<meta property="og:title" content="AI · Plates">
+<meta property="og:description" content="No picture here was made or changed by AI. Where AI is used in building the site, and the rules for using it from here on.">
+<meta property="og:url" content="https://plates.splatbook.app/about/ai">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="about.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../">Plates</a>
+  <nav aria-label="Front doors"><a href="../library/">Library</a><a href="../table/">Table</a><a href="./">About</a></nav>
+</header>
+<main>
+  <nav class="pages" aria-label="About this site"><a href="./">About</a><a href="rights.html">Rights</a><a href="ai.html" aria-current="page">AI</a><a href="takedown.html">Takedown</a></nav>
+
+  <h1>AI</h1>
+  <p class="lede">No picture here was made by AI or changed by it, and none ever will be. AI is used in two places behind the scenes, listed below with what each one does. Nothing on this site runs an AI model in your browser or sends what you do to one.</p>
+
+  <h2>What we do to the pictures</h2>
+  <p>Every picture is the scan its source published, of an old print, drawing or painting, or the artist’s own file for the few open-licence packs. What we do to the files is ordinary image processing, with the <a href="https://python-pillow.org/">Pillow</a> image library; none of it is AI:</p>
+  <ul>
+    <li><strong>Resizing.</strong> A thumbnail of about 640 pixels for browsing, and the A6 and A5 downloads at 300 dots per inch, scaled down from the scan (never up), with standard Lanczos resampling.</li>
+    <li><strong>File formats.</strong> WebP for thumbnails, JPEG or PNG for downloads, keeping the scan’s colour profile where it has one.</li>
+    <li><strong>Turning upright</strong> a scan whose camera data says it was taken sideways.</li>
+    <li><strong>Paper onto white.</strong> Some scans store the paper as transparent, which shows as a negative on a dark page; they’re laid onto white. Cut-out art (the item pack) keeps its transparency.</li>
+    <li><strong>A damaged file.</strong> One original, a Grandville print, is cut short at its source; the image library fills in the few missing rows rather than leave the picture out.</li>
+  </ul>
+  <p>Nothing we serve is upscaled, sharpened, restored, recoloured, cleaned up or extended. Every picture’s page names its source, and most link to the full-size scan there.</p>
+  <p>Finding the same picture twice, as when two museums scanned one print, uses fingerprints of the pixels (a difference hash and a pixel-by-pixel comparison), not AI. Nudity is blurred because of words in a picture’s title, tags or description, or because someone marked it by eye.</p>
+
+  <h2>What you can do to them</h2>
+  <p>We serve each picture as its source published it, and leave the changes to you. In the <a href="../table/tokens/">token maker</a> you can crop, rotate and frame a picture, lift the paper out, even out its light and dark, change its contrast and colour, map it to two or three colours, posterise it, and add ink, grain and an outline. Those changes happen only when you choose them, in your browser, on your own copy. They never touch the pictures we serve or the Library’s downloads. They’re made with ordinary drawing code, not AI: “Remove paper” is a brightness rule, and the restyle controls are filters like a photo editor’s. What you make never leaves your device.</p>
+
+  <h2>Where AI is used</h2>
+  <p><strong>1. Similar pictures.</strong> Each picture’s page shows pictures that look alike. They’re found with <a href="https://huggingface.co/google/siglip2-so400m-patch14-384">SigLIP 2</a>, an openly licensed image model from Google, run on our own computer when the catalogue is built. It turns each thumbnail into a list of numbers that describes how the picture looks, and pictures whose numbers are close are listed together. That list is worked out once and published as plain data. The model only orders pictures that are already here: it never decides what’s published, never writes a title, tag or description, and plays no part in search.</p>
+  <p><strong>2. An AI assistant.</strong> The site was built with help from <a href="https://www.anthropic.com/claude">Claude</a>, Anthropic’s AI assistant, working for the person who runs it. Claude wrote much of the code and drafts of these pages, and helped with catalogue work: looking through sheets of thumbnails to spot what to leave out (book covers, blank pages, pages of print) and pictures to blur whose words don’t mention nudity, and drafting the list of game words that search and the Table use. The rules are ours, every list it drafted was checked, and the decisions are a person’s.</p>
+
+  <h2>Where it isn’t</h2>
+  <ul>
+    <li><strong>The pictures themselves</strong>, as above.</li>
+    <li><strong>Search.</strong> It matches words: titles, artists, books, tags and the game words. There’s no image recognition behind it.</li>
+    <li><strong>Rights.</strong> Whether a picture is public domain is worked out by written rules from dates and facts, with tests; see <a href="rights.html">Rights</a>.</li>
+    <li><strong>Descriptions.</strong> Only the source’s own words. Machine translations, and captions read off the plates by text recognition, help us catalogue but are never shown.</li>
+    <li><strong>The token maker</strong>, as above: no model, in your browser or anywhere else.</li>
+  </ul>
+
+  <h2>The rules from here on</h2>
+  <ol>
+    <li><strong>No AI-made pictures, ever:</strong> not as art, tokens or frames. We turn away open-licence packs made with image generators.</li>
+    <li><strong>No AI changes to a picture:</strong> no upscaling, restoring, recolouring, filling in or “enhancing”. A download is a resized copy of the scan, and the token maker’s tools stay ordinary ones you choose to use.</li>
+    <li><strong>AI may help find and sort, nothing more:</strong> similar pictures now; perhaps later ranking search results, suggesting tags or proposing token crops from the old art.</li>
+    <li><strong>A person checks.</strong> A machine-suggested tag or crop is published only after a person has looked at it. Machine ranking never adds a picture or takes one away.</li>
+    <li><strong>Search keeps working without it.</strong> Any AI layer can be switched off and the words still find the pictures.</li>
+    <li><strong>This page comes first.</strong> Anything new is listed here, with the model and what it does, before it goes live.</li>
+    <li><strong>On our own machines.</strong> Models run on our computers, not in your browser, and nothing you search for or make is sent to an AI service.</li>
+    <li><strong>Licences matter.</strong> We use only models whose licences allow it, and the output of non-commercial models (some translation models, for one) never reaches the site.</li>
+  </ol>
+  <p class="small">Last changed 9 December 2026. Questions or objections: <a href="takedown.html">Takedown</a> has the address.</p>
+</main>
+<footer><p><a href="./">About</a> · <a href="rights.html">Rights</a> · <a href="ai.html">AI</a> · <a href="takedown.html">Takedown</a></p></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

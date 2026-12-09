@@ -1,0 +1,1640 @@
+{
+ "name": "Arthur Rackham",
+ "roots": [
+  "Category:Illustrations by Arthur Rackham",
+  "Category:The Bookman (London)/Volume 31/Arthur Rackham: Painter and Illustrator",
+  "Category:Bird Watching (Selous 1901)/Arthur Rackham",
+  "Category:Arthur Rackham (Coykendall, 1922)",
+  "Category:Snowdrop (Arthur Rackham)/The Salad",
+  "Category:Snowdrop (Arthur Rackham)/The Goosegirl",
+  "Category:Snowdrop (Arthur Rackham)/Iron Hans",
+  "Category:Works about Arthur Rackham",
+  "Category:Snowdrop (Arthur Rackham)/Snowdrop",
+  "Category:Snowdrop (Arthur Rackham)/The Queen Bee",
+  "Category:Books illustrated by Arthur Rackham",
+  "Category:Snowdrop (Arthur Rackham)/Water of Life",
+  "Category:Snowdrop (Arthur Rackham)/Four Clever Brothers",
+  "Category:Snowdrop (Arthur Rackham)/Fox and the Horse",
+  "Category:Snowdrop (Arthur Rackham)/The Jew Among the Thornes",
+  "Category:Arthur Rackham, a Bibliography",
+  "Category:Arthur Rackham",
+  "Category:Arthur Rackham: His Life and Work (Hudson, 1960)",
+  "Category:Snowdrop (Arthur Rackham)/Golden Goose",
+  "Category:Snowdrop (Arthur Rackham)/Briar Rose",
+  "Category:Snowdrop (Arthur Rackham)/Youth who could not Shudder",
+  "Category:Snowdrop (Arthur Rackham)/Clever Hans",
+  "Category:Snowdrop (Arthur Rackham)/The Seven Ravens",
+  "Category:St. Nicholas (magazine)/Volume 41/Part 1/Arthur Rackham",
+  "Category:The International Studio/Volume 25/Arthur Rackham:A Painter of Fantasies",
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Arthur Rackham",
+  "Category:Snowdrop (Arthur Rackham)",
+  "Category:Snowdrop (Arthur Rackham)/King of the Golden Mountain",
+  "Category:The Arthur Rackham Fairy Book. A Book of Old Favorites (1933)",
+  "Category:Haddon Hall Library/Arthur Rackham",
+  "Category:Arthur Rackham (Coykenda, 1922)",
+  "Category:A Wonder-Book for Girls and Boys by Arthur Rackham",
+  "Category:Arthur Rackham - Poe's Tales of Mystery and Imagination"
+ ],
+ "tree": {
+  "Category:Arthur Rackham": {
+   "depth": 0,
+   "files": 34,
+   "subcats": 49
+  },
+  "Category:Illustrations by Arthur Rackham": {
+   "depth": 0,
+   "files": 74,
+   "subcats": 29
+  },
+  "Category:Arthur Rackham - Poe's Tales of Mystery and Imagination": {
+   "depth": 0,
+   "files": 0,
+   "subcats": 0
+  },
+  "Category:The Arthur Rackham Fairy Book. A Book of Old Favorites (1933)": {
+   "depth": 0,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:A Wonder-Book for Girls and Boys by Arthur Rackham": {
+   "depth": 0,
+   "files": 0,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)": {
+   "depth": 0,
+   "files": 73,
+   "subcats": 15
+  },
+  "Category:Arthur Rackham, a Bibliography": {
+   "depth": 0,
+   "files": 16,
+   "subcats": 0
+  },
+  "Category:The Bookman (London)/Volume 31/Arthur Rackham: Painter and Illustrator": {
+   "depth": 0,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:The International Studio/Volume 25/Arthur Rackham:A Painter of Fantasies": {
+   "depth": 0,
+   "files": 12,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Arthur Rackham": {
+   "depth": 0,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Books illustrated by Arthur Rackham": {
+   "depth": 0,
+   "files": 7,
+   "subcats": 76
+  },
+  "Category:Works about Arthur Rackham": {
+   "depth": 0,
+   "files": 1,
+   "subcats": 7
+  },
+  "Category:St. Nicholas (magazine)/Volume 41/Part 1/Arthur Rackham": {
+   "depth": 0,
+   "files": 17,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham (Coykendall, 1922)": {
+   "depth": 0,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham (Coykenda, 1922)": {
+   "depth": 0,
+   "files": 0,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Briar Rose": {
+   "depth": 0,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/The Goosegirl": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Snowdrop": {
+   "depth": 0,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/The Jew Among the Thornes": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/The Queen Bee": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham: His Life and Work (Hudson, 1960)": {
+   "depth": 0,
+   "files": 88,
+   "subcats": 0
+  },
+  "Category:Bird Watching (Selous 1901)/Arthur Rackham": {
+   "depth": 0,
+   "files": 31,
+   "subcats": 0
+  },
+  "Category:Haddon Hall Library/Arthur Rackham": {
+   "depth": 0,
+   "files": 46,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Iron Hans": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Youth who could not Shudder": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/The Salad": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/The Seven Ravens": {
+   "depth": 0,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/King of the Golden Mountain": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Water of Life": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Fox and the Horse": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Golden Goose": {
+   "depth": 0,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Four Clever Brothers": {
+   "depth": 0,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Snowdrop (Arthur Rackham)/Clever Hans": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Wagner's operas": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's illustrations of Alice's Adventures in Wonderland": {
+   "depth": 1,
+   "files": 63,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's illustrations of Undine": {
+   "depth": 1,
+   "files": 25,
+   "subcats": 3
+  },
+  "Category:Arthur Rackham's illustrations of Grimm's Fairy Tales": {
+   "depth": 1,
+   "files": 31,
+   "subcats": 5
+  },
+  "Category:Arthur Rackham's illustrations of A Midsummer Night's Dream": {
+   "depth": 1,
+   "files": 37,
+   "subcats": 3
+  },
+  "Category:Arthur Rackham's illustrations of Peer Gynt (1936)": {
+   "depth": 1,
+   "files": 14,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of A Dish of Apples (1921)": {
+   "depth": 1,
+   "files": 30,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Illustrations of Some British Ballads (1919)": {
+   "depth": 1,
+   "files": 21,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's Illustrations of Irish Fairy Tales (1920)": {
+   "depth": 1,
+   "files": 55,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Sleeping Beauty (1920)": {
+   "depth": 1,
+   "files": 122,
+   "subcats": 2
+  },
+  "Category:Arthur Rackham's Illustrations of The Romance of King Arthur (1917)": {
+   "depth": 1,
+   "files": 26,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Illustrations of Cinderella (1919)": {
+   "depth": 1,
+   "files": 101,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's illustrations of The Allies' Fairy Book": {
+   "depth": 1,
+   "files": 5,
+   "subcats": 14
+  },
+  "Category:Gulliver's Travels (1899, Temple Press)": {
+   "depth": 1,
+   "files": 40,
+   "subcats": 0
+  },
+  "Category:Scribner's Magazine/Volume 42/Pan o' Dreams": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Good Housekeeping/Volume 51/English Illustrators of Juvenile Books": {
+   "depth": 1,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:The International Studio/Volume 77/The Wizardry of Rackham": {
+   "depth": 1,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:Through a Glass Lightly (1897, Greg)": {
+   "depth": 1,
+   "files": 33,
+   "subcats": 2
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)": {
+   "depth": 1,
+   "files": 24,
+   "subcats": 10
+  },
+  "Category:The Zankiwank & the Bletherwitch (Fitz-Gerald, 1896)": {
+   "depth": 1,
+   "files": 48,
+   "subcats": 0
+  },
+  "Category:Charles O'Malley: the Irish Dragoon (Rackham, 1897)": {
+   "depth": 1,
+   "files": 19,
+   "subcats": 0
+  },
+  "Category:The Castle Inn (Weyman, 1898)": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Feats on the Fjord (Rackham, 1899)": {
+   "depth": 1,
+   "files": 17,
+   "subcats": 0
+  },
+  "Category:Our Gardens (Hole, 1899)": {
+   "depth": 1,
+   "files": 49,
+   "subcats": 1
+  },
+  "Category:Evelina (Rackham, 1898)": {
+   "depth": 1,
+   "files": 21,
+   "subcats": 0
+  },
+  "Category:A London Garland (Henley, 1895)/A Ballad of Guy Fawkes": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Sunrise-land (Berlyn, 1894)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Souvenir of Sir Henry Irving": {
+   "depth": 1,
+   "files": 7,
+   "subcats": 0
+  },
+  "Category:The Grey Lady (Rackham, 1897)": {
+   "depth": 1,
+   "files": 34,
+   "subcats": 0
+  },
+  "Category:Fly Fishing (Grey, 1899)": {
+   "depth": 1,
+   "files": 62,
+   "subcats": 3
+  },
+  "Category:Hunting (Paget, 1900)": {
+   "depth": 1,
+   "files": 22,
+   "subcats": 1
+  },
+  "Category:Captain Castle (Dawe, 1897)": {
+   "depth": 1,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:Two Old Ladies, Two Foolish Fairies and a Tom Cat (Browne, 1897)": {
+   "depth": 1,
+   "files": 14,
+   "subcats": 0
+  },
+  "Category:In the Evening of his Days (Friederichs, 1896)": {
+   "depth": 1,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:A World in a Garden (Neish, 1899)": {
+   "depth": 1,
+   "files": 22,
+   "subcats": 0
+  },
+  "Category:Wild Life in Hampshire Highlands (Dewar, 1899)": {
+   "depth": 1,
+   "files": 34,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's advertisement illustrations for Cashmere Bouquet soap": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Tales from Shakespeare": {
+   "depth": 1,
+   "files": 16,
+   "subcats": 1
+  },
+  "Category:Isis Very Much Unveiled (Garrett, 1894)": {
+   "depth": 1,
+   "files": 21,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Goblin Market (1933)": {
+   "depth": 1,
+   "files": 54,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of A Christmas Carol": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 2
+  },
+  "Category:Arthur Rackham's illustrations of Comus": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 3
+  },
+  "Category:Arthur Rackham's illustrations of Good Night": {
+   "depth": 1,
+   "files": 12,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's Illustrations of Peter Pan in Kensington Gardens": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 6
+  },
+  "Category:Arthur Rackham's illustrations of The Ingoldsby Legends": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 2
+  },
+  "Category:Arthur Rackham's illustrations of English Fairy Tales (Steel)": {
+   "depth": 1,
+   "files": 34,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Aesop's Fables": {
+   "depth": 1,
+   "files": 168,
+   "subcats": 12
+  },
+  "Category:Arthur Rackham's illustrations of The Legend of Sleepy Hollow": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's illustrations of The Nursery Rhymes of Mother Goose": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 2
+  },
+  "Category:Arthur Rackham's Illustrations of Rip Van Winkle": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 3
+  },
+  "Category:English Fairy Tales (Steel)": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 2
+  },
+  "Category:Out-door Games: Cricket and Golf": {
+   "depth": 1,
+   "files": 52,
+   "subcats": 2
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)": {
+   "depth": 1,
+   "files": 7,
+   "subcats": 6
+  },
+  "Category:La belle au bois dormant (1920)": {
+   "depth": 1,
+   "files": 33,
+   "subcats": 0
+  },
+  "Category:Irish Fairy Tales (Stephens)": {
+   "depth": 1,
+   "files": 6,
+   "subcats": 1
+  },
+  "Category:Bird Watching (Selous 1901)": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 4
+  },
+  "Category:Undine (1919)": {
+   "depth": 1,
+   "files": 62,
+   "subcats": 0
+  },
+  "Category:A Wonder Book (1922)": {
+   "depth": 1,
+   "files": 70,
+   "subcats": 1
+  },
+  "Category:The fairy tales of the Brothers Grimm (1916, Doubleday)": {
+   "depth": 1,
+   "files": 29,
+   "subcats": 2
+  },
+  "Category:The land of enchantment (1907, Rackham)": {
+   "depth": 1,
+   "files": 53,
+   "subcats": 5
+  },
+  "Category:The Little White Bird (1912, Charles Scribners' Sons)": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 14
+  },
+  "Category:A Christmas Carol (1916, Rackham)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 1
+  },
+  "Category:Good-Night (Buenas Noches) (1907)": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 1
+  },
+  "Category:The Book of Betty Barber (1901, Browne)": {
+   "depth": 1,
+   "files": 34,
+   "subcats": 0
+  },
+  "Category:Goblin Market (Rackham)": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 3
+  },
+  "Category:Snickerty Nick and the Giant (1919, Ford)": {
+   "depth": 1,
+   "files": 17,
+   "subcats": 0
+  },
+  "Category:Poor Cecco (Williams, 1925)": {
+   "depth": 1,
+   "files": 33,
+   "subcats": 0
+  },
+  "Category:Puck of Pook's Hill (1913, Doubleday)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:The Night Before Christmas (1915, Lippincott)": {
+   "depth": 1,
+   "files": 38,
+   "subcats": 3
+  },
+  "Category:Ondine (1913, Hachette)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:St. Nicholas (magazine)/The Nursery Rhymes of Mother Goose": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 3
+  },
+  "Category:MU KPB 018 - Comus": {
+   "depth": 1,
+   "files": 43,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)": {
+   "depth": 1,
+   "files": 288,
+   "subcats": 14
+  },
+  "Category:Le songe d'une nuit d'été (1909)": {
+   "depth": 1,
+   "files": 210,
+   "subcats": 1
+  },
+  "Category:The Tempest (Rackham, 1926)": {
+   "depth": 1,
+   "files": 51,
+   "subcats": 1
+  },
+  "Category:Comus (Rackham, 1921)": {
+   "depth": 1,
+   "files": 74,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Book of Pictures (Rackham, 1913)": {
+   "depth": 1,
+   "files": 65,
+   "subcats": 1
+  },
+  "Category:Alice's adventures in Wonderland (Rackham, 1907)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 1
+  },
+  "Category:The Springtide of Life (Swinburne, 1918)": {
+   "depth": 1,
+   "files": 69,
+   "subcats": 1
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)": {
+   "depth": 1,
+   "files": 66,
+   "subcats": 12
+  },
+  "Category:Cinderella (Evans, 1919)": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 1
+  },
+  "Category:The Sleeping Beauty (Evans, 1920)": {
+   "depth": 1,
+   "files": 8,
+   "subcats": 1
+  },
+  "Category:The Ring of the Niblungs (Rackham)": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 7
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)": {
+   "depth": 1,
+   "files": 51,
+   "subcats": 14
+  },
+  "Category:Little Brother and Little Sister (1917, Rackham)": {
+   "depth": 1,
+   "files": 7,
+   "subcats": 0
+  },
+  "Category:Feats on the Fjord (Rackham, 1914)": {
+   "depth": 1,
+   "files": 10,
+   "subcats": 0
+  },
+  "Category:Queen Mab's Fairy Realm (George Newnes Ltd, 1901)": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Brains & Bravery (Rackham, 1903)": {
+   "depth": 1,
+   "files": 7,
+   "subcats": 0
+  },
+  "Category:The Money-spinner, etc (1896)": {
+   "depth": 1,
+   "files": 30,
+   "subcats": 0
+  },
+  "Category:Our Forests and Woodlands (Nisbet, 1900)": {
+   "depth": 1,
+   "files": 29,
+   "subcats": 2
+  },
+  "Category:The Argonauts of the Amazon (Kenyon, 1901)": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Shooting (Shand, 1902)": {
+   "depth": 1,
+   "files": 45,
+   "subcats": 1
+  },
+  "Category:Farming (Tod, 1903)": {
+   "depth": 1,
+   "files": 27,
+   "subcats": 1
+  },
+  "Category:The Peradventures of Private Pagett (Drury, 1904)": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Przygody Piotrusia Pana (1913)": {
+   "depth": 1,
+   "files": 149,
+   "subcats": 0
+  },
+  "Category:Stories of King Arthur (Haydon, 1910)": {
+   "depth": 1,
+   "files": 7,
+   "subcats": 0
+  },
+  "Category:Tales of mystery and imagination (1936)": {
+   "depth": 1,
+   "files": 407,
+   "subcats": 0
+  },
+  "Category:Tales from Shakespeare-Lamb C and M illus Rackham (1908)": {
+   "depth": 1,
+   "files": 16,
+   "subcats": 0
+  },
+  "Category:Some British Ballads": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 1
+  },
+  "Category:The Ingoldsby Legends; or, Mirth & Marvels (1907, Rackham)": {
+   "depth": 1,
+   "files": 104,
+   "subcats": 0
+  },
+  "Category:Scribner's Magazine/Volume 39/Buenas Noches": {
+   "depth": 1,
+   "files": 17,
+   "subcats": 1
+  },
+  "Category:The Century Magazine/Volume 85/The Fairy Wife": {
+   "depth": 1,
+   "files": 13,
+   "subcats": 0
+  },
+  "Category:The Century Magazine/Volume 82/The Training of English Children": {
+   "depth": 1,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:The Century Magazine/Volume 88/The Snow Queen": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Century Magazine/Volume 88/Lights Through the Mist": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Century Magazine/Volume 89/The Haunted Wood": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Century Magazine/Volume 88/O My Love Lenore": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Century Magazine/Volume 89/Danaë": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Harmsworth Magazine/Volume 1/A Princess in Green and Tan": {
+   "depth": 1,
+   "files": 12,
+   "subcats": 0
+  },
+  "Category:Harmsworth Magazine/Volume 2/The Manoeuvres of Jerry": {
+   "depth": 1,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:The International Studio/Volume 76/A Shelf of New Art Books": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Pall Mall Magazine/Volume 36/A Little Oriental Rug": {
+   "depth": 1,
+   "files": 10,
+   "subcats": 0
+  },
+  "Category:Ladies' Home Journal/Volume 42/The Green Door": {
+   "depth": 1,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:The Delineator/Volume 89/The Yellow Butterfly": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Delineator/Volume 87/Fairy Operettas": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:The Delineator/Volume 88/Fairy Operettas": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Pearson's Magazine/Volume 14/The Diminutive of a Bear": {
+   "depth": 1,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Pearson's Magazine/Volume 20/What Creature Should I Prefer To Be": {
+   "depth": 1,
+   "files": 11,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 29/Christmas Games": {
+   "depth": 1,
+   "files": 22,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 29/New Lamps for Old": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 29/New Year's Day": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 29/War Cranks": {
+   "depth": 1,
+   "files": 11,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 33/Tit For Tat": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 33/New Noses for Old Ones": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 32/A Clerical Error": {
+   "depth": 1,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 32/The Magic Bat": {
+   "depth": 1,
+   "files": 18,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 32/In the Days of Top Hats": {
+   "depth": 1,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 32/Two Professors and One Mummy": {
+   "depth": 1,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 31/Stageland": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 31/The Oddest Contests on Record": {
+   "depth": 1,
+   "files": 11,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 35/To My Stocking": {
+   "depth": 1,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 35/Ghosts and their Funny Ways": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 35/Nick O' Desperates": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 35/The Sorrows of an Amateur Actor": {
+   "depth": 1,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:Cassell's Magazine/Volume 35/Remarkable Beds": {
+   "depth": 1,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:St. Nicholas (magazine)/Volume 41/Part 1/The Magic Cup": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:MU KPB 024 - The Vicar of Wakefield": {
+   "depth": 1,
+   "files": 22,
+   "subcats": 0
+  },
+  "Category:Little Folks/The Surprising Adventure of Tuppy and Tue": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 1
+  },
+  "Category:Mysteries of Police (Special edition, 1901)": {
+   "depth": 1,
+   "files": 69,
+   "subcats": 3
+  },
+  "Category:The Lonesomest Doll (Rackham, 1928)": {
+   "depth": 1,
+   "files": 33,
+   "subcats": 0
+  },
+  "Category:Raggle-Taggle (Starkie, 1933)": {
+   "depth": 1,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:Compleat Angler (Rackham)": {
+   "depth": 1,
+   "files": 10,
+   "subcats": 0
+  },
+  "Category:The Chimes (1931, Rackham)": {
+   "depth": 1,
+   "files": 28,
+   "subcats": 0
+  },
+  "Category:The Mines of Experience (Bonser, 1896)": {
+   "depth": 1,
+   "files": 1,
+   "subcats": 2
+  },
+  "Category:Arthur Rackham's illustrations of Lamb's Tales": {
+   "depth": 2,
+   "files": 28,
+   "subcats": 1
+  },
+  "Category:Arthur Rackham's illustrations of Grimm's Fairy Tales (1917)": {
+   "depth": 2,
+   "files": 25,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Comus (1922)": {
+   "depth": 2,
+   "files": 17,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Illustrations of Peter Pan in Kensington Gardens (1906)": {
+   "depth": 2,
+   "files": 105,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Illustrations of Rip Van Winkle (1905)": {
+   "depth": 2,
+   "files": 26,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Illustrations of A Christmas Carol (1915)": {
+   "depth": 2,
+   "files": 59,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's Illustrations for The Ingoldsby Legends (1908)": {
+   "depth": 2,
+   "files": 11,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Good Night (1907)": {
+   "depth": 2,
+   "files": 18,
+   "subcats": 0
+  },
+  "Category:Rip Van Winkle (Rackham, 1919)": {
+   "depth": 2,
+   "files": 49,
+   "subcats": 0
+  },
+  "Category:Peter Pan in Kensington Gardens (1912, Hodder & Stoughton)": {
+   "depth": 2,
+   "files": 84,
+   "subcats": 1
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/Jack the Giant-killer": {
+   "depth": 2,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Battle of the Birds": {
+   "depth": 2,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/Lludd and Llevelys": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/Guleesh": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Sleeping Beauty": {
+   "depth": 2,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/Cesarino and the Dragon": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/What came of picking Flowers": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Adventures of Little Peachling": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Fox’s Wedding": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Tongue-cut Sparrow": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/Frost": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Golden Apple-tree and the Nine Peahens": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Allies Fairy Book (1916, Rackham)/The Last Adventure of Thyl Ulenspiegel": {
+   "depth": 2,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:A Midsummer-Night's Dream (1914, Doubleday)": {
+   "depth": 2,
+   "files": 71,
+   "subcats": 0
+  },
+  "Category:Illustrations from Przygody Piotrusia Pana (1914)": {
+   "depth": 2,
+   "files": 48,
+   "subcats": 0
+  },
+  "Category:Illustrations from Piter Pan dans les jardins de Kensington (1907, Hachette)": {
+   "depth": 2,
+   "files": 28,
+   "subcats": 0
+  },
+  "Category:Arthur Rackham's illustrations of Eene Geestverschijning": {
+   "depth": 2,
+   "files": 22,
+   "subcats": 1
+  },
+  "Category:MU KPB 006 - The Sleeping Beauty": {
+   "depth": 2,
+   "files": 33,
+   "subcats": 0
+  },
+  "Category:MU KPB 008 - Moeder de gans": {
+   "depth": 2,
+   "files": 37,
+   "subcats": 0
+  },
+  "Category:MU KPB 017 - RIP Van Winkle": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:MU KPB 019 - The Legend of Sleepy Hollow": {
+   "depth": 2,
+   "files": 12,
+   "subcats": 0
+  },
+  "Category:MU KPB 022 - Cinderella": {
+   "depth": 2,
+   "files": 35,
+   "subcats": 0
+  },
+  "Category:MU KPB 023 - A Midsummer Night's Dream": {
+   "depth": 2,
+   "files": 70,
+   "subcats": 0
+  },
+  "Category:MU KPB 040 - Peter Pan": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:MU KPB 049 - The Allies' Fairy Book": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:MU KPB 050 - Alice's adventures in Wonderland": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:MU KPB 051 - Aesop's Fables": {
+   "depth": 2,
+   "files": 318,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Fox and the Grapes": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Fox and the Stork": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Frogs Asking for a King": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Fox and the Lion": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Man and the Satyr": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Sheep, the Wolf, and the Stag": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Gnat and the Lion": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Bald Man and the Fly": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Miller, his Son, and their Ass": {
+   "depth": 2,
+   "files": 7,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Mule": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/The Monkey and the Dolphin": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Peter Pan Portfolio (Rackham, 1912)": {
+   "depth": 2,
+   "files": 19,
+   "subcats": 0
+  },
+  "Category:Hind Horn": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:The Rhinegold and the Valkyrie (1910)": {
+   "depth": 2,
+   "files": 75,
+   "subcats": 0
+  },
+  "Category:The land of enchantment (1907, Rackham)/The Maker of Ghosts": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:The land of enchantment (1907, Rackham)/The Mines of Experience": {
+   "depth": 2,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:The land of enchantment (1907, Rackham)/Harry and Herodotus": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:The land of enchantment (1907, Rackham)/Ben the Sailorman": {
+   "depth": 2,
+   "files": 13,
+   "subcats": 0
+  },
+  "Category:The land of enchantment (1907, Rackham)/Stories from the Edda": {
+   "depth": 2,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:Through a Glass Lightly (1897, Greg)/Fleurons": {
+   "depth": 2,
+   "files": 10,
+   "subcats": 0
+  },
+  "Category:Through a Glass Lightly (1897, Greg)/Chapter dividers": {
+   "depth": 2,
+   "files": 16,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Volume 1": {
+   "depth": 2,
+   "files": 25,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Frederick Dielman": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Volume 2": {
+   "depth": 2,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/W. J. Wilson": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/F. S. Church": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Allan Barraud": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Vignette": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Typographic ornament": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of a Traveller (1895, G. P. Putnam's Sons)/Initials": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The Night Before Christmas (1915, Lippincott)/scan": {
+   "depth": 2,
+   "files": 32,
+   "subcats": 0
+  },
+  "Category:The Night Before Christmas (1915, Lippincott)/advertisement": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:St. Nicholas (magazine)/Volume 41/Part 1/Mother Goose": {
+   "depth": 2,
+   "files": 22,
+   "subcats": 3
+  },
+  "Category:St. Nicholas (magazine)/Volume 40/Part 2/Mother Goose": {
+   "depth": 2,
+   "files": 24,
+   "subcats": 5
+  },
+  "Category:Arthur Rackham's illustrations of The Rhinegold & The Valkyrie (1911)": {
+   "depth": 2,
+   "files": 42,
+   "subcats": 4
+  },
+  "Category:Arthur Rackham's illustrations of Siegfried & the Twilight of the Gods": {
+   "depth": 2,
+   "files": 99,
+   "subcats": 2
+  },
+  "Category:MU KPB 009 - The Springtide of Life Poems of Childhood": {
+   "depth": 2,
+   "files": 17,
+   "subcats": 0
+  },
+  "Category:MU KPB 012 - The Tempest": {
+   "depth": 2,
+   "files": 33,
+   "subcats": 0
+  },
+  "Category:MU KPB 013 - Undine": {
+   "depth": 2,
+   "files": 19,
+   "subcats": 0
+  },
+  "Category:MU KPB 016 - Arthur Rackham's Book of Pictures": {
+   "depth": 2,
+   "files": 62,
+   "subcats": 0
+  },
+  "Category:MU KPB 048 - The Night before Christmas": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:St. Nicholas (magazine)/Volume 40/Part 1/Mother Goose": {
+   "depth": 2,
+   "files": 13,
+   "subcats": 3
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Cask of Amontillado": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Assignation": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The Rhinegold & The Valkyrie (Armour, 1911)": {
+   "depth": 2,
+   "files": 62,
+   "subcats": 2
+  },
+  "Category:Siegfried & the Twilight of the Gods (Armour, 1911)": {
+   "depth": 2,
+   "files": 27,
+   "subcats": 0
+  },
+  "Category:The Ring of the Niblungs (Rackham)/The Rhinegold": {
+   "depth": 2,
+   "files": 27,
+   "subcats": 0
+  },
+  "Category:The Ring of the Niblungs (Rackham)/The Valkyrie": {
+   "depth": 2,
+   "files": 24,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1916, Doubleday)/The Mouse, the Bird, and the Sausage": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1916, Doubleday)/Reconstruction": {
+   "depth": 2,
+   "files": 0,
+   "subcats": 2
+  },
+  "Category:Fly Fishing (Grey, 1899)/Front Matter": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Wild Life in Hampshire Highlands (Dewar, 1899)/Front Matter": {
+   "depth": 2,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:Out-door Games: Cricket and Golf/Front Matter": {
+   "depth": 2,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:Farming (Tod, 1903)/Front Matter": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Hunting (Paget, 1900)/Front Matter": {
+   "depth": 2,
+   "files": 8,
+   "subcats": 0
+  },
+  "Category:Our Forests and Woodlands (Nisbet, 1900)/Front Matter": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Shooting (Shand, 1902)/Front Matter": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Our Gardens (Hole, 1899)/Front Matter": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Our Forests and Woodlands (Nisbet, 1900)/Fake Sepia": {
+   "depth": 2,
+   "files": 13,
+   "subcats": 0
+  },
+  "Category:Out-door Games: Cricket and Golf/Color Tints": {
+   "depth": 2,
+   "files": 14,
+   "subcats": 0
+  },
+  "Category:Fly Fishing (Grey, 1899)/Halftone One Color Offset": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Fly Fishing (Grey, 1899)/Fake Sepia": {
+   "depth": 2,
+   "files": 7,
+   "subcats": 0
+  },
+  "Category:Aesop's Fables (1912, William Heinemann)/Audiobook": {
+   "depth": 2,
+   "files": 285,
+   "subcats": 0
+  },
+  "Category:Illustrations from \"Bird Watching\" - 2nd set": {
+   "depth": 2,
+   "files": 16,
+   "subcats": 0
+  },
+  "Category:Goblin Market (Rackham)/scans": {
+   "depth": 2,
+   "files": 47,
+   "subcats": 0
+  },
+  "Category:MU KPB 010 - English Fairy Tales": {
+   "depth": 2,
+   "files": 26,
+   "subcats": 0
+  },
+  "Category:MU KPB 027 - Nathaniel Hawthornes wonderbook": {
+   "depth": 2,
+   "files": 35,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Imp of the Perverse": {
+   "depth": 2,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Tell-Tale Heart": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/Hop-Frog": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/King Pest": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Pit and the Pendulum": {
+   "depth": 2,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Masque of the Red Death": {
+   "depth": 2,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/Ligeia": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/MS. Found in a Bottle": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/Metzengerstein": {
+   "depth": 2,
+   "files": 6,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Golden Bird": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)/Hans in Luck": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/Jorinda and Joringel": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Bremen Town Musicians": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Straw, the Coal, and the Bean": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Dog and the Sparrow": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Twelve Dancing Princesses": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Fisherman and His Wife": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)/The Cat and Mouse in Partnership": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Adventures of Chanticleer and Partlet": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/Rapunzel": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)/The Valiant Tailor": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/Hansel and Grethal": {
+   "depth": 2,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/Mother Hulda": {
+   "depth": 2,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/Red Riding Hood": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Mysteries of Police (Special edition, 1901)/Volume 1": {
+   "depth": 2,
+   "files": 24,
+   "subcats": 0
+  },
+  "Category:Mysteries of Police (Special edition, 1901)/Volume 2": {
+   "depth": 2,
+   "files": 22,
+   "subcats": 0
+  },
+  "Category:Mysteries of Police (Special edition, 1901)/Volume 3": {
+   "depth": 2,
+   "files": 21,
+   "subcats": 0
+  },
+  "Category:Bird Watching (Selous 1901)/Joseph Smit": {
+   "depth": 2,
+   "files": 20,
+   "subcats": 0
+  },
+  "Category:Bird Watching (Selous 1901)/Front Matter": {
+   "depth": 2,
+   "files": 11,
+   "subcats": 0
+  },
+  "Category:Tales of Mystery and Imagination (Poe, 1935)/The Murders in the Rue Morgue": {
+   "depth": 2,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/The Raven": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Hansel & Grethel & Other Tales (Rackham, 1920)/Sweetheart Roland": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)/Rumpelstiltskin": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 1
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)/Tom Thumb": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:The fairy tales of the Brothers Grimm (1909)/Robber Bridegroom": {
+   "depth": 2,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Little Folks/The Mines of Experience": {
+   "depth": 2,
+   "files": 9,
+   "subcats": 0
+  },
+  "Category:Illustrations from \"Le songe d'une nuit d'été (1909)\"": {
+   "depth": 2,
+   "files": 46,
+   "subcats": 0
+  },
+  "Category:Goblin Market (Rackham). American edition": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  }
+ }
+}

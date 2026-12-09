@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Library · Plates</title>
+<meta name="description" content="Public-domain illustrations, prints and drawings for small publishers and game makers, with the rights facts for each one.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://plates.splatbook.app/library/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plates">
+<meta property="og:title" content="The Library · Plates">
+<meta property="og:description" content="Public-domain illustrations, prints and drawings for small publishers and game makers, with the rights facts for each one.">
+<meta property="og:url" content="https://plates.splatbook.app/library/">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="library.css">
+<script type="module" src="js/library.js"></script>
+</head>
+<body>
+<a class="skip" href="#results" id="skip">Skip to the pictures</a>
+<header class="bar">
+  <a class="home" href="../">Plates</a>
+  <nav aria-label="Front doors"><a href="./" aria-current="page">Library</a><a href="../table/">Table</a><a href="../about/">About</a></nav>
+  <form class="find" role="search" id="find">
+    <label for="q" class="sr">Search the Library</label>
+    <input id="q" type="search" name="q" autocomplete="off" spellcheck="false"
+      placeholder="troll, dragon, tavern, Doré…">
+  </form>
+  <label class="blur-switch"><input type="checkbox" id="blur-on" checked> Blur nudity</label>
+</header>
+
+<main id="browse">
+  <aside class="facets" id="facets" aria-label="Narrow the results"></aside>
+  <section class="results" id="results" tabindex="-1">
+    <h1 class="sr" id="r-title">Pictures in the Library</h1>
+    <div class="summary">
+      <p id="summary" aria-live="polite">Loading the catalogue…</p>
+      <label class="sort">Order <select id="sort"><option value="rel">Best match</option><option value="mix">A mix</option><option value="col">By collection</option><option value="old">Oldest first</option></select></label>
+    </div>
+    <p class="note" id="nudity-note">Some of these old works show nudity. It’s blurred until you click it, or switch blurring off above.</p>
+    <div id="intro" class="intro" hidden></div>
+    <ul id="grid" class="grid"></ul>
+    <p id="more-wrap" class="more-wrap" hidden><button class="tool" id="more" type="button">Show more</button></p>
+  </section>
+</main>
+
+<main id="detail" tabindex="-1" hidden>
+  <p class="back"><a href="./" id="back">← Back to the results</a></p>
+  <article class="piece">
+    <figure class="plate">
+      <div class="frame"><img id="d-img" alt=""><button class="unblur" id="d-unblur" type="button" hidden>Show the picture</button></div>
+    </figure>
+    <div class="facts">
+      <h1 id="d-title" tabindex="-1"></h1>
+      <p class="who" id="d-who"></p>
+      <dl id="d-list"></dl>
+      <section class="rights" aria-labelledby="rights-h">
+        <h2 id="rights-h">Rights</h2>
+        <p id="d-rights"></p>
+        <p class="small" id="d-rights-note">Public domain in other countries isn’t checked: Mexico, for one, protects work for 100 years after the artist’s death, so <strong>check your own country</strong>. This is our reading of the facts, not legal advice, and comes with no warranty; the source’s page is the authority.</p>
+      </section>
+      <section aria-labelledby="credit-h">
+        <h2 id="credit-h">Credit line</h2>
+        <p class="small" id="d-credit-note">Credit isn’t required, but here’s one:</p>
+        <div class="copyline"><code id="d-credit"></code><button class="tool" id="d-copy" type="button">Copy</button></div>
+      </section>
+      <section aria-labelledby="size-h">
+        <h2 id="size-h">Size</h2>
+        <p id="d-size"></p>
+        <p class="small" id="d-from" hidden></p>
+        <div class="acts">
+          <a class="tool primary" id="d-source" target="_blank" rel="noopener">Full size at the source ↗</a>
+          <a class="tool" id="d-download" download>Download preview</a>
+          <a class="tool" id="d-download-a5" download hidden>Download A5</a>
+          <a class="tool" id="d-token">Make a token</a>
+        </div>
+      </section>
+      <p class="small desc" id="d-desc" hidden></p>
+      <p class="tags" id="d-tags"></p>
+    </div>
+  </article>
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">More from this book</h2>
+    <ul id="d-related" class="grid small"></ul>
+  </section>
+  <section class="related" aria-labelledby="sim-h">
+    <h2 id="sim-h">Similar pictures</h2>
+    <p class="small">Found by how the pictures look, from other books, with an image model (<a href="../about/ai.html">how</a>): a guide, not a catalogue.</p>
+    <ul id="d-similar" class="grid small"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Every picture here is, as far as we can tell, public domain in the UK and the US, but for a few artists’ packs under an open licence, marked on their pages. The catalogue is CC0; the code is MIT. <a href="../about/rights.html">Rights</a> · <a href="../about/ai.html">AI</a> · <a href="../about/takedown.html">Takedown</a>. <span id="built"></span></p>
+</footer>
+<div class="status" id="status" role="status"></div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

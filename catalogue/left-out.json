@@ -1,0 +1,1559 @@
+{
+ "_about": "Images left out of the site by eye, though their rights are fine: notebook covers, blank pages, pages that are mostly writing. apelles keeps them. Keyed by apelles key (C + image id); export.py holds each one and lists it in withheld.json with the reason.",
+ "images": [
+  {
+   "key": "C1029000026",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet de voyage du 25 juillet au 15 août 1835",
+   "why": "mostly handwriting"
+  },
+  {
+   "key": "C1029000027",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000048",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000052",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000091",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet de voyage du 25 juillet au 15 août 1835",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000159",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000177",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000178",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de voyage (16 juin - 19 juillet 1836)",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000180",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "mostly handwriting"
+  },
+  {
+   "key": "C1029000212",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000250",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de voyage (16 juin - 19 juillet 1836)",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000253",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet de voyage du 25 juillet au 15 août 1835",
+   "why": "mostly handwriting"
+  },
+  {
+   "key": "C1029000295",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de voyage (16 juin - 19 juillet 1836)",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000340",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000342",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "mostly handwriting"
+  },
+  {
+   "key": "C1029000357",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de voyage (16 juin - 19 juillet 1836)",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000407",
+   "collection": "victor-hugo-drawings",
+   "title": "Page vierge",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000410",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet de voyage du 25 juillet au 15 août 1835",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000424",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000426",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet de voyage du 25 juillet au 15 août 1835",
+   "why": "mostly handwriting"
+  },
+  {
+   "key": "C1029000442",
+   "collection": "victor-hugo-drawings",
+   "title": "Page vierge",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000495",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "a photograph of the closed notebook, not a drawing"
+  },
+  {
+   "key": "C1029000513",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de Juliette Drouet",
+   "why": "a photograph of the notebook's cover, not a drawing"
+  },
+  {
+   "key": "C1029000536",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet de voyage du 25 juillet au 15 août 1835",
+   "why": "mostly handwriting"
+  },
+  {
+   "key": "C1029000590",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "a photograph of the closed notebook, not a drawing"
+  },
+  {
+   "key": "C1029000603",
+   "collection": "victor-hugo-drawings",
+   "title": "Album de voyage (16 juin - 19 juillet 1836)",
+   "why": "a blank page"
+  },
+  {
+   "key": "C1029000608",
+   "collection": "victor-hugo-drawings",
+   "title": "Carnet Dessins ébauchés",
+   "why": "a photograph of the closed notebook, not a drawing"
+  },
+  {
+   "key": "C1030000154",
+   "collection": "jacques-callot",
+   "title": "Siège de Breda, deux feuilles de texte destinées à être réunies en une seule, première feuille",
+   "why": "printed text only: the Siege of Breda's title or key, not a picture"
+  },
+  {
+   "key": "C1030000188",
+   "collection": "jacques-callot",
+   "title": "Siège de Breda, titre et tables descriptives imprimées par l'éditeur Plantin à Anvers Tabula obsidionis bredanae",
+   "why": "printed text only: the Siege of Breda's title or key, not a picture"
+  },
+  {
+   "key": "C1030000207",
+   "collection": "jacques-callot",
+   "title": "Siège de Breda, feuille de texte sur quatre colonnes",
+   "why": "printed text only: the Siege of Breda's title or key, not a picture"
+  },
+  {
+   "key": "C1030000376",
+   "collection": "jacques-callot",
+   "title": "Siège de Breda, deux feuilles de texte destinées à être réunies en une seule, deuxième feuille",
+   "why": "printed text only: the Siege of Breda's title or key, not a picture"
+  },
+  {
+   "key": "C1030000004",
+   "collection": "jacques-callot",
+   "title": "Siège de La Rochelle, bordure des côtés, première bordure du haut à droite",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000005",
+   "collection": "jacques-callot",
+   "title": "Siège de la citadelle de Saint Martin dans l'Ile de Ré, première bordure du côté gauche, en haut",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000169",
+   "collection": "jacques-callot",
+   "title": "Siège de la citadelle de Saint Martin dans l'Ile de Ré, deuxième bordure du côté droit, en bas",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000186",
+   "collection": "jacques-callot",
+   "title": "Siège de La Rochelle, bordure des côtés, première bordure du haut à gauche",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000187",
+   "collection": "jacques-callot",
+   "title": "Siège de la citadelle de Saint Martin dans l'Ile de Ré, première bordure du côté droit, en haut",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000306",
+   "collection": "jacques-callot",
+   "title": "Siège de La Rochelle, bordure des côtés, deuxième bordure du bas à gauche",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000325",
+   "collection": "jacques-callot",
+   "title": "Siège de La Rochelle, bordure des côtés, deuxième bordure du bas à droite",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1030000411",
+   "collection": "jacques-callot",
+   "title": "Siège de la citadelle de Saint Martin dans l'Ile de Ré, deuxième bordure du côté gauche, en bas",
+   "why": "a strip of printed text from a siege map's border, not a picture"
+  },
+  {
+   "key": "C1031000010",
+   "collection": "dore-paris-musees",
+   "title": "Apothéose de la gentille chastelaine",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000091",
+   "collection": "dore-paris-musees",
+   "title": "Apothéose de la gentille chastelaine",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000132",
+   "collection": "dore-paris-musees",
+   "title": "Maistre Anseau treuve une espouse",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000134",
+   "collection": "dore-paris-musees",
+   "title": "Moribond",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000151",
+   "collection": "dore-paris-musees",
+   "title": "L'Assault",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000161",
+   "collection": "dore-paris-musees",
+   "title": "Retour de René Iallanges",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000182",
+   "collection": "dore-paris-musees",
+   "title": "L'Assault",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000236",
+   "collection": "dore-paris-musees",
+   "title": "Une exécution",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000274",
+   "collection": "dore-paris-musees",
+   "title": "Arrivée de la Fallotte",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000316",
+   "collection": "dore-paris-musees",
+   "title": "La Partie de dez",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000337",
+   "collection": "dore-paris-musees",
+   "title": "Consultation",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000351",
+   "collection": "dore-paris-musees",
+   "title": "Moribond",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000408",
+   "collection": "dore-paris-musees",
+   "title": "Pourmenaide",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000439",
+   "collection": "dore-paris-musees",
+   "title": "Pourmenaide",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000510",
+   "collection": "dore-paris-musees",
+   "title": "La Partie de dez",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000549",
+   "collection": "dore-paris-musees",
+   "title": "Une exécution",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000605",
+   "collection": "dore-paris-musees",
+   "title": "Arrivée de la Fallotte",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000620",
+   "collection": "dore-paris-musees",
+   "title": "Maistre Anseau treuve une espouse",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000641",
+   "collection": "dore-paris-musees",
+   "title": "Consultation",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000655",
+   "collection": "dore-paris-musees",
+   "title": "Retour de René Iallanges",
+   "why": "a photograph of the printing block, not a print"
+  },
+  {
+   "key": "C1031000023",
+   "collection": "dore-paris-musees",
+   "title": "Les guardiens de la rue Quincangrogne",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000026",
+   "collection": "dore-paris-musees",
+   "title": "Président du conseil des rats",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000029",
+   "collection": "dore-paris-musees",
+   "title": "Traict de pudeur",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000289",
+   "collection": "dore-paris-musees",
+   "title": "Le Voile des convenances",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000457",
+   "collection": "dore-paris-musees",
+   "title": "L'espoir",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000459",
+   "collection": "dore-paris-musees",
+   "title": "La fin du roman",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000624",
+   "collection": "dore-paris-musees",
+   "title": "Souvenirs de l'anticque",
+   "why": "mostly printed text, around a small ornament"
+  },
+  {
+   "key": "C1031000464",
+   "collection": "dore-paris-musees",
+   "title": "Le Succube ou Démon femelle",
+   "why": "a photograph of a printed contents page"
+  },
+  {
+   "key": "C1031000613",
+   "collection": "dore-paris-musees",
+   "title": "La victime de l'amour",
+   "why": "the book's title page: mostly type"
+  },
+  {
+   "key": "C1032000031",
+   "collection": "kuhnert-wild-life",
+   "title": "An Australian marsupial, the red kangaroo (Animal Biology, 1933)",
+   "why": "a printed text page from another book, with a small drawing"
+  },
+  {
+   "key": "C1034000103",
+   "collection": "gallen-kallela",
+   "title": "Viulunsoittajatar",
+   "why": "a faint pencil sketch on a nearly blank sheet"
+  },
+  {
+   "key": "C1034000351",
+   "collection": "gallen-kallela",
+   "title": "Viulunsoittajatar",
+   "why": "a faint pencil sketch on a nearly blank sheet"
+  },
+  {
+   "key": "C1035000062",
+   "collection": "hugo-simberg",
+   "title": "Panoraamakuva köynnöstä kantavista pojista, luonnos Tampereen tuomiokirkon lehterimaalauksia varten. Oikea puoli perusasettelultaan lähes lopullinen",
+   "why": "a narrow strip, nearly blank"
+  },
+  {
+   "key": "C1035000096",
+   "collection": "hugo-simberg",
+   "title": "Lintu (Harakka?), luonnos, ajateltu tässä Tampereen tuomiokirkon pohjoislehterin kaiteeseen",
+   "why": "a faint pencil sketch on a nearly blank sheet"
+  },
+  {
+   "key": "C1035000129",
+   "collection": "hugo-simberg",
+   "title": "Urkulehterin sivulla oleva ristiholvi, luonnos Tampereen tuomiokirkon maalauksia varten",
+   "why": "a faint sketch, mostly writing"
+  },
+  {
+   "key": "C1035000131",
+   "collection": "hugo-simberg",
+   "title": "Sketchbook",
+   "why": "a sketchbook's cover"
+  },
+  {
+   "key": "C1035000149",
+   "collection": "hugo-simberg",
+   "title": "Sketchbook",
+   "why": "a sketchbook's cover"
+  },
+  {
+   "key": "C1035000301",
+   "collection": "hugo-simberg",
+   "title": "Sketchbook",
+   "why": "a sketchbook's cover"
+  },
+  {
+   "key": "C1035000324",
+   "collection": "hugo-simberg",
+   "title": "Viisi ruusuornamenttiluonnosta  Tampereen tuomiokirkon lehterin alla oleviin lasimaalauksiin",
+   "why": "a narrow strip, nearly blank"
+  },
+  {
+   "key": "C1035000357",
+   "collection": "hugo-simberg",
+   "title": "Sketchbook",
+   "why": "a sketchbook's cover"
+  },
+  {
+   "key": "C1035000358",
+   "collection": "hugo-simberg",
+   "title": "Sketchbook",
+   "why": "a sketchbook's cover"
+  },
+  {
+   "key": "C1035000370",
+   "collection": "hugo-simberg",
+   "title": "Sketchbook",
+   "why": "a page of notes, mostly writing"
+  },
+  {
+   "key": "C1033000408",
+   "collection": "cuvier-animal-kingdom",
+   "title": "Cuvier's Animal Kingdom",
+   "why": "a plate of human 'races' (1830s race science): people shown as specimens, not art for games"
+  },
+  {
+   "key": "C1033001125",
+   "collection": "cuvier-animal-kingdom",
+   "title": "Cuvier's Animal Kingdom",
+   "why": "a blank page with a library stamp"
+  },
+  {
+   "key": "C1018000204",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000205",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000206",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000207",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000208",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000209",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000210",
+   "collection": "redon",
+   "title": "Brief aan Jan Veth",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000211",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000212",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000213",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000214",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000215",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000216",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000217",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000218",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000219",
+   "collection": "redon",
+   "title": "Briefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000220",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000221",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000222",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000223",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000224",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000225",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000226",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000227",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000228",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000229",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000230",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000231",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000232",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000233",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000234",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000235",
+   "collection": "redon",
+   "title": "Briefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000236",
+   "collection": "redon",
+   "title": "Briefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000237",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000238",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000239",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000240",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000241",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000242",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000243",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000244",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000245",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000246",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000247",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000248",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000249",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000250",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000251",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000252",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000253",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000254",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000255",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000256",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000257",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000259",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000260",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000261",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000262",
+   "collection": "redon",
+   "title": "Visitekaartje aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000263",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000264",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000265",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000266",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000267",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000268",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000269",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000270",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000271",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000272",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000273",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000274",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000275",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000276",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000277",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000278",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000279",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000280",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000281",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000282",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000283",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000284",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000285",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000286",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000287",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000288",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000289",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000290",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000291",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000292",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000293",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000294",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000295",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000296",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000297",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000298",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000299",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000300",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000301",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000302",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000303",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000304",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000305",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000306",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000307",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000308",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000309",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000310",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000311",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000312",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000313",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000314",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000315",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000316",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000317",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000318",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000319",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000320",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000321",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000322",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000323",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000324",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000325",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000326",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000327",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000328",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000329",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000330",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000331",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000332",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000333",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000334",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000335",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000336",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000337",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000338",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000339",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000340",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000341",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000342",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000343",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000344",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000345",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000346",
+   "collection": "redon",
+   "title": "Brief aan Max Dittmar Henkel",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000347",
+   "collection": "redon",
+   "title": "Brief aan Edmond Picard",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000349",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000351",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000352",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger en Anne Marie Louise van der Linden",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000353",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000354",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger en Anne Marie Louise van der Linden",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000355",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger en Anne Marie Louise van der Linden",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000356",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger en Anne Marie Louise van der Linden",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000357",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000358",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000359",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000360",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000361",
+   "collection": "redon",
+   "title": "Visitekaartje aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000362",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000363",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000364",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000365",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000366",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000367",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000368",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000369",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000370",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000371",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000372",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000373",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000374",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000375",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000376",
+   "collection": "redon",
+   "title": "Visitekaartje aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000377",
+   "collection": "redon",
+   "title": "Briefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000379",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000380",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000381",
+   "collection": "redon",
+   "title": "Prentbriefkaart aan Andries Bonger en Anne Marie Louise van der Linden",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000382",
+   "collection": "redon",
+   "title": "Brief aan Andries Bonger",
+   "why": "a letter or card, not a picture"
+  },
+  {
+   "key": "C1018000203",
+   "collection": "redon",
+   "title": "Brief aan Philip Zilcken",
+   "why": "a letter or card, not a picture"
+  }
+ ]
+}

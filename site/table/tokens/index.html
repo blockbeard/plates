@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token maker · Plates</title>
+<meta name="description" content="Make round or square tokens from public-domain art or your own, with frames, one look across a set, and PNGs to drop on your virtual tabletop. Nothing leaves your browser.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://plates.splatbook.app/table/tokens/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plates">
+<meta property="og:title" content="Token maker · Plates">
+<meta property="og:description" content="Make round or square tokens from public-domain art or your own, with frames, one look across a set, and PNGs to drop on your virtual tabletop. Nothing leaves your browser.">
+<meta property="og:url" content="https://plates.splatbook.app/table/tokens/">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="table.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../../">Plates</a>
+  <h1>Token maker</h1>
+  <nav class="doors" aria-label="Front doors"><a href="../../library/">Library</a><a href="../" aria-current="page">Table</a><a href="../../about/">About</a></nav>
+  <div class="presets">
+    <label for="preset">Preset</label>
+    <select id="preset"></select>
+    <span id="changed" class="changed" hidden>changed</span>
+    <button class="tool" id="p-save" type="button">Save as preset…</button>
+    <button class="tool" id="p-update" type="button" hidden>Update preset</button>
+    <button class="tool" id="p-export" type="button">Export</button>
+    <label class="tool file">Import<input id="p-import" type="file" accept=".json,application/json"></label>
+    <button class="tool quiet" id="p-delete" type="button" hidden>Delete preset</button>
+  </div>
+  <p class="local">Everything stays in this browser: nothing is uploaded.</p>
+</header>
+
+<main class="work">
+  <aside class="tray" aria-label="Tray">
+    <div class="tray-head"><h2>Tray</h2><span id="count"></span></div>
+    <ol id="tray"></ol>
+    <label class="tool file add">Add images<input id="add" type="file" accept="image/*" multiple></label>
+    <p class="hint">Or drop or paste images anywhere on the page.</p>
+  </aside>
+
+  <section class="stage" aria-label="Token">
+    <div class="well" id="well">
+      <canvas id="preview" width="720" height="720" tabindex="0" role="img" aria-describedby="crop-keys" aria-label="Token preview. Drag to move the art; scroll or pinch to zoom."></canvas>
+      <div class="empty" id="empty">
+        <p>Drop an image here to make a token</p>
+        <p class="hint">Your own art, or anything you have the right to use.</p>
+        <p class="hint">Or find a creature on <a href="../">the Table</a> or in <a href="../../library/">the Library</a>.</p>
+      </div>
+    </div>
+    <div class="crop" id="crop">
+      <label>Zoom <input id="zoom" type="range" min="-1.2" max="2.3" step="0.01" value="0"></label>
+      <label>Rotate <input id="rot" type="range" min="-180" max="180" step="1" value="0"></label>
+      <button class="tool" id="reset" type="button">Reset crop</button>
+      <label class="check"><input id="paper" type="checkbox"> Remove paper</label>
+      <label id="paper-t-wrap" hidden>Paper brightness <input id="paper-t" type="range" min="0.6" max="0.98" step="0.01" value="0.86"></label>
+      <p class="hint">Drag the art to move it; scroll or pinch to zoom. "Remove paper" clears white paper joined to the edges of engravings and drawings.</p>
+      <p class="hint" id="crop-keys">With the keyboard: Tab to the token, then the arrow keys move the art (Shift for bigger steps), + and − zoom, and 0 resets the crop.</p>
+    </div>
+    <div class="get" id="get" aria-label="Get this token" role="group">
+      <div class="row">
+        <button class="tool primary" id="dl" type="button">Download PNG</button>
+        <button class="tool" id="copy" type="button">Copy image</button>
+      </div>
+      <div class="row drag-row">
+        <img id="drag-token" draggable="true" width="60" height="60" alt="This token: drag it out" hidden>
+        <p class="hint">Or drag the token from here to your desktop to save it as a PNG (Chrome and Edge), or onto anything that takes a dropped image.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Style">
+    <section>
+      <h2>Shape and border</h2>
+      <div class="row">
+        <label>Shape <select data-k="shape"><option value="circle">Circle</option><option value="square">Square</option></select></label>
+        <label>Border <select data-k="border.style"><option value="none">None</option><option value="solid">Solid</option><option value="double">Double</option></select></label>
+      </div>
+      <div class="row" data-show="border">
+        <label class="grow">Width <input data-k="border.width" type="range" min="0.5" max="20" step="0.5"></label>
+        <input data-k="border.colour" type="color" aria-label="Border colour">
+      </div>
+      <div class="row" data-show="double">
+        <label class="grow">Inner ring <input data-k="border.innerWidth" type="range" min="0.5" max="10" step="0.5"></label>
+        <input data-k="border.innerColour" type="color" aria-label="Inner ring colour">
+      </div>
+      <p class="hint" data-show="frame-on">A frame replaces the border.</p>
+    </section>
+
+    <section>
+      <h2>Frame</h2>
+      <div class="row">
+        <select id="frame" aria-label="Frame"></select>
+        <label class="tool file">Add frame…<input id="frame-add" type="file" accept="image/png,image/webp"></label>
+      </div>
+      <div class="row" data-show="frame-on">
+        <label class="grow">Fit the art <input data-k="frame.adjust" type="range" min="-0.3" max="0.3" step="0.01"></label>
+        <button class="tool quiet" id="frame-del" type="button">Delete frame</button>
+      </div>
+      <p class="hint">A PNG with a transparent centre, laid over the token. The hole is found from the transparency.</p>
+    </section>
+
+    <section>
+      <h2>Restyle</h2>
+      <p class="hint">Applied to every token, so mixed art gets one look.</p>
+      <label class="slider">Even out light and dark <input data-k="restyle.levels" type="range" min="0" max="1" step="0.05"></label>
+      <label class="slider">Contrast <input data-k="restyle.contrast" type="range" min="-0.6" max="0.6" step="0.02"></label>
+      <label class="slider">Colour <input data-k="restyle.saturation" type="range" min="-1" max="1" step="0.05"></label>
+      <div class="row">
+        <label>Colour map <select data-k="restyle.map">
+          <option value="none">None</option><option value="mono">Monochrome</option>
+          <option value="duo">Two colours</option><option value="tri">Three colours</option></select></label>
+        <span class="swatches" data-show="map">
+          <input data-k="restyle.dark" type="color" aria-label="Dark colour">
+          <input data-k="restyle.mid" type="color" aria-label="Middle colour" data-show="tri">
+          <input data-k="restyle.light" type="color" aria-label="Light colour">
+        </span>
+      </div>
+      <div class="row">
+        <label>Posterise <select data-k="restyle.posterize" data-type="int">
+          <option value="0">Off</option><option value="2">2 levels</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option></select></label>
+      </div>
+      <div class="row">
+        <label class="grow">Ink <input data-k="restyle.ink" type="range" min="0" max="0.95" step="0.01"></label>
+        <span class="swatches" data-show="ink">
+          <input data-k="restyle.inkDark" type="color" aria-label="Ink colour">
+          <input data-k="restyle.inkLight" type="color" aria-label="Paper colour">
+        </span>
+      </div>
+      <label class="slider">Grain <input data-k="restyle.grain" type="range" min="0" max="1" step="0.05"></label>
+      <div class="row">
+        <label class="grow">Outline <input data-k="restyle.outline" type="range" min="0" max="12" step="0.5"></label>
+        <input data-k="restyle.outlineColour" type="color" aria-label="Outline colour">
+      </div>
+      <p class="hint">The outline goes round a cut-out figure: use it with "Remove paper" or a transparent PNG.</p>
+    </section>
+
+    <section>
+      <h2>Background</h2>
+      <div class="row">
+        <select data-k="background.mode" aria-label="Background"><option value="none">Transparent</option><option value="fill">Colour</option></select>
+        <input data-k="background.colour" type="color" aria-label="Background colour" data-show="fill">
+      </div>
+    </section>
+
+    <section>
+      <h2>Export</h2>
+      <div class="row">
+        <label>Size <select data-k="size" data-type="int">
+          <option value="256">256 px</option><option value="280">280 px</option><option value="400">400 px</option>
+          <option value="512">512 px</option><option value="1024">1024 px</option></select></label>
+      </div>
+      <p class="hint">Download PNG, Copy image and the drag-out token sit under the preview.</p>
+      <div class="row">
+        <button class="tool" id="dl-all" type="button">Download all as .zip</button>
+      </div>
+      <p class="hint">Roll20 takes files, not drags from web pages: drag the token to your desktop or download it, then drag the file in. "Copy image" puts the PNG on the clipboard for anything that takes a paste.</p>
+    </section>
+  </aside>
+</main>
+
+<dialog id="name-dlg">
+  <form method="dialog" class="card">
+    <label for="name-in">Preset name</label>
+    <input id="name-in" maxlength="80" required>
+    <div class="acts"><button type="button" id="name-cancel">Cancel</button><button value="ok" class="primary">Save</button></div>
+  </form>
+</dialog>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

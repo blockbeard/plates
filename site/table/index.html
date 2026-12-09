@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Table · Plates</title>
+<meta name="description" content="Public-domain pictures for game nights: browse creatures and scenes, and turn any picture into a token for your virtual tabletop.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://plates.splatbook.app/table/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plates">
+<meta property="og:title" content="The Table · Plates">
+<meta property="og:description" content="Public-domain pictures for game nights: browse creatures and scenes, and turn any picture into a token for your virtual tabletop.">
+<meta property="og:url" content="https://plates.splatbook.app/table/">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="doors.css">
+</head>
+<body class="blurring">
+<header class="bar">
+  <a class="home" href="../">Plates</a>
+  <nav class="doors" aria-label="Front doors"><a href="../library/">Library</a><a href="./" aria-current="page">Table</a><a href="../about/">About</a></nav>
+  <form class="find" id="find" role="search">
+    <label class="sr" for="q">Search the pictures</label>
+    <input id="q" type="search" placeholder="goblin, tavern, sea serpent…" autocomplete="off" enterkeyhint="search">
+  </form>
+  <label class="blur-switch"><input type="checkbox" id="blur-on" checked> Blur nudity</label>
+  <a class="tool primary" href="tokens/">Token maker</a>
+</header>
+
+<nav class="tabs" aria-label="Doors">
+  <a href="./" data-door="">Both</a>
+  <a href="./?door=creatures" data-door="creatures">Creatures</a>
+  <a href="./?door=scenes" data-door="scenes">Scenes</a>
+</nav>
+
+<main id="front"><p class="loading">Loading the catalogue…</p></main>
+
+<main id="list" hidden>
+  <p class="crumbs" id="crumbs"></p>
+  <h1 class="list-h" id="list-h" tabindex="-1"></h1>
+  <p class="summary" id="summary" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+  <div class="more-wrap" id="more-wrap" hidden><button class="tool" id="more" type="button">More</button></div>
+</main>
+
+<dialog id="look" aria-labelledby="l-title">
+  <div class="look">
+    <figure class="l-plate">
+      <img id="l-img" alt="" draggable="true">
+      <button class="unblur" id="l-unblur" type="button" hidden>Show the picture</button>
+    </figure>
+    <div class="l-facts">
+      <button class="tool quiet close" id="l-close" type="button" aria-label="Close">✕</button>
+      <h2 id="l-title"></h2>
+      <p class="who" id="l-who"></p>
+      <div class="acts">
+        <a class="tool primary" id="l-token">Make a token</a>
+        <a class="tool" id="l-download" download>Download</a>
+      </div>
+      <p class="hint">Or drag the picture onto your desktop, or into a VTT that takes dropped images.</p>
+      <p class="small" id="l-credit"></p>
+      <p class="small"><a id="l-page">Rights, full size and source in the Library</a></p>
+      <div class="l-nav">
+        <button class="tool" id="l-prev" type="button">← Previous</button>
+        <span id="l-pos"></span>
+        <button class="tool" id="l-next" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <p>Every picture here is, as far as we can tell, public domain in the UK and the US: use it at your table, change it, sell what you make. Check your own country. A few artists’ packs are under an open licence instead: use them the same way, with the credit their pages give. <a href="../about/rights.html">Rights</a> · <a href="../about/ai.html">AI</a> · <a href="../about/takedown.html">Takedown</a>. <span id="built"></span></p>
+</footer>
+<div class="status" id="status" role="status"></div>
+<script type="module" src="js/browse.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

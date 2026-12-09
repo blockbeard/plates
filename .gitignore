@@ -1,0 +1,7 @@
+site/_test/
+.DS_Store
+site/data/
+site/img
+catalogue/withheld.json
+__pycache__/
+site/dl

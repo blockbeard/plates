@@ -1,0 +1,68 @@
+{
+ "name": "John Bauer",
+ "roots": [
+  "Category:John Bauer",
+  "Category:Works by John Bauer",
+  "Category:Watercolor paintings by John Bauer",
+  "Category:Photographs of John Bauer",
+  "Category:Google Art Project works by John Bauer",
+  "Category:John Bauer-monumentet"
+ ],
+ "tree": {
+  "Category:John Bauer": {
+   "depth": 0,
+   "files": 13,
+   "subcats": 3
+  },
+  "Category:Google Art Project works by John Bauer": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Photographs of John Bauer": {
+   "depth": 0,
+   "files": 26,
+   "subcats": 0
+  },
+  "Category:Watercolor paintings by John Bauer": {
+   "depth": 0,
+   "files": 1,
+   "subcats": 0
+  },
+  "Category:Works by John Bauer": {
+   "depth": 0,
+   "files": 96,
+   "subcats": 5
+  },
+  "Category:John Bauer-monumentet": {
+   "depth": 0,
+   "files": 5,
+   "subcats": 0
+  },
+  "Category:Bland tomtar och troll (Among gnomes and trolls)": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 2
+  },
+  "Category:Fädernas gudasaga (Our Fathers' Godsaga)": {
+   "depth": 1,
+   "files": 10,
+   "subcats": 0
+  },
+  "Category:Sagoprinsessan": {
+   "depth": 1,
+   "files": 3,
+   "subcats": 0
+  },
+  "Category:Bland tomtar och troll (Among gnomes and trolls) by year of edition": {
+   "depth": 2,
+   "files": 0,
+   "subcats": 8
+  },
+  "Category:Bland tomtar och troll (Among gnomes and trolls) by tale": {
+   "depth": 2,
+   "files": 0,
+   "subcats": 27
+  }
+ }
+}

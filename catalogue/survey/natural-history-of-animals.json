@@ -1,0 +1,112 @@
+{
+ "name": "Natural History of Animals",
+ "roots": [
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1863)",
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1854)",
+  "Category:Natural history of animals (1895)",
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1837)",
+  "Category:Natural history of animals",
+  "Category:The animal kingdom - arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1849)",
+  "Category:Tracts on the natural history of animals and vegetables",
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1834)",
+  "Category:The natural history of animals (microform) - containing the anatomical description of several creatures dissected by the Royal Academy of Sciences at Paris (1702)",
+  "Category:The animal kingdom, arranged according to its organization, serving as a foundation for the natural history of animals"
+ ],
+ "tree": {
+  "Category:The animal kingdom, arranged according to its organization, serving as a foundation for the natural history of animals": {
+   "depth": 0,
+   "files": 114,
+   "subcats": 7
+  },
+  "Category:The animal kingdom - arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1849)": {
+   "depth": 0,
+   "files": 26,
+   "subcats": 0
+  },
+  "Category:Natural history of animals": {
+   "depth": 0,
+   "files": 40,
+   "subcats": 0
+  },
+  "Category:The natural history of animals (microform) - containing the anatomical description of several creatures dissected by the Royal Academy of Sciences at Paris (1702)": {
+   "depth": 0,
+   "files": 2,
+   "subcats": 0
+  },
+  "Category:Natural history of animals (1895)": {
+   "depth": 0,
+   "files": 12,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1854)": {
+   "depth": 0,
+   "files": 52,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1863)": {
+   "depth": 0,
+   "files": 12,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1834)": {
+   "depth": 0,
+   "files": 1132,
+   "subcats": 1
+  },
+  "Category:The animal kingdom, arranged after its organization, forming a natural history of animals, and an introduction to comparative anatomy (1837)": {
+   "depth": 0,
+   "files": 378,
+   "subcats": 0
+  },
+  "Category:Tracts on the natural history of animals and vegetables": {
+   "depth": 0,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:The animal kingdom: arranged in conformity with its organization": {
+   "depth": 1,
+   "files": 0,
+   "subcats": 6
+  },
+  "Category:Cuvier's animal kingdom - arranged according to its organization (1840)": {
+   "depth": 1,
+   "files": 4,
+   "subcats": 0
+  },
+  "Category:Unidentified bird illustrations in 'The Animal Kingdom' (1834 book)": {
+   "depth": 1,
+   "files": 55,
+   "subcats": 0
+  },
+  "Category:The animal kingdom: Mammalia (1827)": {
+   "depth": 2,
+   "files": 130,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged in conformity with its organization: Fossils": {
+   "depth": 2,
+   "files": 46,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged in conformity with its organization: Reptilia": {
+   "depth": 2,
+   "files": 25,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged in conformity with its organization: Annelida, Crustacea, and Arachnida": {
+   "depth": 2,
+   "files": 18,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged in conformity with its organization: Insects": {
+   "depth": 2,
+   "files": 27,
+   "subcats": 0
+  },
+  "Category:The animal kingdom, arranged in conformity with its organization: Aves": {
+   "depth": 2,
+   "files": 1,
+   "subcats": 0
+  }
+ }
+}
