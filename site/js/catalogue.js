@@ -137,6 +137,9 @@ export function dragFile(img, url) {
   };
 }
 
+const FIREFOX = typeof navigator !== 'undefined' && /\bFirefox\//.test(navigator.userAgent);
+const attr = t => t.replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[c]);
+
 /** Fill a picture's drag with its download file's bytes, once dragFile has them: as a file, and
     as a DownloadURL whose data is already here, so an app reading it at once gets the whole file.
     False when they aren't fetched yet, so the caller falls back to the address. */
@@ -144,11 +147,13 @@ export function pictureDrag(e, img, name) {
   const d = img._drag;
   if (!d || d.url !== img.dataset.want || img.src !== d.data) return false;
   const file = name.replace(/\.[a-z]+$/i, '') + (d.type === 'image/png' ? '.png' : '.jpg');
-  // Chrome adds the image itself as a file as well, which Miro needs; it's the same file (see
-  // dragFile), and Zoom shows identical files once
   e.dataTransfer.effectAllowed = 'copy';
   e.dataTransfer.setData('DownloadURL', `${d.type}:${file.replace(/:/g, ' ')}:${d.data}`);
   e.dataTransfer.setData('text/uri-list', d.data);
+  if (FIREFOX) return true;   // Firefox hands over the dragged image as a file itself (the same file, see dragFile); a second makes Zoom show two
+  // Owlbear fetches the image address in the drag's HTML and gives up on an error; its security
+  // rules block a data: address, so it gets the file's web address instead
+  e.dataTransfer.setData('text/html', `<img src="${d.url}" alt="${attr(file.replace(/\.[a-z]+$/i, ''))}">`);
   try { e.dataTransfer.items.add(new File([d.blob], file, { type: d.type })); } catch { /* not in this browser */ }
   return true;
 }

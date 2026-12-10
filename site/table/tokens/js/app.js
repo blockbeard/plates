@@ -473,7 +473,7 @@ $('#copy').addEventListener('click', async () => {
 });
 // Dragging the token out. Chrome and Edge save a DownloadURL drag to the desktop as a file, so
 // Roll20 (which takes only files) is one drag away; the data URL also goes as a link for anything
-// that takes dropped images, and the PNG as a file where the browser allows it.
+// that takes dropped images, and the PNG as a file where the browser doesn't add one itself.
 $('#drag-token').addEventListener('dragstart', e => {
   const t = cur(); if (!t) { e.preventDefault(); return; }
   // the PNG the tile shows (see refreshDragToken); made afresh only if a change hasn't reached it
@@ -482,6 +482,10 @@ $('#drag-token').addEventListener('dragstart', e => {
   e.dataTransfer.effectAllowed = 'copy';
   e.dataTransfer.setData('DownloadURL', `image/png:${name}:${url}`);
   e.dataTransfer.setData('text/uri-list', url);
+  if (/\bFirefox\//.test(navigator.userAgent)) return;   // Firefox adds the dragged image as a file itself; a second makes Zoom show two
+  // Owlbear fetches the image address in the drag's HTML and gives up on an error, and it may not
+  // fetch a data: address; with no HTML it takes the file instead
+  e.dataTransfer.setData('text/html', '');
   try { e.dataTransfer.items.add(new File([bytes], name, { type: 'image/png' })); } catch { /* not in this browser */ }
 });
 $('#dl-all').addEventListener('click', async () => {
