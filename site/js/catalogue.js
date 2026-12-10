@@ -150,10 +150,10 @@ export function pictureDrag(e, img, name) {
   e.dataTransfer.effectAllowed = 'copy';
   e.dataTransfer.setData('DownloadURL', `${d.type}:${file.replace(/:/g, ' ')}:${d.data}`);
   e.dataTransfer.setData('text/uri-list', d.data);
-  if (FIREFOX) return true;   // Firefox hands over the dragged image as a file itself (the same file, see dragFile); a second makes Zoom show two
   // Owlbear fetches the image address in the drag's HTML and gives up on an error; its security
-  // rules block a data: address, so it gets the file's web address instead
-  e.dataTransfer.setData('text/html', `<img src="${d.url}" alt="${attr(file.replace(/\.[a-z]+$/i, ''))}">`);
+  // rules block a data: address, so Chrome and Safari give it the file's web address instead.
+  // Firefox's own HTML already works there, and changing it breaks Owlbear in Firefox.
+  if (!FIREFOX) e.dataTransfer.setData('text/html', `<img src="${d.url}" alt="${attr(file.replace(/\.[a-z]+$/i, ''))}">`);
   try { e.dataTransfer.items.add(new File([d.blob], file, { type: d.type })); } catch { /* not in this browser */ }
   return true;
 }
