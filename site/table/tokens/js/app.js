@@ -474,7 +474,7 @@ $('#copy').addEventListener('click', async () => {
 // Dragging the token out. Chrome and Edge save a DownloadURL drag to the desktop as a file, so
 // Roll20 (which takes only files) is one drag away; the data URL also goes as a link for anything
 // that takes dropped images, and the PNG as a file where the browser allows it. Owlbear can't take
-// it from Chrome or Safari (a token has no web address it may fetch): the page says to paste.
+// it from Chrome or Safari (a token has no web address it may fetch): the page points to the buttons.
 $('#drag-token').addEventListener('dragstart', e => {
   const t = cur(); if (!t) { e.preventDefault(); return; }
   // the PNG the tile shows (see refreshDragToken); made afresh only if a change hasn't reached it
