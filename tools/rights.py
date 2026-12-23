@@ -45,13 +45,18 @@ def death_year(artist_dates: Optional[str]) -> Optional[int]:
     return int(m.group(1)) if m else None
 
 
-def classify(f: Facts, build_year: int) -> Verdict:
+def classify(f: Facts, build_year: int, undated_ok: bool = False) -> Verdict:
+    """undated_ok: the collection is a named exception on the Rights page (its undated_ok in
+    catalogue/collections.json): work out of US copyright goes out though its artist is unknown
+    or can't be dated. An artist whose dates are known is still judged by them."""
     uk_cutoff = build_year - 70      # UK: life plus 70, to the end of the year: died before this year
     us_cutoff = build_year - 95      # US: published before this year is public domain
 
     if f.death_year is None:
         if f.year is not None and f.year <= build_year - OLD_WORK_YEARS:
             return Verdict(PD_BOTH, f"no author dates, but made in {f.year}")
+        if undated_ok and f.year is not None and f.year < us_cutoff:
+            return Verdict(PD_BOTH, f"published in {f.year}; artist unknown or not dated: an exception, explained on the Rights page")
         return Verdict(UNKNOWN, "no author dates")
 
     year = f.year

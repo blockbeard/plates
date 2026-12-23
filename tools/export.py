@@ -382,7 +382,8 @@ def check(r, f, args):
         lic = Verdict("ok", f"{f['licence']['name']}: use, change and sell, with the credit")
         return (("no file", "no picture file") if not os.path.exists(os.path.join(args.thumbs, r["key"] + ".webp"))
                 else ("ok", lic, lic))
-    v = classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year)
+    v = classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year,
+                 bool(f.get("undated_ok")))
     if v.status != PD_BOTH:
         return (v.status, f"{v.status}: {v.reason}" + (f"; free from 1 January {v.free_from}" if v.free_from else ""))
     s = scan_ok(r["image_licence"], f["scan"])

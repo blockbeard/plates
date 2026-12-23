@@ -53,6 +53,14 @@ class Classify(unittest.TestCase):
         self.check(Facts(None, 1820, "JP", "JP"), PD_BOTH)       # old enough
         self.check(Facts(None, None, None, None), UNKNOWN)
 
+    def test_undated_exception(self):     # Buel's Sea and Land, 1887
+        self.assertEqual(classify(Facts(None, 1887, "US", "US"), 2026).status, UNKNOWN)
+        self.assertEqual(classify(Facts(None, 1887, "US", "US"), 2026, undated_ok=True).status, PD_BOTH)
+        # never for work still in US copyright, work with no year, or an artist known to be protected
+        self.assertEqual(classify(Facts(None, 1931, "US", "US"), 2026, undated_ok=True).status, UNKNOWN)
+        self.assertEqual(classify(Facts(None, None, "US", "US"), 2026, undated_ok=True).status, UNKNOWN)
+        self.assertEqual(classify(Facts(1960, 1887, "GB", "GB"), 2026, undated_ok=True).status, UK_PROTECTED)
+
     def test_missing_nationality_when_it_matters(self):
         self.check(Facts(1966, 1925, None, "US"), UNKNOWN)
 

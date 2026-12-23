@@ -1,5 +1,5 @@
 {
-  "_about": "Facts per collection that the rights check needs (plan §3.3), and each collection's introduction. A collection with a licence (open-licence art, plan §6.7) skips the public-domain check and goes out under that licence, with its credit on every picture (changed: the credit for a token or other change, where the artist words it differently). A collection not listed here is never exported. nationality and origin are ISO country codes; scan is the fallback when images carry no licence of their own: free; seller-allows (a bought pack whose seller allows any use: plan §3.5); or bought (a bought pack whose terms are unchecked: held). undated: what an undated picture of a recent pack is filed under (e.g. 2000s); undated pictures of other collections get their artist's working life instead.",
+  "_about": "Facts per collection that the rights check needs (plan §3.3), and each collection's introduction. A collection with a licence (open-licence art, plan §6.7) skips the public-domain check and goes out under that licence, with its credit on every picture (changed: the credit for a token or other change, where the artist words it differently). A collection not listed here is never exported. nationality and origin are ISO country codes; scan is the fallback when images carry no licence of their own: free; seller-allows (a bought pack whose seller allows any use: plan §3.5); or bought (a bought pack whose terms are unchecked: held). undated: what an undated picture of a recent pack is filed under (e.g. 2000s); undated pictures of other collections get their artist's working life instead. undated_ok: a named exception to the rule on work with no artist's dates (tools/rights.py), with the reason; the Rights page must explain it.",
   "collections": {
     "rackham":       {"nationality": "GB", "origin": "GB", "scan": "seller-allows",
                       "intro": "Arthur Rackham's illustrations for fairy tales, Shakespeare and the Ring cycle."},
@@ -101,6 +101,9 @@
     "bilibin":       {"nationality": "RU", "origin": "RU", "scan": "free",
                       "intro": "Ivan Bilibin's Russian fairy tales: Baba Yaga, firebirds and ornate borders."},
     "dore":          {"nationality": "FR", "origin": "FR", "scan": "free",
-                      "intro": "Gustave Doré's engravings for Dante, the Bible, Don Quixote and the Ancient Mariner."}
+                      "intro": "Gustave Doré's engravings for Dante, the Bible, Don Quixote and the Ancient Mariner."},
+    "sea-and-land":  {"nationality": "US", "origin": "US", "scan": "free",
+                      "undated_ok": "decided 23 December 2026: published 1887; explained on the Rights page",
+                      "intro": "Sea serpents, devil-fish, prehistoric beasts and a man-eating plant, from an American book of wonders of 1887."}
   }
 }
