@@ -33,6 +33,35 @@ test("a book's own name doesn't put its pages in a category", () => {
   assert.deepEqual(category(doorIndex(docs2), vocab, docs2, 'fire'), [1]);
 });
 
+test('a floor plan goes under Maps and plans, whatever rooms it names', () => {
+  n = 0;
+  const docs = [{ ...doc('Cawdor Castle: plan', 'Cawdor Castle', 'c', { tags: 'floor plan; hall; prison; castle plan' }), kind: 'plan' },
+    { ...doc('Cawdor Castle: view from South', 'Cawdor Castle', 'c', { tags: 'fortress; tower house' }), kind: 'illustration' }];
+  const ix = doorIndex(docs);
+  assert.deepEqual(category(ix, vocab, docs, 'map'), [0]);
+  assert.deepEqual(category(ix, vocab, docs, 'castle'), [1]);
+  for (const t of ['interior', 'dungeon']) assert.deepEqual(category(ix, vocab, docs, t), []);
+});
+
+test('a book of machines keeps its machines, though its name says so', () => {
+  n = 0;
+  const docs = [doc('Hand mill turned by a running man', 'Böckler, New Theatre of Machines, 1661', 'wondrous-machines', { tags: 'machine; mill' }),
+    doc('Maze 3', 'Mazes and knot gardens', 'boeckler-fountains', { tags: 'maze; garden; map' })];
+  const ix = doorIndex(docs);
+  assert.deepEqual(category(ix, vocab, docs, 'machine'), [0]);
+  assert.deepEqual(category(ix, vocab, docs, 'maze'), [1]);
+  assert.deepEqual(category(ix, vocab, docs, 'map'), [1]);
+});
+
+test('the Scottish sets are sorted by their tags, not their captions', () => {
+  n = 0;
+  const docs = [doc('Cawdor Castle: view from the South', 'Cawdor Castle', 'scottish-castles', { tags: 'fortress; tower house' }),
+    doc('Sundial, Drummond Castle', 'Drummond Castle', 'scottish-sundials', { tags: 'sundial; clock' })];
+  const ix = doorIndex(docs);
+  assert.deepEqual(category(ix, vocab, docs, 'castle'), [0]);
+  assert.deepEqual(category(ix, vocab, docs, 'landscape'), []);
+});
+
 test('collections take turns, and scenes put wide pictures first', () => {
   n = 0;
   const docs = [doc('Dancing giant', 'Disparates', 'goya'), doc('Dancing giant', 'Disparates', 'goya'),

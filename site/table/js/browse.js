@@ -94,7 +94,7 @@ let shown = [], showing = 0, byWord = Infinity, lastList = null, wired = false;
 
 function card(d, st) {
   const a = (d.tw && d.th) ? d.tw / d.th : 0.75;
-  return h('li', { class: d.blur ? 'blur' : null, style: `--a:${a.toFixed(3)}` },
+  return h('li', { class: d.blur ? (d.blur === 2 ? 'blur sensitive' : 'blur') : null, style: `--a:${a.toFixed(3)}` },
     link({ ...st, i: d.key }, h('a', { 'data-key': d.key },
       h('img', { src: imgUrl(d), alt: d.title, loading: 'lazy', decoding: 'async', width: d.tw || null, height: d.th || null }))),
     h('span', { class: 'cap', text: d.title + (d.artist ? ' · ' + d.artist : '') }));

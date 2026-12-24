@@ -11,7 +11,8 @@ Reads only; stdlib only, but for numpy in tools/similar.py. What leaves:
   - never explicit work (plan §9.4): the source's own flag, or words such as shunga or coitus
   - never retired images or duplicates of a better scan
   - never images left out by eye in catalogue/left-out.json (covers, blank pages, pages of writing)
-  - nudity blurred: by its words, or marked by eye in catalogue/blur.json
+  - nudity blurred: by its words, or marked by eye in catalogue/blur.json; that file also marks a few
+    sensitive pictures (an execution, a caricature), blurred under their own label
   - descriptions only from CC0 and public-domain-mark sources, never machine-translated ones
     (the translations may come from a non-commercial model, plan §3.5)
 
@@ -68,6 +69,8 @@ JP_COLLECTIONS = {"japanese-prints", "hokusai", "ohara-koson", "yokai-books", "j
 # apelles.sqlite and a picture score come later.
 NUDITY = re.compile(r"\b(nud(e|es|ity)|naked|bathers?|bathing women|venus|nymphs?|female nudes|"
                     r"male nudes|nudes in art|toplessness|breasts?|naakt\w*|nakn\w*|nackt\w*)\b", re.I)
+
+NUDE, SENSITIVE = 1, 2      # the blur column in list.json
 
 FREE_DESCRIPTION = re.compile(r"^(cc0|public domain mark)", re.I)
 
@@ -140,7 +143,9 @@ def main():
         print(f"  no download sizes at {args.sizes}: pictures go out with the source link only")
     args.left_out = {x["key"]: x["why"] for x in
                      json.load(open(os.path.join(ROOT, "catalogue", "left-out.json")))["images"]}
-    args.blur = {x["key"] for x in json.load(open(os.path.join(ROOT, "catalogue", "blur.json")))["images"]}
+    marks = json.load(open(os.path.join(ROOT, "catalogue", "blur.json")))
+    args.blur = {x["key"]: SENSITIVE if x.get("kind") == "sensitive" else NUDE for x in marks["images"]}
+    args.show = {x["key"] for x in marks["show"]}
 
     db = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
@@ -189,9 +194,15 @@ def main():
     members += [{"id": r["id"], "group": r["duplicate_of"] or r["id"], "ok": False, "pixels": 0,
                  "explicit": held[r["id"]][0] == "explicit"} for r in rows if r["id"] in held]
     chosen, covered = choose_copies(members)
-    # Blurring is per picture too: if any copy's words say nudity, every copy is blurred.
+    # Blurring is per picture too: if any copy's words say nudity, every copy is blurred. Nudity's
+    # label wins where copies differ.
     group_of = {m["id"]: m["group"] for m in members}
-    nude_groups = {group_of[r["id"]] for r in rows if r["id"] in group_of and needs_blur(r, args.blur)}
+    blur_groups = {}
+    for r in rows:
+        why = r["id"] in group_of and needs_blur(r, args.blur, args.show)
+        if why:
+            g = group_of[r["id"]]
+            blur_groups[g] = min(why, blur_groups.get(g, why))
     by_id = {r["id"]: r for r in rows}
     for i, (status, why) in sorted(held.items()):
         r = by_id[i]
@@ -213,8 +224,8 @@ def main():
             continue
         slug, key = r["collection"], r["key"]
         tally["published"] += 1
-        blur = group_of[r["id"]] in nude_groups
-        tally["blurred"] += blur
+        blur = blur_groups.get(group_of[r["id"]], 0)
+        tally["blurred"] += bool(blur)
 
         desc = ""
         if r["description"] and not r["description_mt"] and FREE_DESCRIPTION.match(r["image_licence"] or ""):
@@ -242,7 +253,7 @@ def main():
             r["kind"] or "",                       # 6
             r["thumb_w"] or 0, r["thumb_h"] or 0,  # 7, 8
             lw, lh,                                # 9, 10
-            1 if blur else 0,                      # 11
+            blur,                                  # 11: 1 nudity, 2 sensitive in another way
             "; ".join(tags + ([r["medium"]] if r["medium"] else [])),   # 12 extra search words
             file_version(os.path.join(args.thumbs, key + ".webp")),   # 13 the thumbnail's version
             est,                                   # 14 undated: the artist's working life
@@ -252,7 +263,7 @@ def main():
             "book": r["grp"] or "", "page": r["page"] or "", "year": r["year"], "date": r["date"] or "",
             "medium": r["medium"] or "", "kind": r["kind"] or "", "w": w, "h": h,
             "source": r["source_url"] or "", "scan": (r["image_licence"] or "").replace("\n", " ") or s.reason,
-            "rights": v.reason, "description": desc, "tags": tags, "blur": blur,
+            "rights": v.reason, "description": desc, "tags": tags, "blur": bool(blur),
             **({"licence": facts[slug]["licence"]} if "licence" in facts[slug] else {}),
             **({"est": est} if est else {}),
             **({"dl": dl} if dl else {}),
@@ -376,9 +387,10 @@ def file_version(path):
     return h.hexdigest()[:8]
 
 
-def needs_blur(r, marked):
-    """Nudity by its words, or marked by eye in catalogue/blur.json where the words say nothing."""
-    return r["key"] in marked or bool(NUDITY.search(words_of(r)))
+def needs_blur(r, marked, show=()):
+    """Why a picture is blurred: NUDE or SENSITIVE, or 0 if it isn't. Marked by eye in
+    catalogue/blur.json, or nudity by its words unless that file says to show it (a Venus flytrap)."""
+    return marked.get(r["key"]) or (NUDE if r["key"] not in show and NUDITY.search(words_of(r)) else 0)
 
 
 def words_of(r):

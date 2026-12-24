@@ -1,5 +1,5 @@
 {
- "_about": "Pictures blurred by eye (plan §9.3) because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Keyed by apelles key (C + image id). Blurring covers every copy of the picture.",
+ "_about": "Pictures blurred by eye (plan §9.3) because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Those with kind 'sensitive' are blurred for another reason, given in 'why', and the site says so. 'show' lists pictures the rule would blur by a word (a Venus flytrap) that show nothing. Keyed by apelles key (C + image id). Blurring covers every copy of the picture.",
  "images": [
   {
    "key": "C1034000201",
@@ -374,12 +374,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1048000481",
-   "collection": "gessner",
-   "title": "Catfish (Silurus)",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1048000702",
    "collection": "gessner",
    "title": "Hairy wild man",
@@ -578,12 +572,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1054000160",
-   "collection": "aldrovandi",
-   "title": "Half man, half dog",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1055000335",
    "collection": "jonston",
    "title": "Merman and mermaid",
@@ -632,12 +620,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1056000030",
-   "collection": "schott",
-   "title": "Three-headed scaly monster (Monstrum triceps)",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1058000001",
    "collection": "dance-of-death",
    "title": "The Creation of Eve",
@@ -662,33 +644,9 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000057",
-   "collection": "monster-finds",
-   "title": "Centaur watching fish",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000061",
-   "collection": "monster-finds",
-   "title": "Nessus and Deianeira",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000062",
-   "collection": "monster-finds",
-   "title": "Raging centaur",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000064",
    "collection": "monster-finds",
    "title": "The education of Achilles",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000065",
-   "collection": "monster-finds",
-   "title": "The wounded centaur",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -806,21 +764,9 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000151",
-   "collection": "monster-finds",
-   "title": "Fairies under a Gothic arch",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000153",
    "collection": "monster-finds",
    "title": "Fairy song",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000154",
-   "collection": "monster-finds",
-   "title": "Fairy with dragonfly wings",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -962,12 +908,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000269",
-   "collection": "monster-finds",
-   "title": "Hercules and the Hydra",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000275",
    "collection": "monster-finds",
    "title": "Adam and Eve with Iblis and the serpent",
@@ -1052,12 +992,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000328",
-   "collection": "monster-finds",
-   "title": "Swimming mermaid",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000329",
    "collection": "monster-finds",
    "title": "The land baby",
@@ -1112,12 +1046,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000340",
-   "collection": "monster-finds",
-   "title": "Theseus kills the Minotaur",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000344",
    "collection": "monster-finds",
    "title": "Headless, one-legged and one-eyed men",
@@ -1154,39 +1082,9 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000397",
-   "collection": "monster-finds",
-   "title": "Faun",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000398",
-   "collection": "monster-finds",
-   "title": "Faun and nymph",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000399",
    "collection": "monster-finds",
    "title": "Faun and youth",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000401",
-   "collection": "monster-finds",
-   "title": "Faun whistling to a blackbird",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000402",
-   "collection": "monster-finds",
-   "title": "Pan",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000403",
-   "collection": "monster-finds",
-   "title": "Pan",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -1340,33 +1238,15 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000528",
-   "collection": "monster-finds",
-   "title": "The wolf-men",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000536",
    "collection": "monster-finds",
    "title": "The wild people",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1062000538",
-   "collection": "monster-finds",
-   "title": "Wild man",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1062000539",
    "collection": "monster-finds",
    "title": "Wild man and wild woman",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000540",
-   "collection": "monster-finds",
-   "title": "Wild man on the shore",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -1379,12 +1259,6 @@
    "key": "C1062000558",
    "collection": "monster-finds",
    "title": "Leaving for the sabbath",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1062000568",
-   "collection": "monster-finds",
-   "title": "The witches' ride",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -1508,12 +1382,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1063000277",
-   "collection": "old-book-creatures",
-   "title": "Juno in a goatskin with spear and shield",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1063000280",
    "collection": "old-book-creatures",
    "title": "Three sirens",
@@ -1610,12 +1478,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1063000364",
-   "collection": "old-book-creatures",
-   "title": "Blemmye, a man with his face in his chest",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1063000366",
    "collection": "old-book-creatures",
    "title": "Lion-maned ape with a staff",
@@ -1661,12 +1523,6 @@
    "key": "C1063000458",
    "collection": "old-book-creatures",
    "title": "Bather at the river",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1063000464",
-   "collection": "old-book-creatures",
-   "title": "Man with a club attacking four brothers",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -1772,12 +1628,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1067000035",
-   "collection": "rarer-monsters",
-   "title": "The Colossus of Rhodes, standing",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1067000036",
    "collection": "rarer-monsters",
    "title": "The Colossus of the Sun",
@@ -1862,12 +1712,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1067000213",
-   "collection": "rarer-monsters",
-   "title": "Typhon with a tail of snakes",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1067000238",
    "collection": "rarer-monsters",
    "title": "In the waves (Ondine)",
@@ -1940,12 +1784,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1069000440",
-   "collection": "found-creatures",
-   "title": "Pan piping to the sea children",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1069000151",
    "collection": "found-creatures",
    "title": "A giant and the pygmies",
@@ -1967,24 +1805,6 @@
    "key": "C1069000156",
    "collection": "found-creatures",
    "title": "Pluto",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1069000154",
-   "collection": "found-creatures",
-   "title": "An ambush in the forest",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1070000034",
-   "collection": "dungeons-and-maps",
-   "title": "Soldiers in a tented camp",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1069000153",
-   "collection": "found-creatures",
-   "title": "Air, from the Four Elements",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -2012,21 +1832,9 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1069000269",
-   "collection": "found-creatures",
-   "title": "Glaucus, half man and half fish",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1069000064",
    "collection": "found-creatures",
    "title": "A satyr and a ram fighting",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
-   "key": "C1069000070",
-   "collection": "found-creatures",
-   "title": "Satan thrown into Hell",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
@@ -2084,12 +1892,6 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1074000084",
-   "collection": "met-finds",
-   "title": "The colossus of the Apennines",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1074000266",
    "collection": "met-finds",
    "title": "Hercules and the serpent Ladon",
@@ -2102,22 +1904,459 @@
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1068000004",
-   "collection": "old-book-finds",
-   "title": "A shaggy wild man with a club",
-   "why": "nude or bare-breasted figure, marked by eye"
-  },
-  {
    "key": "C1068000005",
    "collection": "old-book-finds",
    "title": "A shaggy wild woman with long hair",
    "why": "nude or bare-breasted figure, marked by eye"
   },
   {
-   "key": "C1068000014",
-   "collection": "old-book-finds",
-   "title": "The goddess Pattini",
-   "why": "nude or bare-breasted figure, marked by eye"
+   "key": "C1080000048",
+   "collection": "ottoman-costumes",
+   "title": "Turkish girl having her hair plaited at the bath",
+   "why": "a bare-breasted attendant"
+  },
+  {
+   "key": "C1085000201",
+   "collection": "printers-cuts",
+   "title": "Mermaid",
+   "why": "a bare-breasted mermaid"
+  },
+  {
+   "key": "C1046000022",
+   "collection": "curious-creatures",
+   "title": "Mermaid",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1046000023",
+   "collection": "curious-creatures",
+   "title": "Sea satyr",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1046000039",
+   "collection": "curious-creatures",
+   "title": "Wild man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1046000085",
+   "collection": "curious-creatures",
+   "title": "Elephant-headed man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1046000087",
+   "collection": "curious-creatures",
+   "title": "Cyclops",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1046000103",
+   "collection": "curious-creatures",
+   "title": "Harpy",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1048000265",
+   "collection": "gessner",
+   "title": "Merwoman (Monstrum marinum)",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1048000541",
+   "collection": "gessner",
+   "title": "Sea satyr (Satyrus marinus)",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1049000068",
+   "collection": "songes-drolatiques",
+   "title": "Long-beaked shield-bearer with a smoking pot",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1049000087",
+   "collection": "songes-drolatiques",
+   "title": "Masked man kneeling on a prone head",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1049000114",
+   "collection": "songes-drolatiques",
+   "title": "Long-tailed cloaked jester with outstretched arms",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1051000024",
+   "collection": "lycosthenes",
+   "title": "Winged and feathered monster of Ravenna",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1052000025",
+   "collection": "book-of-miracles",
+   "title": "Tiber monster",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1053000097",
+   "collection": "bestiaries",
+   "title": "Unicorn hunt with a maiden",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1053000112",
+   "collection": "bestiaries",
+   "title": "Siren enchanting sailors",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000007",
+   "collection": "aldrovandi",
+   "title": "Horned sea woman with fish tail",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000037",
+   "collection": "aldrovandi",
+   "title": "Horned sea man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000040",
+   "collection": "aldrovandi",
+   "title": "Ass-headed man with clawed feet (Monstrum capite asinino)",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000045",
+   "collection": "aldrovandi",
+   "title": "Hairy man with a tail",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000086",
+   "collection": "aldrovandi",
+   "title": "Dog-headed man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000099",
+   "collection": "aldrovandi",
+   "title": "Horned demon with an open mouth",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000101",
+   "collection": "aldrovandi",
+   "title": "Frog-faced man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1054000106",
+   "collection": "aldrovandi",
+   "title": "Open-mouthed creature with webbed feet",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1056000001",
+   "collection": "schott",
+   "title": "Centaur with two satyrs (Centaurus)",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1056000004",
+   "collection": "schott",
+   "title": "Triton (Triton)",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1056000006",
+   "collection": "schott",
+   "title": "Sea satyr (Satyrus marinus)",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1056000021",
+   "collection": "schott",
+   "title": "Frog-faced man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1057000048",
+   "collection": "japanese-demons",
+   "title": "Shuten-dōji Surrounded by Women",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1060000008",
+   "collection": "harder",
+   "title": "Hunters watching a Glyptodon",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000084",
+   "collection": "monster-finds",
+   "title": "The Cyclops",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000123",
+   "collection": "monster-finds",
+   "title": "The devil dressed as a pope",
+   "why": "an attack on the Pope",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1062000189",
+   "collection": "monster-finds",
+   "title": "Amina discovered with the ghoul",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000203",
+   "collection": "monster-finds",
+   "title": "Norandino and Lucina discovered by the ogre",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000240",
+   "collection": "monster-finds",
+   "title": "Amazons fighting griffins",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000244",
+   "collection": "monster-finds",
+   "title": "Ruggiero and Angelica on the hippogriff",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000260",
+   "collection": "monster-finds",
+   "title": "Muhammad's night journey: the fires of hell",
+   "why": "shows the Prophet Muhammad's face",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1062000448",
+   "collection": "monster-finds",
+   "title": "The Colchester Sphinx",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000459",
+   "collection": "monster-finds",
+   "title": "Spider, carnival costume design",
+   "why": "an exaggerated face that may be an ethnic caricature",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1062000504",
+   "collection": "monster-finds",
+   "title": "Wild woman with a unicorn",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000567",
+   "collection": "monster-finds",
+   "title": "The witches' kitchen",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000573",
+   "collection": "monster-finds",
+   "title": "Witches by firelight",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1062000607",
+   "collection": "monster-finds",
+   "title": "The execution of Peter Stumpp, the werewolf of Cologne",
+   "why": "an execution",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1063000013",
+   "collection": "old-book-creatures",
+   "title": "Envy eating vipers",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000129",
+   "collection": "old-book-creatures",
+   "title": "Lamia",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000242",
+   "collection": "old-book-creatures",
+   "title": "Satan worshipped on his throne",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000266",
+   "collection": "old-book-creatures",
+   "title": "Assyrian Apollo with the Graces and eagles",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000287",
+   "collection": "old-book-creatures",
+   "title": "Sphinx and chimera",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000321",
+   "collection": "old-book-creatures",
+   "title": "Scaled Egyptian idol",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000338",
+   "collection": "old-book-creatures",
+   "title": "Horned and hairy wild man",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000355",
+   "collection": "old-book-creatures",
+   "title": "Papal Ass",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000424",
+   "collection": "old-book-creatures",
+   "title": "Pope-Ass",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000427",
+   "collection": "old-book-creatures",
+   "title": "Snake-haired Fury nursing a child",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1063000468",
+   "collection": "old-book-creatures",
+   "title": "Birth of Pallas in a golden rain",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1064000041",
+   "collection": "vinycomb",
+   "title": "Greek sphinx",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1064000042",
+   "collection": "vinycomb",
+   "title": "Winged sphinx walking",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1064000069",
+   "collection": "vinycomb",
+   "title": "Lamia",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1067000242",
+   "collection": "rarer-monsters",
+   "title": "The mermaid under the moon",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1069000272",
+   "collection": "found-creatures",
+   "title": "Two mermaids by an island",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1069000462",
+   "collection": "found-creatures",
+   "title": "A satyr with a vine",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1074000190",
+   "collection": "met-finds",
+   "title": "The prison",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1074000263",
+   "collection": "met-finds",
+   "title": "Africa riding a crocodile",
+   "why": "nudity, marked by eye"
+  },
+  {
+   "key": "C1080000042",
+   "collection": "ottoman-costumes",
+   "title": "Turkish lover slashing his arm for his mistress",
+   "why": "a man cutting himself",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1087000082",
+   "collection": "boeckler-fountains",
+   "title": "Goddess fountain on a chequered terrace",
+   "why": "partly nude statue"
+  },
+  {
+   "key": "C1087000084",
+   "collection": "boeckler-fountains",
+   "title": "Garden fountain with a goddess and cobbles",
+   "why": "partly nude statue"
+  },
+  {
+   "key": "C1086001089",
+   "collection": "wondrous-machines",
+   "title": "Ministers buying explosives (caricature)",
+   "why": "a racial caricature of Latin American ministers",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1086001090",
+   "collection": "wondrous-machines",
+   "title": "Two officers bowing over a contract (caricature)",
+   "why": "a racial caricature of Latin American officers",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1088000261",
+   "collection": "verne-voyages",
+   "title": "Airship bombarding a crowd in Dahomey",
+   "why": "an airship attacking African villagers",
+   "kind": "sensitive"
+  },
+  {
+   "key": "C1088000272",
+   "collection": "verne-voyages",
+   "title": "Islanders bowing to three balloonists",
+   "why": "a colonial-era caricature of Pacific islanders",
+   "kind": "sensitive"
+  }
+ ],
+ "show": [
+  {
+   "key": "C1063000302",
+   "collection": "old-book-creatures",
+   "title": "Venus in a swan chariot",
+   "why": "clothed; the word Venus is only a name here"
+  },
+  {
+   "key": "C1066000050",
+   "collection": "sea-and-land",
+   "title": "The Venus flytrap",
+   "why": "a plant"
+  },
+  {
+   "key": "C1067000227",
+   "collection": "rarer-monsters",
+   "title": "Venus flytrap in flower",
+   "why": "a plant"
   }
  ]
 }

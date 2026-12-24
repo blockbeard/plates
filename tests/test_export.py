@@ -74,14 +74,20 @@ class Blur(unittest.TestCase):
     ROW = {"key": "C1034000201", "title": "Conceptio Artis", "tags": "", "description": "", "grp": "Paintings"}
 
     def test_a_picture_marked_by_eye_is_blurred_though_its_words_are_clean(self):
-        self.assertFalse(needs_blur(self.ROW, set()))
-        self.assertTrue(needs_blur(self.ROW, {"C1034000201"}))
+        self.assertFalse(needs_blur(self.ROW, {}))
+        self.assertEqual(needs_blur(self.ROW, {"C1034000201": 2}), 2)
 
     def test_words_still_blur(self):
-        self.assertTrue(needs_blur(dict(self.ROW, tags="naked"), set()))
+        self.assertEqual(needs_blur(dict(self.ROW, tags="naked"), {}), 1)
+
+    def test_a_word_that_isnt_nudity_can_be_waved_through(self):
+        flytrap = dict(self.ROW, title="The Venus flytrap")
+        self.assertEqual(needs_blur(flytrap, {}), 1)
+        self.assertEqual(needs_blur(flytrap, {}, {"C1034000201"}), 0)
 
     def test_the_list_is_well_formed(self):
-        rows = json.load(open(os.path.join(ROOT, "catalogue", "blur.json")))["images"]
+        marks = json.load(open(os.path.join(ROOT, "catalogue", "blur.json")))
+        rows = marks["images"] + marks["show"]
         keys = [r["key"] for r in rows]
         self.assertEqual(len(keys), len(set(keys)))
         for r in rows:

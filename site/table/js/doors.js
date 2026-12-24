@@ -12,8 +12,9 @@ export const DOORS = [
   { key: 'scenes', name: 'Scenes', blurb: 'Places and moments to show at the table. Wide pictures come first, for screens.',
     landscapeFirst: true,
     rows: [
-      { name: 'Places', terms: ['castle', 'dungeon', 'forest', 'mountain', 'sea', 'ship', 'village', 'landscape', 'temple', 'interior'] },
+      { name: 'Places', terms: ['castle', 'dungeon', 'forest', 'mountain', 'sea', 'ship', 'village', 'landscape', 'temple', 'interior', 'fountain', 'maze', 'map'] },
       { name: 'Moments', terms: ['battle', 'night', 'winter', 'fire', 'magic', 'treasure'] },
+      { name: 'Machines', terms: ['machine', 'siege engine', 'airship', 'submarine', 'clock'] },
     ] },
 ];
 
@@ -24,8 +25,9 @@ export const LABELS = {
   'sea creature': 'Sea creatures', king: 'Royalty', knight: 'Knights and soldiers', wizard: 'Wizards', witch: 'Witches',
   monk: 'Priests and hermits', thief: 'Thieves and pirates', portrait: 'Faces',
   castle: 'Castles and ruins', dungeon: 'Dungeons and caves', forest: 'Forests', mountain: 'Mountains', sea: 'Sea and coast',
-  ship: 'Ships', village: 'Towns and taverns', landscape: 'Landscapes', temple: 'Temples and churches', interior: 'Interiors',
+  ship: 'Ships', village: 'Towns and taverns', landscape: 'Landscapes', temple: 'Temples and churches', interior: 'Interiors', fountain: 'Fountains', maze: 'Mazes', map: 'Maps and plans',
   battle: 'Battles', night: 'Night', winter: 'Winter', fire: 'Fire', magic: 'Magic', treasure: 'Treasure',
+  machine: 'Machines', 'siege engine': 'Siege engines', airship: 'Airships and balloons', submarine: 'Divers and submarines', clock: 'Clocks and sundials',
 };
 
 // Tiles chosen by eye (8 December), where the first hit makes a poor cover: Scenes' best matches
@@ -35,6 +37,7 @@ export const COVERS = {
   sea: 'C1008000017', ship: 'C1020000020', village: 'C1002000047', landscape: 'C1020000480',
   temple: 'C1020000036', interior: 'C1010000065', battle: 'C1002000252', night: 'C1017000012',
   winter: 'C1002000091', fire: 'C1008000050', magic: 'C1002000226', treasure: 'C1002000144',
+  machine: 'C1086000558', 'siege engine': 'C1086000089', clock: 'C1074000163',
 };
 
 // a category with fewer pictures than this isn't offered (it's still found by search)
@@ -46,9 +49,19 @@ function withoutBook(text, bookWords) {
   return (text || '').split(/[\s;,]+/).filter(t => !words(t).some(w => bookWords.has(w))).join(' ');
 }
 
-/** An index over each picture's own words: title and tags, less its book's name. */
+// These sets' tags were made for sorting, so only those count, and in full. The Scottish captions are
+// place names and "view from the South", which would put every castle under Landscapes and a sundial
+// at a castle under Castles. The machine and fountain books say what they hold in their names
+// ("New Theatre of Machines"), so dropping the book's words would empty their own categories.
+const TAGS_ONLY = new Set(['scottish-castles', 'scottish-sundials', 'scottish-churches', 'wondrous-machines', 'boeckler-fountains', 'verne-voyages', 'leonardo']);
+
+/** An index over each picture's own words: title and tags, less its book's name. A floor plan goes
+    under Maps and plans only: its room names (hall, kitchen, prison) would fill the categories meant
+    for pictures of those places. */
 export function doorIndex(docs) {
   return buildIndex(docs.map(d => {
+    if (d.kind === 'plan') return { title: '', tags: 'floor plan', artist: '', book: '', collection: '' };
+    if (TAGS_ONLY.has(d.slug)) return { title: '', tags: d.tags, artist: '', book: '', collection: '' };
     const bw = new Set(words(d.book));
     return { title: withoutBook(d.title, bw), tags: withoutBook(d.tags, bw), artist: '', book: '', collection: '' };
   }));

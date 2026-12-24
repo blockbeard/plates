@@ -21,15 +21,17 @@ the US**:
 
 - **UK:** the artist died more than 70 years ago.
 - **US:** first published before 1931 (the cutoff moves every 1 January).
-- **A missing fact keeps a picture out, never lets one in**, with one exception. An undated plate
+- **A missing fact keeps a picture out, never lets one in**, with two exceptions. An undated plate
   counts as published the year its artist died; unsigned work is left out unless it's very old.
-  The exception is one book, J. W. Buel's *Sea and Land* (1887), explained on the Rights page.
+  The exceptions are J. W. Buel's *Sea and Land* (1887) and about 70 drawings lent for two surveys
+  of Scottish castles and churches (1887–1897), both explained on the Rights page.
 - **The scan must be free too:** released as CC0 or the Public Domain Mark, tagged public domain
   on Wikimedia Commons, or bought from a seller who allows any use. A scan offered only with
   conditions (CC BY, say) is left out even when the picture is old.
 - **Open-licence modern art** (CC BY or CC BY-SA only, never non-commercial or no-changes, and
   never AI-generated) comes with the credit its licence asks for.
-- **Explicit work is never published**, and nudity is blurred until clicked.
+- **Explicit work is never published**, and nudity is blurred until clicked, and so are a few
+  pictures that may upset people for other reasons.
 
 The rules are in [`tools/rights.py`](tools/rights.py), with tests, and in plain English on the
 site's [Rights page](https://plates.splatbook.app/about/rights.html). This is our reading of the

@@ -31,7 +31,7 @@ export function docsFrom(cfg, list) {
   return list.rows.map((r, order) => {
     const col = cfg.collections[r[F.collection]];
     const d = { order, id: r[F.id], key: 'C' + r[F.id], title: r[F.title], artist: list.artists[r[F.artist]], slug: col.slug, collection: col.name,
-      book: list.books[r[F.book]], year: r[F.year], kind: r[F.kind], tw: r[F.tw], th: r[F.th], w: r[F.w], h: r[F.h], blur: !!r[F.blur], tags: r[F.tags], v: r[F.v] || '', est: (F.est !== undefined && r[F.est]) || '' };
+      book: list.books[r[F.book]], year: r[F.year], kind: r[F.kind], tw: r[F.tw], th: r[F.th], w: r[F.w], h: r[F.h], blur: r[F.blur] || 0, tags: r[F.tags], v: r[F.v] || '', est: (F.est !== undefined && r[F.est]) || '' };
     // an undated picture sorts and files by the middle of its artist's working life
     d.when = d.year || estMiddle(d.est);
     d.century = century(d.when); d.shape = shape(d.w || d.tw, d.h || d.th); d.size = sizeClass(d.w, d.h);
