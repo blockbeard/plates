@@ -75,6 +75,11 @@ select{height:32px;border:1px solid var(--field);border-radius:6px;background:#f
 .grid a{display:block;height:100%;border-radius:4px;overflow:hidden;background:var(--shade)}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s var(--ease),transform .3s var(--ease)}
 .grid a:hover img{transform:scale(1.02)}
+button.quiet{background:none;border:0;padding:2px 0;font:inherit;color:var(--ox);text-decoration:underline;cursor:pointer}
+/* the line between word matches and look matches */
+.grid li.bylook{height:auto;width:100%;max-width:none;flex:1 0 100%;padding:14px 0 4px}
+.grid li.bylook h2{margin:0;font-size:19px}
+.grid li.bylook p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
 .grid .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:13px;line-height:1.25;color:#fff;
   background:linear-gradient(transparent,rgba(20,16,18,.78));opacity:0;transition:opacity .16s var(--ease);pointer-events:none;
   border-radius:0 0 4px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

@@ -25,7 +25,7 @@ export function stem(w) {
   return w;
 }
 
-const STOP = new Set(["the", "a", "an", "of", "and", "in", "on", "to", "from", "with", "by", "for", "at",
+export const STOP = new Set(["the", "a", "an", "of", "and", "in", "on", "to", "from", "with", "by", "for", "at",
   "de", "het", "een", "van", "en", "la", "le", "les", "des", "du", "der", "die", "das", "und", "et"]);
 
 /** words of a text, folded and stemmed, stop words dropped */

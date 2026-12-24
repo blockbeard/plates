@@ -2,7 +2,8 @@
 // One page; the address holds the state (?q=troll&c=kittelsen, ?i=C1010000333), so every view
 // can be linked to and the back button works.
 import { search, words } from './search.js';
-import { C as D, loadCatalogue, imgUrl, shard, hostName, creditLine, needsCredit, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
+import { withLook, lookOff, setLookOff } from './look.js';
+import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 
 const $ = s => document.querySelector(s);
 const PAGE = 150;
@@ -67,29 +68,37 @@ const scrolls = new Map();
 function saveScroll() { scrolls.set(location.search, scrollY); }
 
 // --- browse --------------------------------------------------------------------------------
-let shown = [], showing = 0, lastQueryKey = null, cached = null, autoLoads = 0;
+let shown = [], showing = 0, byWord = 0, lastQueryKey = null, cached = null, autoLoads = 0;
 
 function results(st) {
   // search, then the facets; each facet's counts ignore its own choice
-  const key = st.q;
+  const key = st.q + (D.look && !lookOff() ? '\u0000look' : '');       // again once the look tables arrive
   if (key !== lastQueryKey) {
     const r = search(D.index, D.vocab, st.q);
-    cached = r.hits ? { list: r.hits.map(([i, s]) => [D.docs[i], s]), widened: r.widened } : { list: D.docs.map(d => [d, 0]), widened: [] };
+    if (r.hits) {
+      const l = withLook(lookOff() ? null : D.look, st.q, r.hits);
+      cached = { list: [...l.hits.map(([i, s]) => [D.docs[i], s, false]), ...l.looked.map(([i, s]) => [D.docs[i], s, true])], widened: r.widened };
+    } else cached = { list: D.docs.map(d => [d, 0, false]), widened: [] };
     lastQueryKey = key;
   }
   const pass = (d, skip) => FACETS.every(f => f.key === skip || !st[f.key] || f.of(d) === st[f.key]);
-  let list = cached.list.filter(([d]) => pass(d));
+  const all = cached.list.filter(([d]) => pass(d));
   const sort = st.sort || (st.q ? 'rel' : 'mix');
-  if (sort === 'mix') list = mixed(list);
-  else if (sort === 'col') list = list.slice().sort((a, b) => colRank(a[0]) - colRank(b[0]) || a[0].order - b[0].order);
-  else if (sort === 'old') list = list.slice().sort((a, b) => (a[0].when || 9999) - (b[0].when || 9999) || a[0].order - b[0].order);
+  // word matches first, then the ones that only look like it, each sorted among themselves
+  const list = [false, true].flatMap(byLook => {
+    const part = all.filter(x => x[2] === byLook);
+    if (sort === 'mix') return mixed(part);
+    if (sort === 'col') return part.sort((a, b) => colRank(a[0]) - colRank(b[0]) || a[0].order - b[0].order);
+    if (sort === 'old') return part.sort((a, b) => (a[0].when || 9999) - (b[0].when || 9999) || a[0].order - b[0].order);
+    return part;
+  });
   const counts = {};
   for (const f of FACETS) {
     const m = new Map();
     for (const [d] of cached.list) if (pass(d, f.key)) { const v = f.of(d); m.set(v, (m.get(v) || 0) + 1); }
     counts[f.key] = m;
   }
-  return { list: list.map(x => x[0]), counts, widened: cached.widened, sort };
+  return { list: list.map(x => x[0]), byWord: list.filter(x => !x[2]).length, counts, widened: cached.widened, sort };
 }
 
 // Collections in the sidebar's order (most pictures first), so "By collection" agrees with it.
@@ -171,7 +180,12 @@ function card(d, st) {
 
 function showMore(st) {
   const grid = $('#grid'), next = shown.slice(showing, showing + PAGE);
-  grid.append(...next.map(d => card(d, st)));
+  next.forEach((d, n) => {
+    if (st.q && showing + n === byWord) grid.append(h('li', { class: 'bylook' }, h('h2', { text: byWord ? 'These look like it' : `Pictures that look like “${st.q}”` }),
+      h('p', { text: 'Matched by what the picture looks like, not by its title, so expect a few surprises. ' },
+        h('button', { type: 'button', class: 'quiet', text: 'Hide these', onclick: () => chooseLook(true) }))));
+    grid.append(card(d, st));
+  });
   showing += next.length;
   $('#more-wrap').hidden = showing >= shown.length;
 }
@@ -180,16 +194,21 @@ function renderBrowse(st) {
   const r = results(st);
   renderFacets(st, r.counts);
   $('#sort').value = r.sort;
-  shown = r.list; showing = 0; autoLoads = 0;
+  shown = r.list; byWord = r.byWord; showing = 0; autoLoads = 0;
   $('#grid').textContent = '';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
   if (st.q) {
-    sum.append(h('b', { text: nf.format(n) }), ` ${n === 1 ? 'picture' : 'pictures'} for “${st.q}”`);
-    if (r.widened.length) {
-      const q = words(st.q);
-      const also = [...new Set(r.widened.flatMap(g => g.names))].filter(n => !q.includes(words(n).join(' '))).slice(0, 6);
-      sum.append(h('span', { class: 'also', text: `, also searching for ${also.join(', ')}…` }));
-    }
+    const looked = n - byWord;
+    if (byWord || !looked) {
+      sum.append(h('b', { text: nf.format(byWord) }), ` ${byWord === 1 ? 'picture' : 'pictures'} for “${st.q}”`);
+      if (r.widened.length) {
+        const q = words(st.q);
+        const also = [...new Set(r.widened.flatMap(g => g.names))].filter(n => !q.includes(words(n).join(' '))).slice(0, 6);
+        sum.append(h('span', { class: 'also', text: `, also searching for ${also.join(', ')}…` }));
+      }
+      if (looked) sum.append(` Then ${nf.format(looked)} more that ${looked === 1 ? 'looks' : 'look'} like it.`);
+    } else sum.append(`No titles or tags match “${st.q}”, but `, h('b', { text: nf.format(looked) }), ` ${looked === 1 ? 'picture looks' : 'pictures look'} like it`);
+    if (lookOff()) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: 'Also search by look', onclick: () => chooseLook(false) }));
   } else sum.append(h('b', { text: nf.format(n) }), n === D.docs.length ? ' public-domain pictures' : ` of ${nf.format(D.docs.length)} pictures`);
 
   const intro = $('#intro'), col = st.c && D.bySlug.get(st.c);
@@ -326,6 +345,7 @@ async function render() {
     lastDetail = st.i; return;
   }
   document.title = st.q ? `${st.q} · The Library · Plates` : 'The Library · Plates';
+  if (st.q && !lookOff()) wantLook(lookArrived);
   const key = urlFor({ ...st, i: '' });
   if (key !== lastBrowse) { renderBrowse(st); lastBrowse = key; }
   const y = scrolls.get(location.search);
@@ -338,8 +358,23 @@ async function render() {
   }
 }
 
+function chooseLook(off) {
+  setLookOff(off);
+  lastQueryKey = null; lastBrowse = null; render();
+  if (!off) wantLook(lookArrived);
+  $('#q').focus({ preventScroll: true });
+}
+// The look tables came after the results were drawn: draw them again, but not under someone who
+// has already scrolled down them or moved into them (their next search has the lot). Only the
+// results: the search box may hold letters typed since.
+function lookArrived() {
+  const st = readState();
+  if (!st.i && st.q && scrollY < 300 && !$('#grid').contains(document.activeElement)) renderBrowse(st);
+}
+
 function wire() {
   let t;
+  $('#q').addEventListener('focus', () => { if (D.docs.length && !lookOff()) wantLook(lookArrived); });
   $('#q').addEventListener('input', () => {
     clearTimeout(t);
     t = setTimeout(() => go({ ...readState(), q: $('#q').value.trim(), i: '' }, { replace: !!readState().q && !readState().i }), 160);

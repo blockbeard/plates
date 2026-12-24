@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,12 +38,23 @@ def main():
 
     config = get(base + "config.json")
     names = ["list.json", "vocab.json"] + ["c/%s.json" % c["slug"] for c in json.loads(config)["collections"]]
-    for name in ["config.json"] + names:
-        data = config if name == "config.json" else get(base + name)
-        with open(os.path.join(out, name), "wb") as f:
+    extra = ["look.json", "look-words.bin", "look-pics.bin"]     # search by look: the site works without them
+    # config.json last: it's what says a catalogue is here, so a run cut short can simply be run again
+    for name in names + extra + ["config.json"]:
+        path = os.path.join(out, name)
+        try:
+            data = config if name == "config.json" else get(base + name)
+        except urllib.error.HTTPError as e:
+            if name not in extra or e.code != 404:
+                raise
+            if os.path.exists(path):
+                os.remove(path)
+            print(f"  {name}: not on this site, so no search by look")
+            continue
+        with open(path, "wb") as f:
             f.write(data)
         print(f"  {name} ({len(data) // 1024} KB)")
-    print(f"done: {len(names) + 1} files in site/data/; now tools/serve.sh")
+    print(f"done: the catalogue is in site/data/; now tools/serve.sh")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 // The catalogue as both front doors load it: config.json, list.json and vocab.json from site/data/
 // (written by tools/export.py), the per-collection files on demand, and the credit line.
 import { buildIndex, buildVocab } from '../library/js/search.js';
+import { loadLook } from '../library/js/look.js';
 
 function century(y) { return y ? Math.floor(y / 100) * 100 : 0; }
 // est is an artist's working life ('1877–1914') or, for a recent pack, a period ('2000s')
@@ -38,7 +39,7 @@ export function docsFrom(cfg, list) {
   });
 }
 
-export const C = { cfg: null, docs: [], index: null, vocab: null, vocabJson: null, bySlug: new Map(), byId: new Map(), shards: new Map() };
+export const C = { look: null, cfg: null, docs: [], index: null, vocab: null, vocabJson: null, bySlug: new Map(), byId: new Map(), shards: new Map() };
 
 export async function loadCatalogue(base = '../data/') {
   const get = p => fetch(base + p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
@@ -51,6 +52,18 @@ export async function loadCatalogue(base = '../data/') {
   C.vocabJson = vocab;
   C.vocab = buildVocab(vocab);
   return C;
+}
+
+/** Fetch the tables for searching by look (about 3.5 MB), once, when someone starts a search; then
+    call `then`. Without them the word search works as before, so a failure is only noted. */
+let looking = null;
+export function wantLook(then) {
+  if (C.look) return;
+  looking ||= loadLook(C.base, C.docs.map(d => d.id)).then(l => {
+    if (!l) console.warn('Search by look is off: its tables are for another version of the catalogue.');
+    C.look = l; return l;
+  }).catch(e => { console.warn('Search by look is off:', e.message); looking = null; return null; });
+  if (then) looking.then(l => { if (l) then(); });
 }
 
 /** A picture's thumbnail address. The ?v= is the file's version (tools/export.py): a remade

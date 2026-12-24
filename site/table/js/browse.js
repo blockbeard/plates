@@ -2,7 +2,8 @@
 // one picture with "Make a token" and drag-out. The address holds the state
 // (?door=scenes, ?t=dragon, ?q=troll, &i=C1010000333) so every view can be linked and Back works.
 import { search } from '../../library/js/search.js';
-import { C, loadCatalogue, imgUrl, shard, creditLine, needsCredit, dragFile, pictureDrag, estLabel, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
+import { withLook, lookOff, setLookOff } from '../../library/js/look.js';
+import { C, loadCatalogue, wantLook, imgUrl, shard, creditLine, needsCredit, dragFile, pictureDrag, estLabel, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 import { DOORS, LABELS, MIN, doorIndex, category, cover } from './doors.js';
 
 const $ = s => document.querySelector(s);
@@ -89,7 +90,7 @@ function renderFront(st) {
 }
 
 // --- a list of pictures: a category or a search -------------------------------------------
-let shown = [], showing = 0, lastList = null, wired = false;
+let shown = [], showing = 0, byWord = Infinity, lastList = null, wired = false;
 
 function card(d, st) {
   const a = (d.tw && d.th) ? d.tw / d.th : 0.75;
@@ -100,18 +101,27 @@ function card(d, st) {
 }
 function showMore(st) {
   const next = shown.slice(showing, showing + PAGE);
-  $('#grid').append(...next.map(d => card(d, st)));
+  next.forEach((d, n) => {
+    if (showing + n === byWord) $('#grid').append(h('li', { class: 'bylook' }, h('h2', { text: byWord ? 'These look like it' : `Pictures that look like “${st.q}”` }),
+      h('p', { text: 'Matched by what the picture looks like, not by its title, so expect a few surprises. ' },
+        h('button', { type: 'button', class: 'quiet', text: 'Hide these', onclick: () => chooseLook(true) }))));
+    $('#grid').append(card(d, st));
+  });
   showing += next.length;
   $('#more-wrap').hidden = showing >= shown.length;
 }
 
 function listFor(st) {
+  byWord = Infinity;
   if (st.t) {
     const door = doorOf(st.t) || {};
     return category(dIndex, C.vocabJson, C.docs, st.t, door).map(i => C.docs[i]);
   }
   const r = search(C.index, C.vocab, st.q);
-  return r.hits ? r.hits.map(([i]) => C.docs[i]) : [];
+  if (!r.hits) return [];
+  const l = withLook(lookOff() ? null : C.look, st.q, r.hits);
+  byWord = l.hits.length;
+  return [...l.hits, ...l.looked].map(([i]) => C.docs[i]);
 }
 
 function renderList(st) {
@@ -129,10 +139,12 @@ function renderList(st) {
   $('#list-h').textContent = name;
   document.title = (st.t ? name : st.q) + ' · The Table · Plates';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
-  if (n) sum.textContent = `${nf.format(n)} ${n === 1 ? 'picture' : 'pictures'}` +
+  if (st.q && !byWord && n) sum.textContent = `No titles or tags match, but ${nf.format(n)} ${n === 1 ? 'picture looks' : 'pictures look'} like it. Click one for a closer look and to make a token.`;
+  else if (n) sum.textContent = `${nf.format(Math.min(n, byWord))} ${Math.min(n, byWord) === 1 ? 'picture' : 'pictures'}` + (n > byWord ? `, and ${nf.format(n - byWord)} more by look` : '') +
     (door?.landscapeFirst ? ', wide ones first' : '') + '. Click one for a closer look and to make a token.';
   else if (st.t && !door) sum.append(`There’s no category called “${st.t}”. `, link({}, h('a', { text: 'Browse the doors' })), ' or search above.');
   else sum.textContent = `Nothing matches “${st.q}”. Try a broader word (creature rather than owlbear), or browse the doors.`;
+  if (st.q && lookOff()) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: 'Also search by look', onclick: () => chooseLook(false) }));
   if (n) showMore(base);
 }
 
@@ -191,6 +203,7 @@ function render() {
     if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   const was = lastList;
+  if (st.q && !lookOff()) wantLook(lookArrived);
   if (listing) renderList(st); else { lastList = null; renderFront(st); }
   // a new list opened from a tile or a search: focus its heading, so keyboard users start there
   // (not while typing in the search box, which keeps its focus)
@@ -199,8 +212,22 @@ function render() {
   if (!st.i) { const y = scrolls.get(location.search); requestAnimationFrame(() => scrollTo(0, y ?? 0)); }
 }
 
+function chooseLook(off) {
+  setLookOff(off);
+  lastList = null; render();
+  if (!off) wantLook(lookArrived);
+  $('#q').focus({ preventScroll: true });
+}
+// The look tables came after the results were drawn: draw them again, but not under someone who
+// has already scrolled down them, moved into them or opened one (their next search has the lot).
+function lookArrived() {
+  const st = readState();
+  if (st.q && !st.i && scrollY < 300 && !$('#grid').contains(document.activeElement)) { lastList = null; renderList(st); }
+}
+
 function wire() {
   let t;
+  $('#q').addEventListener('focus', () => { if (C.docs.length && !lookOff()) wantLook(lookArrived); });
   $('#q').addEventListener('input', () => {
     clearTimeout(t);
     const q = $('#q').value.trim();

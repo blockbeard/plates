@@ -48,6 +48,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from rights import Facts, Verdict, classify, death_year, scan_ok, PD_BOTH  # noqa: E402
+import looks  # noqa: E402
 import similar  # noqa: E402
 
 DEFAULT_DB = os.path.expanduser("~/Library/Caches/apelles-embed/col/catalogue.sqlite")
@@ -61,7 +62,7 @@ EXPLICIT = re.compile(r"\b(shunga|erotic\w*|makura-?e|coitus|intercourse|cohabit
                       r"liefdespaar|liefdeskoppel|vrijend\w*)\b", re.I)
 # In a Japanese print, lovers or nudity too often mean shunga to risk it: hold, don't blur.
 EXPLICIT_JP = re.compile(r"\b(lovers?|liefde\w*|rape|naakt\w*|nud(e|es|ity)|naked|undressed)\b", re.I)
-JP_COLLECTIONS = {"japanese-prints", "hokusai", "ohara-koson", "yokai-books"}
+JP_COLLECTIONS = {"japanese-prints", "hokusai", "ohara-koson", "yokai-books", "japanese-demons"}
 
 # Nudity is published blurred by default (plan §9.3). Words only, for now: the maintainer's own marks in
 # apelles.sqlite and a picture score come later.
@@ -272,6 +273,13 @@ def main():
         for it in items:
             it["similar"] = near.get(it["id"], [])
 
+    # The tables for search by look are worked out before anything is written: they're what can fail
+    # (a new picture with no vector yet), and a failed export must not leave half of one to publish.
+    tables = looks.make([r[0] for r in list_rows], vectors) if vectors else None
+    withheld.sort(key=lambda x: (x["collection"], x["key"]))
+    json.dump(withheld, open(os.path.join(ROOT, "catalogue", "withheld.json"), "w"), ensure_ascii=False,
+              indent=0)
+
     # per-collection files (old ones first: a collection no longer exported must not linger)
     # a collection with nothing published (all held, or all left out) isn't listed at all: its
     # rows' collection numbers are renumbered to match
@@ -310,9 +318,16 @@ def main():
               open(os.path.join(out_dir, "doors.json"), "w"), separators=(",", ":"))
     json.dump(vocab, open(os.path.join(out_dir, "vocab.json"), "w"), ensure_ascii=False,
               separators=(",", ":"))
-    withheld.sort(key=lambda x: (x["collection"], x["key"]))
-    json.dump(withheld, open(os.path.join(ROOT, "catalogue", "withheld.json"), "w"), ensure_ascii=False,
-              indent=0)
+    # Search by look needs the vectors too. Old tables would point at the wrong pictures: the site
+    # refuses a set that doesn't fit its list, but don't leave one lying about either.
+    for fn in looks.FILES:
+        if os.path.exists(os.path.join(out_dir, fn)):
+            os.remove(os.path.join(out_dir, fn))
+    if tables is None:
+        print("  no search by look: it needs the vectors")
+    else:
+        size = looks.save(tables, out_dir)
+        print(f"  search by look: {size / 1e6:.1f} MB")
 
     for name, target in (("img", args.thumbs), ("dl", os.path.dirname(args.sizes))):
         link = os.path.join(ROOT, "site", name)
@@ -383,7 +398,8 @@ def check(r, f, args):
         return (("no file", "no picture file") if not os.path.exists(os.path.join(args.thumbs, r["key"] + ".webp"))
                 else ("ok", lic, lic))
     v = classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year,
-                 bool(f.get("undated_ok")))
+                 # the exception is for work with no dates at all, never for dates this can't read
+                 bool(f.get("undated_ok")) and not (r["artist_dates"] or "").strip())
     if v.status != PD_BOTH:
         return (v.status, f"{v.status}: {v.reason}" + (f"; free from 1 January {v.free_from}" if v.free_from else ""))
     s = scan_ok(r["image_licence"], f["scan"])

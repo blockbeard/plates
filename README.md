@@ -21,8 +21,9 @@ the US**:
 
 - **UK:** the artist died more than 70 years ago.
 - **US:** first published before 1931 (the cutoff moves every 1 January).
-- **A missing fact keeps a picture out, never lets one in.** An undated plate counts as published
-  the year its artist died; unsigned work is left out for now.
+- **A missing fact keeps a picture out, never lets one in**, with one exception. An undated plate
+  counts as published the year its artist died; unsigned work is left out unless it's very old.
+  The exception is one book, J. W. Buel's *Sea and Land* (1887), explained on the Rights page.
 - **The scan must be free too:** released as CC0 or the Public Domain Mark, tagged public domain
   on Wikimedia Commons, or bought from a seller who allows any use. A scan offered only with
   conditions (CC BY, say) is left out even when the picture is old.
@@ -70,6 +71,7 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 | `tools/export.py` | Builds `site/data/` from the picture database (see below) |
 | `tools/sizes.py` | The A6 and A5 downloads, made from the original scans (needs Pillow) |
 | `tools/similar.py` | "Similar pictures", from image vectors (needs numpy) |
+| `tools/looks.py`, `catalogue/looks.json` | Search by look: the small tables the browser uses (`site/library/js/look.js`), and descriptions of game words that have no obvious look |
 | `tools/leakcheck.py` | Checks nothing private goes out with a deployment |
 | `tools/queries.mjs` | Sample game searches, to see how a change to the vocabulary plays |
 
