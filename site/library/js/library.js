@@ -206,7 +206,7 @@ function renderBrowse(st) {
         const also = [...new Set(r.widened.flatMap(g => g.names))].filter(n => !q.includes(words(n).join(' '))).slice(0, 6);
         sum.append(h('span', { class: 'also', text: `, also searching for ${also.join(', ')}…` }));
       }
-      if (looked) sum.append(` Then ${nf.format(looked)} more that ${looked === 1 ? 'looks' : 'look'} like it.`);
+      if (looked) sum.append(`. Then ${nf.format(looked)} more that ${looked === 1 ? 'looks' : 'look'} like it.`);
     } else sum.append(`No titles or tags match “${st.q}”, but `, h('b', { text: nf.format(looked) }), ` ${looked === 1 ? 'picture looks' : 'pictures look'} like it`);
     if (lookOff()) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: 'Also search by look', onclick: () => chooseLook(false) }));
   } else sum.append(h('b', { text: nf.format(n) }), n === D.docs.length ? ' public-domain pictures' : ` of ${nf.format(D.docs.length)} pictures`);
