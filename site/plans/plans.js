@@ -184,7 +184,8 @@ function renderPlace(st) {
 let lastPlace = null, wired = false;
 function render() {
   const st = readState(), front = isFront(st), place = !!st.p;
-  $('#q').value = st.q;
+  // the address holds the search without its last space: leave the box alone, or "round tower" can't be typed
+  if ($('#q').value.trim() !== st.q) $('#q').value = st.q;
   $('#front').hidden = !front; $('#browse').hidden = front || place; $('#place').hidden = !place;
   document.body.classList.toggle('fronting', front);
   if (place) {

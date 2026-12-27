@@ -441,7 +441,8 @@ async function drawer() {
 let lastBrowse = null, lastDetail = null, wired = false;
 async function render() {
   const st = readState();
-  $('#q').value = st.q;
+  // the address holds the search without its last space: leave the box alone, or "round tower" can't be typed
+  if ($('#q').value.trim() !== st.q) $('#q').value = st.q;
   const detail = !!st.i, front = isFront(st);
   $('#front').hidden = !front; $('#browse').hidden = detail || front; $('#detail').hidden = !detail;
   document.body.classList.toggle('fronting', front);
