@@ -3,16 +3,19 @@
 **Public-domain art for tabletop games**, at [plates.splatbook.app](https://plates.splatbook.app).
 
 Old illustrations, prints and drawings that anyone may use, change and sell, with the facts to
-show it. Most of them are book *plates*: illustrations printed on a page of their own. The site
-has two front doors:
+show it. Most of them are book *plates*: illustrations printed on a page of their own.
 
-- **The Library**, for small publishers and anyone making a game. Search by what's in the picture
-  (a search for *giant* finds trolls and ogres too), filter by collection, artist, century, shape
-  and print size, and get each picture's rights facts, a credit line, A6 and A5 downloads at
-  300 dpi, and a link to the full-size scan at its source.
-- **The Table**, for players and GMs. Creatures and Scenes sorted by what they show, and a
-  **token maker** that turns any picture, from the site or your own, into tokens with one look
-  for your virtual tabletop. It runs entirely in your browser: nothing you add is uploaded.
+- **Pictures.** Search by what's in the picture (a search for *giant* finds trolls and ogres too)
+  or start from a category, filter by collection, artist, century, shape and print size, and get
+  each picture's rights facts, a credit line, A6 and A5 downloads at 300 dpi, and a link to the
+  full-size scan at its source.
+- **Plans.** Floor plans of more than 10,000 places in 87 countries, from castles and temples to
+  farmhouses, inns, mills and workshops. Find them by kind of building, country, region or floor;
+  each place has a page with all its plans and pictures.
+- **Tokens.** Two ready-made sets for virtual tabletops, 5E creatures and Old-school fantasy, in
+  the look you choose, one at a time or as a zip; and a **token maker** that turns any picture,
+  from the site or your own, into tokens with one look. It runs entirely in your browser: nothing
+  you add is uploaded.
 
 ## How the rights work
 
@@ -21,10 +24,12 @@ the US**:
 
 - **UK:** the artist died more than 70 years ago.
 - **US:** first published before 1931 (the cutoff moves every 1 January).
-- **A missing fact keeps a picture out, never lets one in**, with two exceptions. An undated plate
+- **A missing fact keeps a picture out, never lets one in**, with three exceptions. An undated plate
   counts as published the year its artist died; unsigned work is left out unless it's very old.
-  The exceptions are J. W. Buel's *Sea and Land* (1887) and about 70 drawings lent for two surveys
-  of Scottish castles and churches (1887–1897), both explained on the Rights page.
+  The exceptions are J. W. Buel's *Sea and Land* (1887), about 70 drawings lent for two surveys
+  of Scottish castles and churches (1887–1897), and building plans from three books, all explained
+  on the Rights page. Joint authors, government surveys and American books have their facts in
+  `catalogue/artists.json`.
 - **The scan must be free too:** released as CC0 or the Public Domain Mark, tagged public domain
   on Wikimedia Commons, or bought from a seller who allows any use. A scan offered only with
   conditions (CC BY, say) is left out even when the picture is old.
@@ -48,12 +53,12 @@ tools/serve.sh                # http://127.0.0.1:8780/
 ```
 
 The pages are then local, and the pictures load from the site's image host. The token maker
-needs no catalogue at all: open http://127.0.0.1:8780/table/tokens/.
+needs no catalogue at all: open http://127.0.0.1:8780/tokens/make/.
 
 Tests:
 
 ```
-node --test tests/                      # search, the Table's categories, token maker helpers
+node --test tests/                      # search, the categories, the token sets, token maker helpers
 python3 -m unittest discover tests      # rights rules, export, download sizes, leak check
 ```
 
@@ -61,19 +66,24 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 
 | Path | What |
 |---|---|
-| `site/library/` | The Library: search, facets, picture pages |
-| `site/table/` | The Table's Creatures and Scenes (`js/doors.js` holds the categories) |
-| `site/table/tokens/` | The token maker: crop, borders and custom frames, restyle, paper removal, presets, PNG with the credit in its metadata, zip |
+| `site/pictures/` | Pictures: the front, search, filters, picture pages (`js/shows.js` holds the categories) |
+| `site/plans/` | Plans: the kinds of building, search, filters, and a page for each place |
+| `site/tokens/` | Tokens: the ready-made sets |
+| `site/tokens/make/` | The token maker: crop, borders and custom frames, restyle, paper removal, presets, PNG with the credit in its metadata, zip |
 | `site/js/catalogue.js` | Loading the catalogue, image addresses, credit lines, downloads |
-| `site/about/` | About, Rights and Takedown pages |
+| `site/library/`, `site/table/` | Where Pictures and the token maker used to be: these send old links on (`site/js/moved.js`) |
+| `site/about/` | About, Rights, AI and Takedown pages |
 | `catalogue/collections.json` | Every published collection, with its rights facts and introduction |
 | `catalogue/vocab.json` | The game vocabulary: the words that make *giant* find trolls |
+| `catalogue/creatures.json` | The token sets: each creature's name, type, pictures and crops |
 | `catalogue/left-out.json`, `blur.json` | Pictures left out or blurred by eye |
 | `tools/rights.py` | The UK and US rights rules |
 | `tools/export.py` | Builds `site/data/` from the picture database (see below) |
 | `tools/sizes.py` | The A6 and A5 downloads, made from the original scans (needs Pillow) |
 | `tools/similar.py` | "Similar pictures", from image vectors (needs numpy) |
-| `tools/looks.py`, `catalogue/looks.json` | Search by look: the small tables the browser uses (`site/library/js/look.js`), and descriptions of game words that have no obvious look |
+| `tools/looks.py`, `catalogue/looks.json` | Search by look: the small tables the browser uses (`site/pictures/js/look.js`), and descriptions of game words that have no obvious look |
+| `tools/tokens.py` | Cuts the token sets' art from the A6 downloads (needs Pillow) |
+| `tools/plans.py`, `catalogue/places.json` | Which pictures are plans, and the kind of building, country and region of each |
 | `tools/leakcheck.py` | Checks nothing private goes out with a deployment |
 | `tools/queries.mjs` | Sample game searches, to see how a change to the vocabulary plays |
 
@@ -107,5 +117,9 @@ private. Removals are noted, without names, in [`catalogue/takedowns.md`](catalo
   licence on every page.
 - The code: [MIT](LICENSE).
 - Everything else of ours (the catalogue, the game vocabulary, the site's own text):
-  [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+  [CC0](https://creativecommons.org/publicdomain/zero/1.0/), except the creature names below.
+- Creature names in the 5E set: This work includes material from the System Reference Document
+  5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The
+  SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available
+  at https://creativecommons.org/licenses/by/4.0/legalcode.
 - The fonts, Alegreya Sans and Marcellus SC: [SIL Open Font License](site/fonts/OFL.txt).

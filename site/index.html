@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plates · public-domain art for games</title>
-<meta name="description" content="Public-domain illustrations for small publishers, and a token maker for players and GMs.">
+<meta name="description" content="Old illustrations, prints and drawings anyone may use, change and sell, and ready-made tokens for virtual tabletops.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://plates.splatbook.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plates">
 <meta property="og:title" content="Plates · public-domain art for games">
-<meta property="og:description" content="Public-domain illustrations for small publishers, and a token maker for players and GMs.">
+<meta property="og:description" content="Old illustrations, prints and drawings anyone may use, change and sell, and ready-made tokens for virtual tabletops.">
 <meta property="og:url" content="https://plates.splatbook.app/">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -22,8 +22,8 @@
   h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   h1{font-size:26px;letter-spacing:.02em}
   header p{margin:4px 0 0;color:var(--ink-2)}
-  main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 32px 32px;width:100%;max-width:1280px;margin:0 auto}
-  header,footer{width:100%;max-width:1280px;margin:0 auto}
+  main{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 32px 32px;width:100%;max-width:1360px;margin:0 auto}
+  header,footer{width:100%;max-width:1360px;margin:0 auto}
   .door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:380px;padding:28px;border-radius:6px;
     text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   .door:hover{transform:translateY(-3px)}
@@ -31,19 +31,24 @@
   .door h2{font-size:34px}
   .door p{margin:0;max-width:34ch}
   .door .go{margin-top:10px;font-size:15px}
-  .library{background:#fbf8f2;color:var(--ink);border:1px solid rgba(35,30,33,.14)}
-  .library .go{color:var(--ox)}
-  .table{background:var(--felt);color:var(--bone)}
-  .table p{color:var(--dust)}
-  .table .go{color:var(--gilt)}
+  .pics{background:#fbf8f2;color:var(--ink);border:1px solid rgba(35,30,33,.14)}
+  .pics .go{color:var(--ox)}
+  .plans{background:#e9dfca;color:var(--ink)}
+  .plans .go{color:var(--ox)}
+  .toks{background:var(--felt);color:var(--bone)}
+  .toks p{color:var(--dust)}
+  .toks .go{color:var(--gilt)}
   .art{position:absolute;inset:0 0 auto 0;height:58%;background-size:cover;background-position:center 30%;opacity:.92}
-  .library .art{mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
-  .table .art{display:grid;place-items:center}
-  .table .art canvas{width:180px;height:180px}
+  .plans .art{background-size:contain;background-position:center;background-repeat:no-repeat;inset:22px 24px auto;height:calc(58% - 34px);mix-blend-mode:multiply}
+  .pics .art{mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+  .toks .art{display:flex;align-items:center;justify-content:center;gap:18px}
+  .toks .art img{width:clamp(80px,8vw,116px);height:auto;border-radius:50%;border:5px solid #1c1814;box-shadow:0 0 0 1.5px #726c75}
+  .toks .art img:nth-child(2){width:clamp(104px,10.5vw,150px)}
   footer{padding:14px 32px;font-size:13px;color:var(--ink-2);border-top:1px solid rgba(35,30,33,.14)}
   footer p{margin:0}
   footer a{color:inherit}
-  @media (max-width:760px){main{grid-template-columns:1fr;padding:12px 16px 24px}header{padding:20px 16px 4px}.door{min-height:300px}}
+  @media (max-width:940px){main{grid-template-columns:1fr;padding:12px 16px 24px}header{padding:20px 16px 4px}.door{min-height:300px}
+    .door.plans{min-height:400px}.plans .art{height:calc(100% - 232px)}.door.toks{min-height:330px}.toks .art{height:calc(100% - 200px)}}   /* the art ends above the title, however the words wrap */
   @media (prefers-reduced-motion:reduce){*{transition:none!important}.door:hover{transform:none}}
 </style>
 </head>
@@ -53,20 +58,26 @@
   <p>Public-domain art for games. Old illustrations, prints and drawings that anyone may use, change and sell, with the facts to show it.</p>
 </header>
 <main>
-  <a class="door library" href="library/">
+  <a class="door pics" href="pictures/">
     <div class="art" id="lib-art" aria-hidden="true"></div>
-    <h2>The Library</h2>
-    <p>For small publishers and anyone making a game: search by what’s in the picture, and get the rights facts, a credit line and the print size for each one.</p>
-    <span class="go">Search the Library →</span>
+    <h2>Pictures</h2>
+    <p>Search or browse the whole collection. Each picture comes with its rights, a credit line and downloads.</p>
+    <span class="go">Find a picture →</span>
   </a>
-  <a class="door table" href="table/">
-    <div class="art" aria-hidden="true"><canvas id="tok" width="360" height="360"></canvas></div>
-    <h2>The Table</h2>
-    <p>For players and GMs: turn any picture, your own included, into tokens with one look, and drop them on your virtual tabletop.</p>
-    <span class="go">Make tokens →</span>
+  <a class="door plans" href="plans/">
+    <div class="art" id="plan-art" aria-hidden="true"></div>
+    <h2>Plans</h2>
+    <p>Floor plans of real buildings, from cottages and inns to castles. Search by kind, country or what’s inside.</p>
+    <span class="go">Find a plan →</span>
+  </a>
+  <a class="door toks" href="tokens/">
+    <div class="art" id="tok-art" aria-hidden="true"></div>
+    <h2>Tokens</h2>
+    <p>Ready-made creatures for fifth edition and old-school games, and a maker for your own art, all in one look.</p>
+    <span class="go">Get tokens →</span>
   </a>
 </main>
-<footer><p>As far as we can tell, every picture here is public domain in the UK and the US. Catalogue CC0; code MIT. Nothing you make on the Table leaves your browser. <a href="about/">About</a> · <a href="about/rights.html">Rights</a> · <a href="about/ai.html">AI</a> · <a href="about/takedown.html">Takedown</a></p></footer>
+<footer><p>As far as we can tell, every picture here is public domain in the UK and the US. Catalogue CC0; code MIT. Tokens you make never leave your browser. <a href="about/">About</a> · <a href="about/rights.html">Rights</a> · <a href="about/ai.html">AI</a> · <a href="about/takedown.html">Takedown</a></p></footer>
 <script type="module" src="js/home.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -77,7 +77,7 @@ export function buildIndex(docs) {
   };
   docs.forEach((d, i) => {
     // Many titles repeat the book's name ("Page 22 illustration in English Fairy Tales"): those
-    // words aren't the picture's own, as for the Table's doors (doors.js).
+    // words aren't the picture's own, as for the categories (shows.js).
     const bookWords = new Set(words(d.book));
     for (const [field, wt] of Object.entries(WEIGHT)) {
       for (const w of words(d[field])) {

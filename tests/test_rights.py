@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-from rights import (Facts, classify, death_year, scan_ok, PD_BOTH, UK_PROTECTED, US_PROTECTED,  # noqa: E402
+from rights import (Facts, classify, classify_artist, death_year, scan_ok, PD_BOTH, UK_PROTECTED, US_PROTECTED,  # noqa: E402
                     UNKNOWN)
 
 Y = 2026
@@ -19,6 +19,35 @@ class DeathYear(unittest.TestCase):
         self.assertIsNone(death_year("1906–"))
         self.assertIsNone(death_year(""))
         self.assertIsNone(death_year(None))
+
+
+class ClassifyArtist(unittest.TestCase):
+    """The credits in catalogue/artists.json: joint authors, government surveys, American books."""
+
+    def check(self, says, year, status, build=Y):
+        v = classify_artist(says, year, build)
+        self.assertEqual(v and v.status, status, v and v.reason)
+
+    def test_joint_authors_go_by_the_last_to_die(self):
+        self.check({"died": 1955}, 1921, PD_BOTH)
+        self.check({"died": 1956}, 1921, UNKNOWN)          # free next January, not this year
+        self.check({"died": 1956}, 1921, PD_BOTH, 2027)
+
+    def test_government_copyright_runs_from_publication(self):
+        self.check({"government": "GB"}, 1929, PD_BOTH)
+        self.check({"government": "GB"}, 1931, US_PROTECTED)
+        self.check({"government": "IN"}, 1924, PD_BOTH)
+
+    def test_american_books(self):
+        self.check({"us": True}, 1914, PD_BOTH)
+        self.check({"us": True}, 1931, US_PROTECTED)
+
+    def test_undated_work_and_missing_years(self):
+        self.check({"made_before": 1868}, None, PD_BOTH)
+        self.check({"made_before": 1900}, None, None)
+        self.check({"us": True}, None, None)               # no year, no answer
+        self.check({"undated": "why"}, 1904, PD_BOTH)
+        self.check({}, 1904, None)
 
 
 class Classify(unittest.TestCase):

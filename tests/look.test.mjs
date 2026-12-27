@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { makeLook, parts, lookScores, withLook, checksum, LOOK_VERSION, MOST } from '../site/library/js/look.js';
+import { makeLook, parts, lookScores, withLook, checksum, LOOK_VERSION, MOST } from '../site/pictures/js/look.js';
 
 // Three directions: owlish, clayish, snowy. 200 pictures: 0-4 owls, 5-9 clay men, 10 an owl in snow, the rest nothing much.
 const ids = Array.from({ length: 200 }, (_, i) => 1010000000 + i), dim = 3;

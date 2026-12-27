@@ -5,10 +5,10 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { restyle, removePaper, outline, levelsRange, hexRgb, lum } from '../site/table/tokens/js/pixels.js';
-import { findHole } from '../site/table/tokens/js/frames.js';
-import { makeZip, crc32, uniqueNames } from '../site/table/tokens/js/zip.js';
-import { normaliseStyle, readPresetFile, presetFile, SHIPPED, shippedStyle, sameStyle, DEFAULT_STYLE } from '../site/table/tokens/js/presets.js';
+import { restyle, removePaper, outline, levelsRange, hexRgb, lum } from '../site/tokens/make/js/pixels.js';
+import { findHole } from '../site/tokens/make/js/frames.js';
+import { makeZip, crc32, uniqueNames } from '../site/tokens/make/js/zip.js';
+import { normaliseStyle, readPresetFile, presetFile, SHIPPED, shippedStyle, sameStyle, DEFAULT_STYLE } from '../site/tokens/make/js/presets.js';
 
 const img = (w, h, f) => {
   const data = new Uint8ClampedArray(w * h * 4);
@@ -144,7 +144,7 @@ test('preset files round-trip and reject junk', () => {
   assert.throws(() => readPresetFile(JSON.stringify({ ...f, frame: { image: 'javascript:alert(1)' } })), /frame image/);
 });
 
-import { withText, tokenText } from '../site/table/tokens/js/pngmeta.js';
+import { withText, tokenText } from '../site/tokens/make/js/pngmeta.js';
 
 // A 1 × 1 PNG, and a reader for its chunks.
 const ONE_PX = Uint8Array.from(Buffer.from(

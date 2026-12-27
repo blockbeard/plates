@@ -1,0 +1,129 @@
+/* Tokens: a near-neutral aubergine felt, so the tokens' own colours read true; brass marks only
+   what's chosen. The token maker (make/maker.css) is the same room. */
+:root{
+  --felt:#1d1a1f; --felt-hi:#252128; --well:#121014;
+  --gilt:#c9a556; --gilt-soft:rgba(201,165,86,.1); --bone:#ece6da; --dust:#aca5ad; --faint:#8f8991; --edge:#726c75;
+  --line:rgba(236,230,218,.08); --verdigris:#74a898;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Marcellus SC", "Trajan Pro", Georgia, serif;
+  --sans:"Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding:80px 0 96px}
+body{margin:0;color:var(--bone);font:16px/1.45 var(--sans);background:var(--felt);min-height:100vh;display:flex;flex-direction:column}
+body.choosing{padding-bottom:84px}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0}
+a{color:var(--gilt)}
+:focus-visible{outline:2px solid var(--verdigris);outline-offset:2px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:8px 14px;border-radius:8px;background:var(--bone);color:var(--felt);text-decoration:none}
+.skip:focus{top:12px}
+
+.bar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px 24px;background:var(--felt-hi);border-bottom:1px solid var(--line)}
+.home{font-family:var(--serif);font-size:19px;color:var(--bone);text-decoration:none;letter-spacing:.02em}
+.doors{display:flex;gap:4px}
+.doors a{padding:4px 10px;border-radius:6px;text-decoration:none;color:var(--dust);font-size:15px}
+.doors a:hover{color:var(--bone)}
+.doors a[aria-current]{color:var(--gilt);background:var(--gilt-soft)}
+
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;background:none;border:1px solid var(--edge);border-radius:8px;padding:0 14px;
+  cursor:pointer;color:var(--dust);font:inherit;font-size:15px;white-space:nowrap;text-decoration:none;transition:color .16s var(--ease),border-color .16s var(--ease)}
+.tool:hover{color:var(--bone);border-color:var(--dust)}
+.tool.primary{color:var(--gilt);border-color:var(--gilt)}
+.tool.quiet{border-color:transparent}
+.tool:disabled{opacity:.45;cursor:default}
+
+main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:18px 24px 40px}
+.top{display:flex;align-items:flex-end;gap:8px 28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.top h1{font-size:30px;line-height:1.2;padding-bottom:8px}
+.tabs{display:flex}
+.tabs a{padding:10px 14px 9px;color:var(--dust);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--bone)}
+.tabs a[aria-current]{color:var(--gilt);border-bottom-color:var(--gilt)}
+
+.setline{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:20px 0 0}
+.sets{display:flex;gap:4px 22px;flex-wrap:wrap}
+.sets a{display:inline-flex;align-items:baseline;gap:8px;min-height:36px;font-family:var(--serif);font-size:22px;color:var(--dust);text-decoration:none;border-bottom:2px solid transparent}
+.sets a:hover{color:var(--bone)}
+.sets a[aria-current]{color:var(--bone);border-bottom-color:var(--gilt)}
+.sets .n{font:14px var(--sans);color:var(--faint)}
+.blurb{margin:8px 0 16px;color:var(--dust);max-width:70ch}
+
+.controls{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:flex-end}
+.controls label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--dust)}
+.controls .f-name{flex:1 1 240px;max-width:420px}
+.controls input,.controls select{height:40px;border:1px solid var(--edge);border-radius:8px;background:var(--well);color:var(--bone);font:inherit;font-size:16px;padding:0 12px}
+.controls input::placeholder{color:var(--faint);opacity:1}
+.controls input:focus,.controls select:focus{outline:2px solid var(--gilt);outline-offset:0;border-color:var(--gilt)}
+.count{margin:14px 0 12px;color:var(--faint);font-size:15px}
+.count button{background:none;border:0;padding:4px 0;font:inherit;color:var(--gilt);text-decoration:underline;cursor:pointer}
+
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:18px 12px;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.grid:focus{outline:none}
+.grid li{position:relative;content-visibility:auto;contain-intrinsic-size:auto 168px}
+.card{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:8px 4px 6px;border:0;border-radius:10px;background:none;color:var(--bone);
+  font:inherit;font-size:16px;line-height:1.2;text-align:center;cursor:pointer}
+.card:hover{background:var(--felt-hi)}
+.card:focus-visible{outline-offset:-2px}
+.card canvas{width:112px;height:112px;display:block;transition:transform .16s var(--ease)}
+/* the token's own rim may be as dark as the felt: a lighter line on the page only, not in the file */
+.rim{display:block;border-radius:50%;box-shadow:0 0 0 1.5px var(--edge)}
+.rim.square{border-radius:0}
+li.on .rim{box-shadow:0 0 0 3px var(--gilt)}
+/* the tick: a 24 px box in a 44 px target */
+.tick{position:absolute;right:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.tick input{appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--dust);border-radius:6px;background:var(--well);cursor:pointer;display:grid;place-items:center}
+.tick input:checked{background:var(--gilt);border-color:var(--gilt)}
+.tick input:checked::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid var(--well);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.empty{grid-column:1/-1;color:var(--dust);padding:24px 0}
+
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:12px;padding:14px 24px;background:var(--felt-hi);border-top:1px solid var(--edge)}
+.tray p{margin:0 auto 0 0}
+.tray progress{flex:0 1 240px;height:8px;accent-color:var(--gilt)}
+.tray .tool{height:44px}
+
+dialog{border:1px solid var(--edge);border-radius:14px;padding:0;background:var(--felt-hi);color:var(--bone);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(10,8,11,.72)}
+.dlg{position:relative;display:grid;grid-template-columns:280px 1fr;gap:28px;padding:28px}
+.close{position:absolute;right:8px;top:8px;width:44px;height:44px;padding:0}
+.t-art img{display:block;width:280px;height:280px;border-radius:50%;box-shadow:0 0 0 1.5px var(--edge);cursor:grab}
+.t-art img.square{border-radius:0}
+.t-facts h2{font-size:28px;line-height:1.15;padding-right:36px}
+.t-facts h2:focus{outline:none}
+.t-type{margin:2px 0 14px;color:var(--dust)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{padding:0;margin:0 0 8px;color:var(--dust);font-size:14px}
+.swaps{display:flex;flex-wrap:wrap;gap:14px}
+.swaps label{position:relative;cursor:pointer;display:block}
+.swaps input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.swaps canvas{display:block;width:72px;height:72px}
+.swaps input:checked + .rim{box-shadow:0 0 0 3px var(--gilt)}
+.swaps input:focus-visible + .rim{outline:2px solid var(--verdigris);outline-offset:5px}
+.small{font-size:14px;color:var(--dust);margin:0 0 8px}
+
+.foot{border-top:1px solid var(--line);padding:14px 24px;font-size:13px;color:var(--faint)}
+.foot p{margin:0 0 6px;max-width:110ch}
+.foot p:last-child{margin:0}
+.status{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--bone);color:var(--felt);border-radius:8px;padding:8px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:30}
+.status.on{opacity:1}
+
+@media (max-width:700px){
+  main{padding:12px 14px 32px}
+  .bar{padding:10px 14px}
+  .controls label{flex:1 1 28%;min-width:0}
+  .controls .f-name{flex:1 0 100%;max-width:none}
+  .controls select{width:100%;padding:0 6px}
+  .doors a{padding:9px 10px}
+  .setline .tool{height:44px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 6px}
+  .card canvas{width:92px;height:92px}
+  .tick{right:-2px;top:-4px}
+  .tray{padding:10px 14px;gap:8px;flex-wrap:wrap}
+  .dlg{grid-template-columns:1fr;gap:16px;padding:20px 18px}
+  .t-art img{width:220px;height:220px;margin:0 auto}
+  .dlg .tool{height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

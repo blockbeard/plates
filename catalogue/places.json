@@ -1,0 +1,182 @@
+{
+ "facts": {
+  "scottish-castles/Bailie Macmorran's House": {
+   "type": "house"
+  },
+  "scottish-castles/Croft-an-Righ House": {
+   "type": "mansion"
+  },
+  "scottish-castles/Dalcross Castle": {
+   "type": "castle"
+  },
+  "scottish-castles/Duke's Lodging, Glasgow": {
+   "type": "house"
+  },
+  "scottish-castles/Hall of the Knights of St. John": {
+   "type": "house"
+  },
+  "scottish-castles/House in Green Market, Dundee": {
+   "type": "house"
+  },
+  "scottish-castles/John Knox's House, Edinburgh": {
+   "type": "house"
+  },
+  "scottish-castles/Portincross Castle": {
+   "type": "castle"
+  },
+  "scottish-castles/Queen Mary's Bath": {
+   "type": "house"
+  },
+  "scottish-castles/Roseburn House": {
+   "type": "mansion"
+  },
+  "scottish-castles/The Council House, Leith": {
+   "type": "house"
+  },
+  "scottish-castles/The Montgomery Monument, Largs": {
+   "type": "tomb"
+  },
+  "scottish-castles/The Muckle Yett": {
+   "type": "house"
+  },
+  "scottish-castles/The Place, Paisley": {
+   "type": "mansion"
+  },
+  "scottish-castles/Castle Hedingham": {
+   "type": "castle",
+   "country": "England",
+   "region": "Essex"
+  },
+  "scottish-castles/Rochester Castle": {
+   "type": "castle",
+   "country": "England",
+   "region": "Kent"
+  },
+  "scottish-castles/Château d'Etampes": {
+   "type": "castle",
+   "country": "France"
+  },
+  "scottish-castles/Château de Coucy": {
+   "type": "castle",
+   "country": "France"
+  },
+  "scottish-castles/Château de Pierrefonds": {
+   "type": "castle",
+   "country": "France"
+  },
+  "scottish-castles/Château de Provins": {
+   "type": "castle",
+   "country": "France"
+  },
+  "scottish-castles/Loches Castle": {
+   "type": "castle",
+   "country": "France"
+  },
+  "scottish-castles/Mont du Chevalier, Cannes": {
+   "type": "castle",
+   "country": "France"
+  },
+  "leonardo/Codex Atlanticus": {
+   "each": true,
+   "type": "fort",
+   "country": "Italy"
+  },
+  "leonardo/Paris Manuscript B": {
+   "each": true,
+   "type": "church",
+   "country": "Italy"
+  },
+  "leonardo/Windsor drawings": {
+   "each": true,
+   "type": "palace",
+   "country": "Italy"
+  },
+  "1089000036": {
+   "type": "fort"
+  },
+  "1089000113": {
+   "type": "fort"
+  },
+  "1089000114": {
+   "type": "fort"
+  },
+  "1089000084": {
+   "type": "fort"
+  },
+  "1089000011": {
+   "type": "garden"
+  },
+  "1089000082": {
+   "type": "tower"
+  }
+ },
+ "same": {
+  "scottish-castles/Castle Hedingham": "Hedingham Castle"
+ },
+ "not": [
+  1077000024,
+  1077000018,
+  1077000047,
+  1077000048,
+  1077000049,
+  1077000050,
+  1077000023,
+  1077000032,
+  1089000051
+ ],
+ "covers": {
+  "house": "village-schoolmasters-house-second-design-england",
+  "cottage": "mud-house-great-hatfield-england",
+  "farmhouse": "farmhouse-34-wendezelle-germany",
+  "apartments": "workers-tenements-at-birkenhead-england",
+  "villa": "downings-villa-figure-169-united-states",
+  "mansion": "manor-of-saint-medard-en-jalle-france",
+  "palace": "north-west-palace-nimrud-iraq",
+  "shop": "shop-and-flat-design-4011-united-states",
+  "workshop": "shoemakers-cottage-and-shop-loudon-cottage-53-england",
+  "mill": "three-windmills-netherlands",
+  "factory": "park-road-spinning-companys-mill-dukinfield-england",
+  "farm": "dairy-barn-a-162-united-states",
+  "stable": "stable-for-a-village-lot-united-states",
+  "market": "merchants-exchange-seville-spain",
+  "warehouse": "ballencrieff-granary-scotland",
+  "garage": "garage-with-a-mans-room-united-states",
+  "bank": "bank-building-design-4016-united-states",
+  "brewery": "winery-of-el-carpio-cordoba-spain",
+  "kiln": "round-lime-kiln-bouchard-figure-816-france",
+  "inn": "khan-mirjan-khan-ortma-baghdad-iraq",
+  "school": "university-of-salamanca-spain",
+  "hospital": "university-clinic-gottingen-germany",
+  "museum": "museum-berlin-figure-228-germany",
+  "observatory": "observatory-bonn-germany",
+  "club": "club-house-berlin-figure-83-germany",
+  "prison": "prison-of-a-bishops-court-france",
+  "theatre": "royal-theatre-madrid-spain",
+  "town hall": "town-hall-of-madrid-spain",
+  "post office": "post-and-sorting-office-west-kensington-england",
+  "baths": "yeni-kaplca-baths-bursa-turkey",
+  "station": "railway-station-design-472-united-states",
+  "fire station": "fire-engine-house-by-marcus-cummings-plate-44-united-states",
+  "bridge": "fogo-bridge-scotland",
+  "lock": "lock-at-halfweg-between-haarlem-and-amsterdam-netherlands",
+  "castle": "craigievar-castle-scotland",
+  "tower": "sorbie-tower-scotland",
+  "fort": "white-gate-broch-keiss-scotland",
+  "town walls": "laon-gate-coucy-second-floor-france",
+  "church": "st-bride-s-collegiate-church-bothwell-scotland",
+  "monastery": "monastery-of-st-john-the-almsgiver-greece",
+  "temple": "brahma-temple-khedbrahma-india",
+  "mosque": "friday-mosque-isfahan-iran",
+  "synagogue": "wooden-synagogue-at-pohrebyszcze-ukraine",
+  "stone circle": "avebury-england",
+  "tomb": "round-burial-hall-tipasa-algeria",
+  "cave": "great-cave-monastery-of-bagh-india",
+  "catacomb": "catacomb-of-callixtus-galleries-on-several-levels-italy",
+  "cistern": "cisterns-of-hippo-algeria",
+  "town": "aigues-mortes-france",
+  "village": "finchingfield-england",
+  "garden": "claremont-england",
+  "garden building": "amalienburg-hunting-lodge-nymphenburg-germany",
+  "ruins": "great-zimbabwe-zimbabwe"
+ }
+}

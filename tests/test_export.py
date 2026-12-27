@@ -47,7 +47,7 @@ class ChooseCopies(unittest.TestCase):
 
 
 class LeftOut(unittest.TestCase):
-    ROW = {"key": "C1029000027", "collection": "victor-hugo-drawings", "title": "Carnet", "tags": "",
+    ROW = {"artist": "", "key": "C1029000027", "collection": "victor-hugo-drawings", "title": "Carnet", "tags": "",
            "description": "", "grp": "Drawings", "nsfw": 0, "artist_dates": "1802–1885", "year": 1856}
     FACTS = {"nationality": "FR", "origin": "FR", "scan": "free"}
 
@@ -71,7 +71,7 @@ class LeftOut(unittest.TestCase):
 
 
 class Blur(unittest.TestCase):
-    ROW = {"key": "C1034000201", "title": "Conceptio Artis", "tags": "", "description": "", "grp": "Paintings"}
+    ROW = {"artist": "", "key": "C1034000201", "title": "Conceptio Artis", "tags": "", "description": "", "grp": "Paintings"}
 
     def test_a_picture_marked_by_eye_is_blurred_though_its_words_are_clean(self):
         self.assertFalse(needs_blur(self.ROW, {}))
@@ -96,7 +96,7 @@ class Blur(unittest.TestCase):
 
 
 class OpenLicence(unittest.TestCase):
-    ROW = {"key": "C1036000001", "collection": "terrible-character-portraits", "title": "Troll 3", "tags": "",
+    ROW = {"artist": "", "key": "C1036000001", "collection": "terrible-character-portraits", "title": "Troll 3", "tags": "",
            "description": "", "grp": "Terrible Character Portraits", "nsfw": 0, "artist_dates": None,
            "year": 2011, "image_licence": "CC BY 3.0 (Jeff Preston)"}
     FACTS = {"scan": "free", "licence": {"name": "CC BY 3.0", "url": "u", "credit": "c"}}

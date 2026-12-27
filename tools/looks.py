@@ -127,7 +127,7 @@ def teach(vec, rows, answers, pics, device, rounds=40, hold=0.05):
 
 
 def checksum(ids):
-    """As site/library/js/look.js: the tables fit one export's list only."""
+    """As site/pictures/js/look.js: the tables fit one export's list only."""
     x = 2166136261
     for i in ids:
         for k in range(4):

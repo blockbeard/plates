@@ -1,4 +1,4 @@
-// Text written into a token PNG made from Library art: what the picture is, who made it, where it
+// Text written into a token PNG made from a picture on this site: what the picture is, who made it, where it
 // came from. iTXt chunks (UTF-8, uncompressed) straight after IHDR, so any PNG reader shows them
 // (exiftool, Preview's inspector, GIMP). Tokens from the visitor's own art get none.
 import { crc32 } from './zip.js';
@@ -38,7 +38,7 @@ export function withText(png, entries) {
   return out;
 }
 
-// The entries for a token: only when it came from the Library (it has a picture page).
+// The entries for a token: only when it came from this site (it has a picture page).
 export function tokenText(t) {
   if (!t.from) return [];
   return [

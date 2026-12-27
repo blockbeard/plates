@@ -23,6 +23,12 @@ h2{font-size:15px;color:var(--dust);letter-spacing:.04em}
 .doors a{padding:4px 10px;border-radius:6px;text-decoration:none;color:var(--dust);font-size:15px}
 .doors a:hover{color:var(--bone)}
 .doors a[aria-current]{color:var(--gilt);background:rgba(201,165,86,.1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.home{font-family:var(--serif);font-size:19px;color:var(--bone);text-decoration:none;letter-spacing:.02em}
+.tabs{display:flex}
+.tabs a{padding:6px 12px 5px;color:var(--dust);text-decoration:none;border-bottom:2px solid transparent;font-size:15px}
+.tabs a:hover{color:var(--bone)}
+.tabs a[aria-current]{color:var(--gilt);border-bottom-color:var(--gilt)}
 .presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .presets label[for]{color:var(--dust);font-size:14px}
 .changed{font-size:13px;color:var(--gilt)}

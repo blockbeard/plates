@@ -6,7 +6,7 @@
 //   node tools/queries.mjs [query …]        (default: the four from the plan, and a few more)
 import { readFileSync } from 'node:fs';
 import { docsFrom } from '../site/js/catalogue.js';
-import { buildIndex, buildVocab, search } from '../site/library/js/search.js';
+import { buildIndex, buildVocab, search } from '../site/pictures/js/search.js';
 
 const data = p => JSON.parse(readFileSync(new URL('../site/data/' + p, import.meta.url)));
 const cfg = data('config.json'), list = data('list.json'), vocabJson = data('vocab.json');

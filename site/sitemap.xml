@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://plates.splatbook.app/</loc></url>
-  <url><loc>https://plates.splatbook.app/library/</loc></url>
-  <url><loc>https://plates.splatbook.app/table/</loc></url>
-  <url><loc>https://plates.splatbook.app/table/tokens/</loc></url>
+  <url><loc>https://plates.splatbook.app/pictures/</loc></url>
+  <url><loc>https://plates.splatbook.app/plans/</loc></url>
+  <url><loc>https://plates.splatbook.app/tokens/</loc></url>
+  <url><loc>https://plates.splatbook.app/tokens/make/</loc></url>
   <url><loc>https://plates.splatbook.app/about/</loc></url>
   <url><loc>https://plates.splatbook.app/about/rights</loc></url>
   <url><loc>https://plates.splatbook.app/about/ai</loc></url>

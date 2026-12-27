@@ -1,8 +1,10 @@
-// The Library: browse and search the catalogue, and the publisher's page for each picture.
-// One page; the address holds the state (?q=troll&c=kittelsen, ?i=C1010000333), so every view
-// can be linked to and the back button works.
+// Pictures: the front (search, categories, collections), the results, and a page for each picture.
+// One page; the address holds the state (?q=troll&c=kittelsen, ?t=dragon, ?all=1, ?i=C1010000333),
+// so every view can be linked to and the back button works.
 import { search, words } from './search.js';
 import { withLook, lookOff, setLookOff } from './look.js';
+import { SHOWS, LABELS, MIN, groupOf, buildShows } from './shows.js';
+import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 
 const $ = s => document.querySelector(s);
@@ -28,14 +30,18 @@ function say(msg) {
   clearTimeout(statusTimer); statusTimer = setTimeout(() => s.classList.remove('on'), 2600);
 }
 
+let shows = null;       // each category's pictures and tile (shows.js)
+
 // --- data ----------------------------------------------------------------------------------
 async function load() {
   await loadCatalogue('../data/');
+  shows = buildShows(D.docs, D.vocabJson);
   $('#built').textContent = `${nf.format(D.docs.length)} pictures; rights checked for ${D.cfg.rightsYear}.`;
 }
 
 // --- state in the address ------------------------------------------------------------------
 const FACETS = [
+  { key: 't', title: 'Shows', of: d => shows.of[d.order], many: true, label: v => LABELS[v] || v, order: 'count', top: 10 },
   { key: 'c', title: 'Collection', of: d => d.slug, label: v => D.bySlug.get(v)?.name || v, order: 'count' },
   { key: 'a', title: 'Artist', of: d => d.artist || '', label: v => v || 'Unknown', order: 'count', top: 12 },
   { key: 'b', title: 'Book or series', of: d => d.book || '', label: v => v || 'Loose plates', order: 'count', top: 10, only: st => !!st.c },
@@ -45,18 +51,24 @@ const FACETS = [
   { key: 's', title: 'Prints at 300 dpi', of: d => d.size, label: v => ({ A4: 'A4 or larger', A5: 'A5', small: 'Smaller' })[v], order: 'fixed', fixed: ['A4', 'A5', 'small'] },
 ];
 function readState() {
-  const p = new URLSearchParams(location.search), st = { q: p.get('q') || '', sort: p.get('sort') || '', i: p.get('i') || '' };
+  const p = new URLSearchParams(location.search), st = { q: p.get('q') || '', sort: p.get('sort') || '', all: p.get('all') || '', i: p.get('i') || '' };
   for (const f of FACETS) st[f.key] = p.get(f.key) || '';
   return st;
 }
+// anything that narrows the pictures; without one (or ?all=1, or an order) the page is the front
+const narrowed = st => !!st.q || FACETS.some(f => st[f.key]);
+const isFront = st => !st.i && !st.all && !st.sort && !narrowed(st);
+// a filter taken off leaves the visitor in the results, not back at the front
+const orAll = st => (narrowed(st) ? st : { ...st, all: '1' });
 function urlFor(st) {
-  const p = new URLSearchParams();
-  for (const [k, v] of Object.entries(st)) if (v) p.set(k, v);
+  const p = new URLSearchParams(), plain = !narrowed(st);
+  for (const [k, v] of Object.entries(st)) if (v && (k !== 'all' || plain)) p.set(k, v);
   const s = p.toString();
   return location.pathname + (s ? '?' + s : '');
 }
 function go(st, { replace = false } = {}) {
   const url = urlFor(st);
+  cameFromFront = isFront(readState());
   if (url === location.pathname + location.search) return render();
   if (!replace) saveScroll();
   // opening a picture from a list remembers so, and "Back to the results" then goes back for real
@@ -64,6 +76,7 @@ function go(st, { replace = false } = {}) {
   history[replace ? 'replaceState' : 'pushState'](state, '', url);
   render();
 }
+let cameFromFront = false;
 const scrolls = new Map();
 function saveScroll() { scrolls.set(location.search, scrollY); }
 
@@ -81,12 +94,15 @@ function results(st) {
     } else cached = { list: D.docs.map(d => [d, 0, false]), widened: [] };
     lastQueryKey = key;
   }
-  const pass = (d, skip) => FACETS.every(f => f.key === skip || !st[f.key] || f.of(d) === st[f.key]);
+  const has = (f, d) => (f.many ? f.of(d).includes(st[f.key]) : f.of(d) === st[f.key]);
+  const pass = (d, skip) => FACETS.every(f => f.key === skip || !st[f.key] || has(f, d));
   const all = cached.list.filter(([d]) => pass(d));
-  const sort = st.sort || (st.q ? 'rel' : 'mix');
+  const best = st.q || st.t;                                  // "Best match" means something
+  const sort = (st.sort === 'rel' && !best ? '' : st.sort) || (best ? 'rel' : 'mix');
   // word matches first, then the ones that only look like it, each sorted among themselves
   const list = [false, true].flatMap(byLook => {
     const part = all.filter(x => x[2] === byLook);
+    if (sort === 'rel' && !st.q) { const at = placeIn(st.t); return part.sort((a, b) => at.get(a[0].order) - at.get(b[0].order)); }
     if (sort === 'mix') return mixed(part);
     if (sort === 'col') return part.sort((a, b) => colRank(a[0]) - colRank(b[0]) || a[0].order - b[0].order);
     if (sort === 'old') return part.sort((a, b) => (a[0].when || 9999) - (b[0].when || 9999) || a[0].order - b[0].order);
@@ -95,11 +111,14 @@ function results(st) {
   const counts = {};
   for (const f of FACETS) {
     const m = new Map();
-    for (const [d] of cached.list) if (pass(d, f.key)) { const v = f.of(d); m.set(v, (m.get(v) || 0) + 1); }
+    for (const [d] of cached.list) if (pass(d, f.key)) for (const v of f.many ? f.of(d) : [f.of(d)]) m.set(v, (m.get(v) || 0) + 1);
     counts[f.key] = m;
   }
   return { list: list.map(x => x[0]), byWord: list.filter(x => !x[2]).length, counts, widened: cached.widened, sort };
 }
+
+// A category's own order: the plainest matches first, and wide pictures first for places.
+function placeIn(term) { return new Map((shows.lists.get(term) || []).map((i, n) => [i, n])); }
 
 // Collections in the sidebar's order (most pictures first), so "By collection" agrees with it.
 let ranks = null;
@@ -139,7 +158,7 @@ function renderFacets(st, counts) {
   if (chosen.length) {
     box.append(h('div', { class: 'chips' }, chosen.map(f => h('button', { class: 'chip', type: 'button', 'data-chip': f.key,
       'aria-label': `Remove filter: ${f.title}, ${f.label(st[f.key])}`,
-      onclick: () => go({ ...st, [f.key]: '', i: '' }) }, f.label(st[f.key]) + ' ×'))));
+      onclick: () => go(orAll({ ...st, [f.key]: '', i: '' })) }, f.label(st[f.key]) + ' ×'))));
   }
   for (const f of FACETS) {
     if (f.only && !f.only(st) && !st[f.key]) continue;
@@ -152,10 +171,11 @@ function renderFacets(st, counts) {
     if (vals.length < 2 && !st[f.key]) continue;
     const many = f.top && vals.length > f.top && !box.dataset['all' + f.key];
     const list = many ? vals.slice(0, f.top) : vals;
+    if (st[f.key] && !list.includes(st[f.key])) list.unshift(st[f.key]);      // the chosen one is never hidden
     const det = h('details', { class: 'facet', 'data-k': f.key, open: !narrow || opened.has(f.key) || null },
       h('summary', {}, h('h2', { text: f.title })),
       h('ul', {}, list.map(v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(st[f.key] === v), 'data-fk': f.key, 'data-fv': v,
-        onclick: () => go({ ...st, [f.key]: st[f.key] === v ? '' : v, i: '' }) },
+        onclick: () => go(orAll({ ...st, [f.key]: st[f.key] === v ? '' : v, i: '' })) },
       h('span', { text: f.label(v) }), h('span', { class: 'n', text: nf.format(m.get(v) || 0) }))))),
       many ? h('button', { class: 'all', type: 'button', onclick: () => { box.dataset['all' + f.key] = '1'; renderFacets(st, counts); } },
         `All ${vals.length}`) : null);
@@ -194,6 +214,7 @@ function renderBrowse(st) {
   const r = results(st);
   renderFacets(st, r.counts);
   $('#sort').value = r.sort;
+  $('#sort').querySelector('[value=rel]').disabled = !st.q && !st.t;
   shown = r.list; byWord = r.byWord; showing = 0; autoLoads = 0;
   $('#grid').textContent = '';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
@@ -211,9 +232,12 @@ function renderBrowse(st) {
     if (lookOff()) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: 'Also search by look', onclick: () => chooseLook(false) }));
   } else sum.append(h('b', { text: nf.format(n) }), n === D.docs.length ? ' public-domain pictures' : ` of ${nf.format(D.docs.length)} pictures`);
 
-  const intro = $('#intro'), col = st.c && D.bySlug.get(st.c);
-  intro.hidden = !col;
-  if (col) { intro.textContent = ''; intro.append(h('h1', { text: col.name }), h('p', { text: col.intro })); }
+  const intro = $('#intro'), col = st.c && D.bySlug.get(st.c), g = st.t && groupOf(st.t);
+  intro.textContent = ''; intro.hidden = !col && !st.t;
+  if (st.t) intro.append(h('h1', { tabindex: '-1', text: g ? LABELS[st.t] : 'No such category' }),
+    h('p', { text: g ? 'Sorted from the pictures’ own titles and tags' + (g.wide ? ', wide ones first.' : '.') : `There’s no category called “${st.t}”.` }));
+  if (col) intro.append(h(st.t ? 'h2' : 'h1', { tabindex: st.t ? null : '-1', text: col.name }), h('p', { text: col.intro }));
+  $('#r-title').hidden = !intro.hidden;
 
   if (!n) {
     $('#grid').append(h('li', { class: 'empty', style: 'height:auto;width:100%' },
@@ -225,6 +249,62 @@ function renderBrowse(st) {
   showMore(st);
 }
 
+// --- the front ----------------------------------------------------------------------------
+const FIRST = 24;      // collections listed before "All collections"
+function renderFront() {
+  document.title = 'Pictures · Plates';
+  const box = $('#tiles');
+  if (box.childElementCount) return;             // built once
+  $('#f-count').textContent = nf.format(D.docs.length);
+  for (const g of SHOWS) {
+    const terms = g.terms.filter(t => shows.lists.get(t).length >= MIN);
+    if (!terms.length) continue;
+    const id = 'g-' + g.name.split(' ')[0].toLowerCase();
+    box.append(h('section', { 'aria-labelledby': id }, h('h2', { id, text: g.name }), h('ul', { class: 'tiles' }, terms.map(t => {
+      const d = D.docs[shows.covers.get(t)];
+      return h('li', {}, follow({ t }, h('a', {}, h('span', { class: 'pic' }, d ? h('img', { src: imgUrl(d), alt: '', loading: 'lazy', decoding: 'async' }) : null),
+        h('span', { class: 'label' }, h('span', { text: LABELS[t] }), ' ', h('span', { class: 'n', text: nf.format(shows.lists.get(t).length) })))));
+    }))));
+  }
+  const n = new Map();
+  for (const d of D.docs) n.set(d.slug, (n.get(d.slug) || 0) + 1);
+  const cols = [...n.keys()].sort((a, b) => n.get(b) - n.get(a) || a.localeCompare(b));
+  const items = list => list.map(s => h('li', {}, follow({ c: s }, h('a', { text: D.bySlug.get(s).name })), ' ', h('span', { class: 'n', text: nf.format(n.get(s)) })));
+  $('#cols').append(...items(cols.slice(0, FIRST)));
+  const more = $('#cols-more');
+  more.hidden = cols.length <= FIRST; more.textContent = `All ${cols.length} collections`;
+  more.onclick = () => {
+    const rest = items(cols.slice(FIRST));
+    $('#cols').append(...rest); more.hidden = true; rest[0].querySelector('a').focus();
+  };
+}
+/** A real link that also works without leaving the page. */
+function follow(st, a) {
+  a.href = urlFor(st);
+  a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(st); });
+  return a;
+}
+
+// Previous and next through the results the picture was opened from (or that its address names).
+let ring = { key: null, list: [] };
+function stepLinks(st, d) {
+  const nav = $('#d-steps'), from = { ...st, i: '' };
+  if (!narrowed(from) && !from.all) { nav.hidden = true; return; }
+  const key = urlFor(from) + (D.look && !lookOff() ? ' look' : '');
+  if (key !== ring.key) ring = { key, list: results(from).list };
+  const at = ring.list.indexOf(d);
+  nav.hidden = at < 0;
+  if (at < 0) return;
+  $('#d-pos').textContent = `${nf.format(at + 1)} of ${nf.format(ring.list.length)}`;
+  for (const [sel, to] of [['#d-prev', ring.list[at - 1]], ['#d-next', ring.list[at + 1]]]) {
+    const a = $(sel), way = to && { ...st, i: to.key };
+    a.classList.toggle('off', !to);
+    if (to) { a.href = urlFor(way); a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+    // replace, so Back still goes to the results however many pictures were looked at
+    a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (way) go(way, { replace: true }); };
+  }
+}
+
 // --- one picture ---------------------------------------------------------------------------
 async function renderDetail(st) {
   const d = D.byId.get(+st.i.slice(1));
@@ -232,16 +312,17 @@ async function renderDetail(st) {
   $('#back').href = urlFor(back);
   $('#detail').classList.toggle('missing', !d);
   if (!d) {
-    document.title = 'Not found · The Library · Plates';
-    $('#d-title').textContent = 'That picture isn’t in the Library';
+    document.title = 'Not found · Pictures · Plates';
+    $('#d-title').textContent = 'That picture isn’t here';
     $('#d-who').textContent = 'It may have been withdrawn, or the address is mistyped. ';
-    $('#d-who').append(h('a', { href: urlFor({}), text: 'Search the Library', onclick: e => { e.preventDefault(); go({}); } }));
+    $('#d-who').append(h('a', { href: urlFor({}), text: 'Search the pictures', onclick: e => { e.preventDefault(); go({}); } }));
     return;
   }
   document.title = d.title + ' · Plates';
   const j = await shard(d.slug), it = j.byId.get(d.id);
   const src = imgUrl(d);
 
+  stepLinks(st, d);
   const frame = $('#d-img').parentElement, blurred = d.blur && document.body.classList.contains('blurring');
   frame.classList.toggle('blurred', blurred); $('#d-unblur').hidden = !blurred;
   $('#d-img').src = src; $('#d-img').alt = d.title;
@@ -313,23 +394,47 @@ async function renderDetail(st) {
     const type = pick[0].ext === '.png' ? 'image/png' : pick[0].ext === '.jpg' ? 'image/jpeg' : 'image/webp';
     e.dataTransfer.setData('DownloadURL', `${type}:${dlink.download.replace(/:/g, ' ')}:${pick[0].url}`);
   };
-  $('#d-token').href = tokenLink('../table/tokens/', d, it, location.href);
+  $('#d-token').href = tokenLink('../tokens/make/', d, it, location.href);
 
   const desc = $('#d-desc'); desc.hidden = !it.description; desc.textContent = it.description || '';
   const tags = $('#d-tags'); tags.textContent = '';
   for (const t of it.tags.slice(0, 16)) tags.append(h('a', { href: urlFor({ q: t }), text: t, onclick: e => { e.preventDefault(); go({ q: t }); } }));
 
-  const rel = D.docs.filter(x => x.slug === d.slug && x.book === d.book && x.id !== d.id);
-  const near = rel.sort((a, b) => Math.abs(a.order - d.order) - Math.abs(b.order - d.order)).slice(0, 18).sort((a, b) => a.order - b.order);
-  $('#rel-h').textContent = d.book ? `More from ${d.book}` : `More from ${j.name}`;
+  // A picture of a place we hold plans of: everything else of that place, from any collection.
+  const pl = it.place && (await drawer())?.bySlug.get(it.place), isPlan = pl && pl.plans.some(x => x.id === d.id);
+  const placeUrl = p => '../plans/?p=' + p.slug;
+  const rel = pl ? [...pl.plans, ...pl.others].map(x => D.byId.get(x.id)).filter(x => x && x !== d)
+    : D.docs.filter(x => x.slug === d.slug && x.book === d.book && x.id !== d.id);
+  const near = pl ? rel.slice(0, 24) : rel.sort((a, b) => Math.abs(a.order - d.order) - Math.abs(b.order - d.order)).slice(0, 18).sort((a, b) => a.order - b.order);
+  $('#rel-h').textContent = pl ? `More of ${pl.name}` : d.book ? `More from ${d.book}` : `More from ${j.name}`;
   const rg = $('#d-related'); rg.textContent = '';
   rg.append(...near.map(x => card(x, { ...back })));
-  $('#d-related').closest('section').hidden = !near.length;
+  rg.closest('section').hidden = !near.length;
+  const pp = $('#d-place'); pp.hidden = !pl; pp.textContent = '';
+  if (pl) pp.append(h('a', { href: placeUrl(pl), text: pl.plans.length > 1 ? `All ${pl.plans.length} plans of ${pl.name}` : `${pl.name} on the Plans page` }));
 
-  const like = (it.similar || []).map(i => D.byId.get(i)).filter(Boolean);
+  // Plans all look alike to an image model, so a plan's neighbours are places: the same region
+  // first, then the same kind of building elsewhere.
+  const like = isPlan ? [] : (it.similar || []).map(i => D.byId.get(i)).filter(Boolean);
+  const kin = isPlan ? [...nearby(plansData, pl, 6), ...alike(plansData, pl, 6)] : [];
   const sg = $('#d-similar'); sg.textContent = '';
-  sg.append(...like.map(x => card(x, { ...back })));
-  sg.closest('section').hidden = !like.length;
+  $('#sim-h').textContent = isPlan ? 'Other plans' : 'Similar pictures'; $('#sim-note').hidden = isPlan;
+  sg.append(...like.map(x => card(x, { ...back })), ...kin.map(p => {
+    const x = p.plans[0], at = [p.region, p.country].filter(Boolean).join(', ');
+    return h('li', { style: `--a:${((x.tw / x.th) || .75).toFixed(3)}` }, h('a', { href: placeUrl(p) }, h('img', { src: imgUrl(x), alt: `${p.name}${at ? ', ' + at : ''}`, loading: 'lazy', decoding: 'async', width: x.tw, height: x.th })),
+      h('span', { class: 'cap', text: [p.name, at].filter(Boolean).join(' · ') }));
+  }));
+  sg.closest('section').hidden = !like.length && !kin.length;
+}
+/** The places behind the Plans page, fetched the first time a picture of one is opened. Without
+    them the page falls back to the picture's own book. */
+let plansData = null;
+async function drawer() {
+  if (!plansData) try {
+    const r = await fetch(D.base + 'plans.json'); if (!r.ok) throw new Error(String(r.status));
+    plansData = placesFrom(await r.json());
+  } catch (e) { console.warn('No plans:', e.message); }
+  return plansData;
 }
 
 // --- the page ------------------------------------------------------------------------------
@@ -337,19 +442,28 @@ let lastBrowse = null, lastDetail = null, wired = false;
 async function render() {
   const st = readState();
   $('#q').value = st.q;
-  const detail = !!st.i;
-  $('#browse').hidden = detail; $('#detail').hidden = !detail;
+  const detail = !!st.i, front = isFront(st);
+  $('#front').hidden = !front; $('#browse').hidden = detail || front; $('#detail').hidden = !detail;
+  document.body.classList.toggle('fronting', front);
   if (detail) {
     await renderDetail(st); scrollTo(0, 0);
     if (wired) $('#d-title').focus({ preventScroll: true });   // not on first load: the page itself is the start
     lastDetail = st.i; return;
   }
-  document.title = st.q ? `${st.q} · The Library · Plates` : 'The Library · Plates';
+  document.title = [st.q, st.t && LABELS[st.t], st.c && D.bySlug.get(st.c)?.name, 'Pictures', 'Plates'].filter(Boolean).join(' · ');
+  if (front) {
+    renderFront(); lastDetail = null;
+    const y = scrolls.get(location.search); requestAnimationFrame(() => scrollTo(0, y ?? 0));
+    return;
+  }
   if (st.q && !lookOff()) wantLook(lookArrived);
-  const key = urlFor({ ...st, i: '' });
+  const was = lastBrowse, key = urlFor({ ...st, i: '' });
   if (key !== lastBrowse) { renderBrowse(st); lastBrowse = key; }
-  const y = scrolls.get(location.search);
-  if (y != null) requestAnimationFrame(() => scrollTo(0, y));
+  const y = scrolls.get(location.search), fresh = key !== was && !lastDetail;
+  if (y != null || fresh) requestAnimationFrame(() => scrollTo(0, y ?? 0));
+  // opened from a tile or a collection on the front: start at the heading
+  if (wired && cameFromFront && document.activeElement !== $('#q')) ($('#intro h1') || $('#r-title')).focus({ preventScroll: true });
+  cameFromFront = false;
   // back from a picture: focus its card again, so a keyboard user carries on where they were
   if (lastDetail) {
     const a = document.querySelector(`#grid a[data-key="${CSS.escape(lastDetail)}"]`);
@@ -383,16 +497,17 @@ function wire() {
   // the skip link: focus the results (or the picture) without touching the address
   $('#skip')?.addEventListener('click', e => {
     e.preventDefault();
-    const t = $('#detail').hidden ? $('#results') : $('#detail');
+    const t = !$('#detail').hidden ? $('#detail') : !$('#front').hidden ? $('#front') : $('#results');
     t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' });
   });
   $('#sort').addEventListener('change', () => go({ ...readState(), sort: $('#sort').value }, { replace: true }));
+  follow({ all: '1' }, $('#f-all'));
   $('#more').addEventListener('click', () => showMore(readState()));
   // Two more pages load by themselves as you scroll; after that it's the button, so the footer
   // (Rights, AI, Takedown) can be reached.
   new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !$('#browse').hidden && autoLoads < 2) { autoLoads++; showMore(readState()); } },
     { rootMargin: '600px' }).observe($('#more-wrap'));
-  addEventListener('popstate', render);
+  addEventListener('popstate', () => { cameFromFront = false; render(); });
 
   let on = true;
   try { on = localStorage.getItem('plates-blur') !== 'off'; } catch { /* storage blocked: blur stays on */ }
@@ -415,6 +530,7 @@ function wire() {
   try { await load(); } catch (e) {
     console.error(e);
     $('#summary').textContent = 'The catalogue didn’t load. Check your connection and reload the page.';
+    $('#browse').hidden = false; $('#front').hidden = true;
     return;
   }
   await render(); wired = true;

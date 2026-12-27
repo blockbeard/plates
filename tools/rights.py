@@ -45,6 +45,34 @@ def death_year(artist_dates: Optional[str]) -> Optional[int]:
     return int(m.group(1)) if m else None
 
 
+GOVERNMENT_TERM = {"GB": 50, "IN": 60}      # years from publication (Crown copyright, CDPA s.163; Indian Act s.28)
+
+
+def classify_artist(says: dict, year: Optional[int], build_year: int) -> Optional[Verdict]:
+    """For a credit listed in catalogue/artists.json: joint authors, a government survey, an American
+    book. None when its facts don't settle it, and classify() decides as for anyone else. Every
+    answer but made_before needs the year of publication, and US copyright to have ended."""
+    if says.get("made_before"):
+        made = says["made_before"]
+        return Verdict(PD_BOTH, f"undated, but made before {made}") if made <= build_year - OLD_WORK_YEARS else None
+    if year is None:
+        return None
+    if year >= build_year - 95:
+        return Verdict(US_PROTECTED, f"published in {year}, still in US copyright", year + 96)
+    if says.get("died"):
+        return classify(Facts(says["died"], year, None, None), build_year)
+    if says.get("government"):
+        term = GOVERNMENT_TERM[says["government"]]
+        if year + term < build_year:
+            return Verdict(PD_BOTH, f"published by the government in {year}; that copyright ended {term} years later")
+        return Verdict(UK_PROTECTED, f"published by the government in {year}", year + term + 1)
+    if says.get("us"):
+        return Verdict(PD_BOTH, f"US work published in {year}: UK term follows the US term")
+    if says.get("undated"):
+        return Verdict(PD_BOTH, f"published in {year}; {says['undated']}: an exception, explained on the Rights page")
+    return None
+
+
 def classify(f: Facts, build_year: int, undated_ok: bool = False) -> Verdict:
     """undated_ok: the collection is a named exception on the Rights page (its undated_ok in
     catalogue/collections.json): work out of US copyright goes out though its artist is unknown

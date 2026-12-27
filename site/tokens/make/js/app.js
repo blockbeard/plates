@@ -6,7 +6,8 @@ import { renderToken, makeCanvas, pixelScale } from './render.js';
 import { removePaper } from './pixels.js';
 import { findHole, alphaOf } from './frames.js';
 import { makeZip, uniqueNames } from './zip.js';
-import { withText, tokenText } from './pngmeta.js';
+import { tokenText } from './pngmeta.js';
+import { safeName, hashSeed, pngNow, pngBlob, dataUrl, download, dragPng } from './files.js';
 import * as db from './store.js';
 
 const $ = s => document.querySelector(s);
@@ -25,35 +26,14 @@ const S = {
 const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 function setPath(o, p, v) { const ks = p.split('.'), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; }
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-const safeName = n => String(n || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'token';
-const toBlob = c => new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('PNG export failed'))), 'image/png'));
-// A token's PNG, with the picture's credit and source written in when it came from the Library.
+// A token's PNG, with the picture's credit and source written in when it came from this site.
 // The same, synchronously, for a drag (dragstart can't wait for toBlob).
-function tokenPngNow(t) {
-  const url = renderFor(t, S.style.size).toDataURL('image/png'), bin = atob(url.slice(url.indexOf(',') + 1));
-  const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0)), text = tokenText(t);
-  return text.length ? withText(bytes, text) : bytes;
-}
-const dataUrl = bytes => {
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return 'data:image/png;base64,' + btoa(s);
-};
-async function tokenPng(t) {
-  const blob = await toBlob(renderFor(t, S.style.size)), text = tokenText(t);
-  if (!text.length) return blob;
-  return new Blob([withText(new Uint8Array(await blob.arrayBuffer()), text)], { type: 'image/png' });
-}
-function hashSeed(id) { let h = 2166136261; for (const ch of id) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const tokenPngNow = t => pngNow(renderFor(t, S.style.size), tokenText(t));
+const tokenPng = t => pngBlob(renderFor(t, S.style.size), tokenText(t));
 let statusTimer;
 function say(msg) {
   const el = $('#status'); el.textContent = msg; el.classList.add('on');
   clearTimeout(statusTimer); statusTimer = setTimeout(() => el.classList.remove('on'), 3500);
-}
-function download(blob, name) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 const loadImage = url => new Promise((res, rej) => {
   const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('That image couldn’t be read.')); im.src = url;
@@ -102,7 +82,7 @@ function renderFrameSelect() {
 // --- tokens --------------------------------------------------------------------------------
 const cur = () => S.tokens.find(t => t.id === S.current) || null;
 const record = t => ({ id: t.id, name: t.name, blob: t.blob, crop: t.crop, paper: t.paper, added: t.added,
-  source: t.source || "", from: t.from || "",       // source, from: a Library picture and its page
+  source: t.source || "", from: t.from || "",       // source, from: a picture on this site and its page
   credit: t.credit || "", author: t.author || "", licence: t.licence || "" });
 const saveToken = t => db.put('tokens', record(t)).catch(e => say('Couldn’t save the token: ' + e.message));
 const saveTimers = new Map();
@@ -135,7 +115,7 @@ function sourceOf(t) {
 // portraits usually have the face in the upper half
 const defaultCrop = (w, h) => ({ x: 0.5, y: h > w * 1.2 ? 0.38 : 0.5, zoom: 1, rot: 0 });
 
-// Only a real image extension: Library titles such as “Th. Kittelsen …” keep their full stops.
+// Only a real image extension: titles such as “Th. Kittelsen …” keep their full stops.
 const stripExt = n => n.replace(/\.(png|jpe?g|webp|gif|avif|bmp|tiff?|heic|svg)$/i, '');
 
 async function addFiles(files, extra = {}) {
@@ -146,7 +126,7 @@ async function addFiles(files, extra = {}) {
     const t = { id: db.newId(), name: safeName(stripExt(f.name || 'Pasted image')), blob: f,
       paper: { on: false, threshold: 0.86 }, added: Date.now(), ...extra };
     try { await prepare(t); } catch { bad++; continue; }
-    t.crop = defaultCrop(t.work.width, t.work.height);
+    t.crop = { ...defaultCrop(t.work.width, t.work.height), ...t.startCrop }; delete t.startCrop;
     S.tokens.push(t); await saveToken(t); last = t;
   }
   if (last) select(last.id); else renderTray();
@@ -480,10 +460,7 @@ $('#drag-token').addEventListener('dragstart', e => {
   // the PNG the tile shows (see refreshDragToken); made afresh only if a change hasn't reached it
   const shown = e.target._png && e.target.src === e.target._png.url ? e.target._png : null;
   const bytes = shown ? shown.bytes : tokenPngNow(t), url = shown ? shown.url : dataUrl(bytes), name = safeName(t.name) + '.png';
-  e.dataTransfer.effectAllowed = 'copy';
-  e.dataTransfer.setData('DownloadURL', `image/png:${name}:${url}`);
-  e.dataTransfer.setData('text/uri-list', url);
-  try { e.dataTransfer.items.add(new File([bytes], name, { type: 'image/png' })); } catch { /* not in this browser */ }
+  dragPng(e, bytes, url, name);
 });
 $('#dl-all').addEventListener('click', async () => {
   if (!S.tokens.length) return;
@@ -522,14 +499,21 @@ async function start() {
   if (!cur() && S.tokens.length) S.current = S.tokens[S.tokens.length - 1].id;
   renderPresetSelect(); renderFrameSelect(); syncControls(); syncVisibility(); updatePresetUI();
   syncCrop(); renderTray(); drawSoon();
-  await fromLibrary();
+  await fromPictures();
 }
 
-// "Make a token" in the Library opens /table/?src=<picture>&name=<title>&from=<image page>
-// &credit=<credit line>&author=<artist>, and &licence=<CC BY 4.0…> for open-licence art.
+// "Make a token" on a picture's page opens /tokens/make/?src=<picture>&name=<title>&from=<image page>
+// &credit=<credit line>&author=<artist>, with &licence=<CC BY 4.0…> for open-licence art, and
+// &crop=<x,y,zoom> from a ready-made token ("Adjust in the token maker").
 // Only pictures from this site or its image host are fetched; the address is then tidied away
 // so a reload doesn't add the picture again.
-async function fromLibrary() {
+function readCrop(text) {
+  const n = (text || '').split(',').map(Number);
+  if (n.length !== 3 || n.some(v => !isFinite(v))) return null;
+  const lim = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+  return { x: lim(n[0], 0, 1), y: lim(n[1], 0, 1), zoom: lim(n[2], 0.3, 10) };
+}
+async function fromPictures() {
   const q = new URLSearchParams(location.search), src = q.get('src');
   if (!src) return;
   history.replaceState(null, '', location.pathname);
@@ -543,15 +527,17 @@ async function fromLibrary() {
     } catch { /* no catalogue here: same origin only */ }
     if (!allowed.includes(url.origin)) throw new Error('not from this site');
   } catch { say('That picture isn’t from this site, so it wasn’t added.'); return; }
+  const crop = readCrop(q.get('crop'));
   const known = S.tokens.find(t => t.source === url.href);
-  if (known) { select(known.id); say('“' + known.name + '” is already in the tray.'); return; }
+  if (known) {
+    if (crop) { Object.assign(known.crop, crop); saveToken(known); } select(known.id); say('“' + known.name + '” is already in the tray.'); return; }
   try {
     const res = await fetch(url.href, { mode: 'cors' });
     if (!res.ok) throw new Error(res.status);
-    const blob = await res.blob(), name = (q.get('name') || 'Library picture').slice(0, 80);
+    const blob = await res.blob(), name = (q.get('name') || 'Picture').slice(0, 80);
     await addFiles([new File([blob], name, { type: blob.type || 'image/webp' })],
       { source: url.href, from: q.get('from') || '', credit: (q.get('credit') || '').slice(0, 400),
-        author: (q.get('author') || '').slice(0, 120), licence: (q.get('licence') || '').slice(0, 40) });
-  } catch { say('Couldn’t fetch that picture from the Library.'); }
+        author: (q.get('author') || '').slice(0, 120), licence: (q.get('licence') || '').slice(0, 40), ...(crop ? { startCrop: crop } : {}) });
+  } catch { say('Couldn’t fetch that picture.'); }
 }
 start();

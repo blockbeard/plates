@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans · Plates</title>
+<meta name="description" content="Search old floor plans for games, by kind of building and by country: houses, inns, mills, castles, temples and towns, all public domain.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://plates.splatbook.app/plans/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plates">
+<meta property="og:title" content="Plans · Plates">
+<meta property="og:description" content="Search old floor plans for games, by kind of building and by country: houses, inns, mills, castles, temples and towns, all public domain.">
+<meta property="og:url" content="https://plates.splatbook.app/plans/">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../pictures/pictures.css">
+<link rel="stylesheet" href="plans.css">
+<script type="module" src="plans.js"></script>
+</head>
+<body>
+<a class="skip" href="#results" id="skip">Skip to the plans</a>
+<header class="bar">
+  <a class="home" href="../">Plates</a>
+  <nav aria-label="Site"><a href="../pictures/">Pictures</a><a href="./" aria-current="page">Plans</a><a href="../tokens/">Tokens</a><a href="../about/">About</a></nav>
+  <form class="find" role="search" id="find">
+    <label for="q" class="sr">Search the plans</label>
+    <input id="q" type="search" name="q" autocomplete="off" spellcheck="false"
+      placeholder="inn, watermill, Kyoto, crypt…">
+  </form>
+</header>
+
+<main id="front" tabindex="-1" hidden>
+  <h1 class="sr">Plans</h1>
+  <p class="f-lede"><a href="./?all=1" id="f-all">All <span id="f-count"></span> places</a>, in plans old enough to be public domain. Search above, or start with a kind of building:</p>
+  <div id="tiles"></div>
+  <section aria-labelledby="lands-h">
+    <h2 id="lands-h">Countries</h2>
+    <ul class="cols" id="lands"></ul>
+  </section>
+</main>
+
+<main id="browse" hidden>
+  <aside class="facets" id="facets" aria-label="Narrow the results"></aside>
+  <section class="results" id="results" tabindex="-1">
+    <h1 class="r-title" id="r-title" tabindex="-1">Plans</h1>
+    <div class="summary">
+      <p id="summary" aria-live="polite">Loading the plans…</p>
+      <label class="sort">Order <select id="sort"><option value="rel">Best match</option><option value="mix">A mix</option><option value="az">By name</option><option value="most">Most plans first</option></select></label>
+    </div>
+    <ul id="grid" class="places"></ul>
+    <p id="more-wrap" class="more-wrap" hidden><button class="tool" id="more" type="button">Show more</button></p>
+  </section>
+</main>
+
+<main id="place" tabindex="-1" hidden>
+  <div class="d-top"><p class="back"><a href="./" id="back">← Back to the results</a></p></div>
+  <h1 id="p-title" tabindex="-1"></h1>
+  <p class="who" id="p-who"></p>
+  <ul id="p-plans" class="sheets"></ul>
+  <section class="related" aria-labelledby="also-h">
+    <h2 id="also-h">Pictures of it</h2>
+    <ul id="p-others" class="grid small"></ul>
+  </section>
+  <section class="related" aria-labelledby="near-h">
+    <h2 id="near-h">Nearby</h2>
+    <ul id="p-near" class="places"></ul>
+  </section>
+  <section class="related" aria-labelledby="like-h">
+    <h2 id="like-h">More like this</h2>
+    <ul id="p-like" class="places"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Every picture here is, as far as we can tell, public domain in the UK and the US, but for a few artists’ packs under an open licence, marked on their pages. The catalogue is CC0; the code is MIT. <a href="../about/rights.html">Rights</a> · <a href="../about/ai.html">AI</a> · <a href="../about/takedown.html">Takedown</a>. <span id="built"></span></p>
+</footer>
+<div class="status" id="status" role="status"></div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

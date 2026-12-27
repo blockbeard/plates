@@ -4,7 +4,7 @@
     python3 tools/fetch-data.py [--site https://plates.splatbook.app] [--force]
 
 The catalogue is built from a private picture database that isn't in this repo, so without this
-the Library and the Table have nothing to show. The fetched config.json keeps the live image
+Pictures and the ready-made tokens have nothing to show. The fetched config.json keeps the live image
 addresses, so pictures load from the site's image host; only the pages are local. Stdlib only.
 """
 
@@ -14,6 +14,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -54,6 +55,28 @@ def main():
         with open(path, "wb") as f:
             f.write(data)
         print(f"  {name} ({len(data) // 1024} KB)")
+    # the ready-made tokens' art: about 1,800 small files, a few at a time
+    try:
+        tokens = get(base + "tokens.json")
+        os.makedirs(os.path.join(out, "tok"), exist_ok=True)
+        files = ["tok/%s%s.webp" % (s, p["f"]) for c in json.loads(tokens)["creatures"] for p in c["pics"] for s in ("", "s-")]
+
+        def fetch(name):
+            path = os.path.join(out, name)
+            if not os.path.exists(path):          # the name changes with the picture, so a file here is current
+                data = get(base + name)
+                with open(path, "wb") as f:
+                    f.write(data)
+        with ThreadPoolExecutor(4) as ex:
+            list(ex.map(fetch, sorted(set(files))))
+        for name, data in (("tokens-front.json", get(base + "tokens-front.json")), ("tokens.json", tokens)):
+            with open(os.path.join(out, name), "wb") as f:
+                f.write(data)
+        print(f"  tok/ ({len(set(files))} files)")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        print("  tokens.json: not on this site, so no ready-made tokens")
     print(f"done: the catalogue is in site/data/; now tools/serve.sh")
 
 

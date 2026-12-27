@@ -1,0 +1,28 @@
+/* Plans: the reading room's map drawer. Sheets lie whole on the paper, never cropped: a plan with
+   its edge cut off is no use. Everything else comes from pictures.css. */
+.r-title{font-size:24px;margin:0 0 2px}
+.r-title:focus,#p-title:focus,#place:focus{outline:none}
+.sheet{display:grid;place-items:center;aspect-ratio:4/3;padding:10px;background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+  transition:border-color .16s var(--ease)}
+.sheet img{max-width:100%;max-height:100%;width:auto;height:auto;min-height:0;display:block;mix-blend-mode:multiply}
+.places,.sheets{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:22px 16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.places a,.sheets a{display:block;color:var(--ink);text-decoration:none}
+.places a:hover .sheet,.sheets a:hover .sheet{border-color:var(--ox)}
+.places .name,.sheets .name{display:block;margin-top:8px;font-size:17px;line-height:1.25}
+.places a:hover .name,.sheets a:hover .name{color:var(--ox)}
+.places .at,.places .n{display:block;font-size:14px;line-height:1.35;color:var(--faint)}
+.places .empty{grid-column:1/-1}
+.sheets{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+#place{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:16px 24px 48px}
+#place h1{font-size:32px;line-height:1.15}
+#place .who{font-size:17px}
+#place.missing>:not(.d-top):not(h1):not(.who){display:none}
+#place .related .places{margin-top:4px}
+.tiles .pic{background:#fff}
+.tiles .pic img{object-fit:contain;object-position:50% 50%;padding:8px;mix-blend-mode:multiply}
+@media (max-width:760px){
+  .places{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px 10px}
+  .sheets{grid-template-columns:1fr}
+  .sheet{padding:6px}
+  #place{padding:12px 14px 40px}
+}

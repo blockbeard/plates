@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokens · Plates</title>
+<meta name="description" content="Ready-made tokens for fifth edition and old-school fantasy games, from public-domain art: pick a look, tick the creatures you need, and download them together.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://plates.splatbook.app/tokens/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plates">
+<meta property="og:title" content="Tokens · Plates">
+<meta property="og:description" content="Ready-made tokens for fifth edition and old-school fantasy games, from public-domain art: pick a look, tick the creatures you need, and download them together.">
+<meta property="og:url" content="https://plates.splatbook.app/tokens/">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<script type="module" src="js/tokens.js"></script>
+</head>
+<body>
+<a class="skip" href="#grid" id="skip">Skip to the tokens</a>
+<header class="bar">
+  <a class="home" href="../">Plates</a>
+  <nav class="doors" aria-label="Site"><a href="../pictures/">Pictures</a><a href="../plans/">Plans</a><a href="./" aria-current="page">Tokens</a><a href="../about/">About</a></nav>
+</header>
+
+<main>
+  <div class="top">
+    <h1>Tokens</h1>
+    <nav class="tabs" aria-label="Tokens"><a href="./" aria-current="page">Ready-made sets</a><a href="make/">Token maker</a></nav>
+  </div>
+
+  <div class="setline">
+    <nav class="sets" id="sets" aria-label="Set"></nav>
+    <button class="tool" id="all" type="button" hidden></button>
+  </div>
+  <p class="blurb" id="blurb"></p>
+
+  <form class="controls" id="controls">
+    <label class="f-name">Name <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="goblin, wolf, dragon…"></label>
+    <label>Type <select id="type"><option value="">All types</option></select></label>
+    <label>Look <select id="look"></select></label>
+    <label>Size <select id="size"><option value="256">256 px</option><option value="280">280 px</option><option value="400" selected>400 px</option><option value="512">512 px</option></select></label>
+  </form>
+  <p class="count" id="count" aria-live="polite">Loading the tokens…</p>
+
+  <ul class="grid" id="grid" tabindex="-1" aria-label="Creatures"></ul>
+</main>
+
+<div class="tray" id="tray" role="region" aria-label="Chosen tokens" hidden>
+  <p id="chosen"></p>
+  <progress id="prog" max="1" value="0" aria-label="Making the download" hidden></progress>
+  <button class="tool quiet" id="clear" type="button">Clear</button>
+  <button class="tool primary" id="get" type="button">Download</button>
+  <button class="tool" id="cancel" type="button" hidden>Cancel</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="t-name">
+  <div class="dlg">
+    <button class="tool quiet close" id="t-close" type="button" aria-label="Close">✕</button>
+    <div class="t-art"><img id="t-img" width="280" height="280" alt="" draggable="true"></div>
+    <div class="t-facts">
+      <h2 id="t-name" tabindex="-1"></h2>
+      <p class="t-type" id="t-type"></p>
+      <div class="acts">
+        <button class="tool primary" id="t-get" type="button">Download PNG</button>
+        <button class="tool" id="t-copy" type="button">Copy image</button>
+        <a class="tool" id="t-make">Adjust in the token maker</a>
+      </div>
+      <fieldset id="t-swap" hidden><legend>Other pictures</legend><div class="swaps" id="t-swaps"></div></fieldset>
+      <p class="small" id="t-stand" hidden>A stand-in: we haven’t found an old picture of this creature, so this is the nearest thing.</p>
+      <p class="small" id="t-credit"></p>
+      <p class="small"><a id="t-page">This picture’s page: rights, full size and source</a></p>
+      <p class="small">You can also drag the token to your desktop, or into a tabletop that takes dropped images.</p>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <p>The pictures are, as far as we can tell, public domain in the UK and the US, or given away by their artists: each token’s credit is inside its file. <a href="../about/rights.html">Rights</a> · <a href="../about/ai.html">How the tokens were chosen</a> · <a href="../about/takedown.html">Takedown</a></p>
+  <p id="srd"></p>
+</footer>
+<div class="status" id="status" role="status"></div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ac472d1cd1245b69d44c067aa82c293"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

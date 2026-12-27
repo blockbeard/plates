@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fold, stem, words, buildIndex, buildVocab, search } from '../site/library/js/search.js';
+import { fold, stem, words, buildIndex, buildVocab, search } from '../site/pictures/js/search.js';
 
 const vocab = buildVocab(JSON.parse(readFileSync(new URL('../catalogue/vocab.json', import.meta.url))));
 const docs = [

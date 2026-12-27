@@ -1,7 +1,7 @@
-// The catalogue as both front doors load it: config.json, list.json and vocab.json from site/data/
+// The catalogue as Pictures loads it: config.json, list.json and vocab.json from site/data/
 // (written by tools/export.py), the per-collection files on demand, and the credit line.
-import { buildIndex, buildVocab } from '../library/js/search.js';
-import { loadLook } from '../library/js/look.js';
+import { buildIndex, buildVocab } from '../pictures/js/search.js';
+import { loadLook } from '../pictures/js/look.js';
 
 function century(y) { return y ? Math.floor(y / 100) * 100 : 0; }
 // est is an artist's working life ('1877–1914') or, for a recent pack, a period ('2000s')

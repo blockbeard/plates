@@ -48,8 +48,9 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from rights import Facts, Verdict, classify, death_year, scan_ok, PD_BOTH  # noqa: E402
+from rights import Facts, Verdict, classify, classify_artist, death_year, scan_ok, PD_BOTH  # noqa: E402
 import looks  # noqa: E402
+import plans  # noqa: E402
 import similar  # noqa: E402
 
 DEFAULT_DB = os.path.expanduser("~/Library/Caches/apelles-embed/col/catalogue.sqlite")
@@ -143,6 +144,7 @@ def main():
         print(f"  no download sizes at {args.sizes}: pictures go out with the source link only")
     args.left_out = {x["key"]: x["why"] for x in
                      json.load(open(os.path.join(ROOT, "catalogue", "left-out.json")))["images"]}
+    args.artists = json.load(open(os.path.join(ROOT, "catalogue", "artists.json")))["artists"]
     marks = json.load(open(os.path.join(ROOT, "catalogue", "blur.json")))
     args.blur = {x["key"]: SENSITIVE if x.get("kind") == "sensitive" else NUDE for x in marks["images"]}
     args.show = {x["key"] for x in marks["show"]}
@@ -284,6 +286,17 @@ def main():
         for it in items:
             it["similar"] = near.get(it["id"], [])
 
+    # the Plans page: floor plans gathered by place (tools/plans.py). A picture that belongs to a
+    # place says so, and its page then shows the place in place of (or before) its look-alikes.
+    marks_path = os.path.join(ROOT, "catalogue", "places.json")
+    marks = json.load(open(marks_path)) if os.path.exists(marks_path) else {}
+    drawer, place_of = plans.build(published, {r[0]: [r[7], r[8], r[13]] for r in list_rows}, marks)
+    for items in published.values():
+        for it in items:
+            if it["id"] in place_of:
+                it["place"] = place_of[it["id"]]
+    tally["places with plans"] = len(drawer["places"])
+
     # The tables for search by look are worked out before anything is written: they're what can fail
     # (a new picture with no vector yet), and a failed export must not leave half of one to publish.
     tables = looks.make([r[0] for r in list_rows], vectors) if vectors else None
@@ -320,12 +333,12 @@ def main():
               open(os.path.join(out_dir, "config.json"), "w"), ensure_ascii=False, indent=1)
     json.dump({"v": LIST_VERSION, "fields": LIST_FIELDS, "artists": artists, "books": books, "rows": list_rows},
               open(os.path.join(out_dir, "list.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-    # The landing page's two pictures come from a short list, not the 1.8 MB catalogue: a few dozen
-    # unblurred wide and tall ones, picked the same way every build.
-    def picks(test):
-        rows = [r for r in list_rows if not r[11] and r[7] and r[8] and test(r[7], r[8])]
-        return [[r[0], r[13]] for r in sorted(rows, key=lambda r: hashlib.sha256(str(r[0]).encode()).hexdigest())[:40]]
-    json.dump({"imageBase": args.image_base, "wide": picks(lambda w, h: w > h * 1.2), "tall": picks(lambda w, h: h > w * 1.2)},
+    json.dump(drawer, open(os.path.join(out_dir, "plans.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    # The landing page's picture comes from a short list, not the whole catalogue: these wide ones,
+    # chosen by eye, that are still published and not blurred.
+    v = {r[0]: r[13] for r in list_rows if not r[11]}
+    json.dump({"imageBase": args.image_base, "wide": [[i, v[i]] for i in LANDING if i in v],
+               "plans": [[i, v[i]] for i in LANDING_PLANS if i in v]},
               open(os.path.join(out_dir, "doors.json"), "w"), separators=(",", ":"))
     json.dump(vocab, open(os.path.join(out_dir, "vocab.json"), "w"), ensure_ascii=False,
               separators=(",", ":"))
@@ -354,8 +367,11 @@ def main():
 
 # list.json's rows are arrays, for size; "fields" names each position and "v" changes whenever
 # they do, so the site's one reader (site/js/catalogue.js) can refuse a list it doesn't know.
+LANDING = [1002000054, 1010000063, 1020000023, 1008000017, 1020000020,
+           1002000047, 1020000480, 1002000252, 1017000012, 1002000091]
 LIST_VERSION = 2
 LIST_FIELDS = ["id", "title", "artist", "collection", "book", "year", "kind", "tw", "th", "w", "h", "blur", "tags", "v", "est"]
+LANDING_PLANS = [1075000799, 1075000749, 1075000307, 1075000832, 1075001394, 1075001809, 1075001005]  # and behind the Plans door
 
 
 def working_life(artist_dates):
@@ -409,7 +425,8 @@ def check(r, f, args):
         lic = Verdict("ok", f"{f['licence']['name']}: use, change and sell, with the credit")
         return (("no file", "no picture file") if not os.path.exists(os.path.join(args.thumbs, r["key"] + ".webp"))
                 else ("ok", lic, lic))
-    v = classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year,
+    says = getattr(args, "artists", {}).get(r["artist"] or "") if not death_year(r["artist_dates"]) else None
+    v = (classify_artist(says, r["year"], args.year) if says else None) or classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year,
                  # the exception is for work with no dates at all, never for dates this can't read
                  bool(f.get("undated_ok")) and not (r["artist_dates"] or "").strip())
     if v.status != PD_BOTH:
