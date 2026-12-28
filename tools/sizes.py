@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the hosted download sizes (plan §5, v1 item 6) from the originals.
 
-    python3 tools/sizes.py --reference ROOT [--reference ROOT …] [--out DIR] [--db PATH] [--jobs N]
+    python3 tools/sizes.py --reference ROOT [--reference ROOT …] [--out DIR] [--db PATH] [--jobs N] [--hosted]
 
 Two sizes per published picture, by print size at 300 dpi (decided 8 December):
 
@@ -25,7 +25,9 @@ the deployment; wave folders on athena). Writes <out>/sizes.json, the manifest e
 Run again, it remakes only pictures whose original changed (by sha256) or whose files are
 missing, and leaves the rest untouched, so a sync to R2 sends only what's new. Files the manifest
 doesn't name (a picture since left out or taken down) are deleted, so the folder is exactly what
-R2 should hold: sync it with deletion. A picture whose
+R2 should hold. With --hosted the folder may hold less: a picture whose original hasn't changed
+counts as made even when its files aren't here, because the image host has them (the deployment's
+publish script checks that it does). Then only new pictures are made. A picture whose
 original isn't found under any root is reported and left out of the manifest.
 """
 
@@ -167,6 +169,15 @@ def published(data):
     return keys
 
 
+def is_done(entry, sha, key, out, hosted=False):
+    """True if a picture's sizes needn't be made again: same original, and its files are in out,
+    or on the image host (hosted)."""
+    if not entry or entry["sha256"] != sha:
+        return False
+    return hosted or all(entry[n] is None or os.path.exists(os.path.join(out, n, f"{key}.{entry['f']}"))
+                         for n, _ in SIZES)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--reference", action="append", required=True, help="a folder holding originals by apelles path")
@@ -174,6 +185,7 @@ def main():
     ap.add_argument("--db", default=DEFAULT_DB)
     ap.add_argument("--data", default=os.path.join(ROOT, "site", "data"))
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
+    ap.add_argument("--hosted", action="store_true", help="files that aren't here are on the image host: only make what's new")
     args = ap.parse_args()
 
     keys = published(args.data)
@@ -189,13 +201,9 @@ def main():
     for name, _ in SIZES:
         os.makedirs(os.path.join(args.out, name), exist_ok=True)
 
-    def done(key, e):
-        return e and e["sha256"] == rows[key][1] and all(
-            e[n] is None or os.path.exists(os.path.join(args.out, n, f"{key}.{e['f']}")) for n, _ in SIZES)
-
     jobs, missing = [], []
     for key in sorted(rows):
-        if done(key, man["images"].get(key)):
+        if is_done(man["images"].get(key), rows[key][1], key, args.out, args.hosted):
             continue
         path, sha = rows[key]
         src = next((os.path.join(r, path) for r in args.reference if os.path.isfile(os.path.join(r, path))), None)

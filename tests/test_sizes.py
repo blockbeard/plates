@@ -82,6 +82,17 @@ class Sizes(unittest.TestCase):
         self.assertIsNone(entry)
         self.assertIn("C1", err)
 
+    def test_hosted_pictures_are_made_again_only_when_the_original_changes(self):
+        d = tempfile.mkdtemp()
+        e = {"sha256": "abc", "f": "jpg", "a6": [10, 10], "a5": None}
+        self.assertFalse(sizes.is_done(e, "abc", "C1", d))                  # its file isn't here
+        self.assertTrue(sizes.is_done(e, "abc", "C1", d, hosted=True))      # but the host has it
+        self.assertFalse(sizes.is_done(e, "new", "C1", d, hosted=True))
+        self.assertFalse(sizes.is_done(None, "abc", "C1", d, hosted=True))
+        os.makedirs(os.path.join(d, "a6"))
+        open(os.path.join(d, "a6", "C1.jpg"), "wb").close()
+        self.assertTrue(sizes.is_done(e, "abc", "C1", d))
+
 
 if __name__ == "__main__":
     unittest.main()

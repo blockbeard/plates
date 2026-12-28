@@ -13,9 +13,12 @@ the picture and its crop, so a changed crop gets a new address) and a small one 
 A crop may reach past the edge of the picture: that part takes the paper's colour, and the seam is
 softened. Nothing else is changed.
 
+The pictures are cut from their A6 downloads: the copy in DIR, or else the image host's, which is
+then kept in DIR.
+
 Stops with an error if a creature's picture isn't in the published list, or is one the site blurs.
 """
-import argparse, hashlib, json, sys
+import argparse, hashlib, json, sys, threading, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -23,6 +26,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZE, SMALL, VERSION = 512, 240, 1
+HOST = 'https://plates-img.splatbook.app/dl/'
 
 
 def paper(im):
@@ -96,6 +100,27 @@ def check(data, rows):
     return bad
 
 
+def print_size(dl, i, info):
+    """The A6 file of picture i in dl, fetched from the image host if it isn't there. info is the
+    picture's own 'dl' from the export; its v is the file's version, so an old copy can't come back."""
+    for f in ('jpg', 'png'):
+        if (dl / 'a6' / f'C{i}.{f}').exists():
+            return dl / 'a6' / f'C{i}.{f}'
+    if not info or not info.get('a6'):
+        raise SystemExit(f'no print size for C{i} in {dl}/a6, and the export lists none')
+    fn = f"C{i}.{info['f']}"
+    req = urllib.request.Request(f"{HOST}a6/{fn}?v={info['v']}", headers={'User-Agent': 'plates-tools'})
+    try:
+        body = urllib.request.urlopen(req, timeout=60).read()
+    except OSError as e:
+        raise SystemExit(f'no print size for C{i} in {dl}/a6, and the image host gave: {e}')
+    (dl / 'a6').mkdir(parents=True, exist_ok=True)
+    tmp = dl / 'a6' / f'{fn}.{threading.get_ident()}.tmp'     # two crops of one picture may fetch at once
+    tmp.write_bytes(body)
+    tmp.replace(dl / 'a6' / fn)
+    return dl / 'a6' / fn
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--site', type=Path, default=ROOT / 'site')
@@ -132,10 +157,7 @@ def main():
         big, small = out / f'{n}.webp', out / f's-{n}.webp'
         if big.exists() and small.exists():
             return 0
-        src = next((f for f in (dl / 'a6' / f'C{i}.jpg', dl / 'a6' / f'C{i}.png') if f.exists()), None)
-        if not src:
-            raise SystemExit(f'no print size for C{i} in {dl}/a6')
-        im = square(flat(Image.open(src)), x, y, r)
+        im = square(flat(Image.open(print_size(dl, i, items[i].get('dl')))), x, y, r)
         im.save(big, quality=84, method=5)
         im.resize((SMALL, SMALL), Image.LANCZOS).save(small, quality=78, method=5)
         return 1
