@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the hosted download sizes (plan §5, v1 item 6) from the originals.
+"""Make the hosted download sizes from the originals.
 
     python3 tools/sizes.py --reference ROOT [--reference ROOT …] [--out DIR] [--db PATH] [--jobs N] [--hosted]
 

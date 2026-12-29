@@ -7,14 +7,14 @@ Reads only; stdlib only, but for numpy in tools/similar.py. What leaves:
 
   - only collections listed in catalogue/collections.json (so a private one never does)
   - only images public domain in both the UK and the US (tools/rights.py), with a free scan, or
-    art under an open licence given in collections.json (CC BY packs, plan §6.7), with its credit
-  - never explicit work (plan §9.4): the source's own flag, or words such as shunga or coitus
+    art under an open licence given in collections.json (CC BY packs), with its credit
+  - never explicit work: the source's own flag, or words such as shunga or coitus
   - never retired images or duplicates of a better scan
   - never images left out by eye in catalogue/left-out.json (covers, blank pages, pages of writing)
   - nudity blurred: by its words, or marked by eye in catalogue/blur.json; that file also marks a few
     sensitive pictures (an execution, a caricature), blurred under their own label
   - descriptions only from CC0 and public-domain-mark sources, never machine-translated ones
-    (the translations may come from a non-commercial model, plan §3.5)
+    (the translations may come from a non-commercial model)
 
 Writes:
   site/data/config.json      image base, counts, build date
@@ -66,11 +66,12 @@ EXPLICIT = re.compile(r"\b(shunga|erotic\w*|makura-?e|coitus|intercourse|cohabit
 EXPLICIT_JP = re.compile(r"\b(lovers?|liefde\w*|rape|naakt\w*|nud(e|es|ity)|naked|undressed)\b", re.I)
 JP_COLLECTIONS = {"japanese-prints", "hokusai", "ohara-koson", "yokai-books", "japanese-demons"}
 
-# Nudity is published blurred by default (plan §9.3). Words only, for now: the maintainer's own marks in
+# Nudity is published blurred by default. Words only, for now: the maintainer's own marks in
 # apelles.sqlite and a picture score come later.
 NUDITY = re.compile(r"\b(nud(e|es|ity)|naked|bathers?|bathing women|venus|nymphs?|female nudes|"
                     r"male nudes|nudes in art|toplessness|breasts?|naakt\w*|nakn\w*|nackt\w*)\b", re.I)
 
+SMALL_H = 400               # the small thumbnails' height, px (tools/small.py; config.json tells the site)
 NUDE, SENSITIVE = 1, 2      # the blur column in list.json
 
 FREE_DESCRIPTION = re.compile(r"^(cc0|public domain mark)", re.I)
@@ -131,6 +132,7 @@ def main():
     ap.add_argument("--image-base", default="/img/", help="where the pictures are served from")
     ap.add_argument("--sizes", default=DEFAULT_SIZES, help="tools/sizes.py's manifest of download sizes")
     ap.add_argument("--download-base", default="/dl/", help="where the download sizes are served from")
+    ap.add_argument("--small-base", default="", help="where the small thumbnails (tools/small.py) are served from")
     args = ap.parse_args()
 
     facts = json.load(open(os.path.join(ROOT, "catalogue", "collections.json")))["collections"]
@@ -220,7 +222,7 @@ def main():
             if group_of[r["id"]] in explicit_groups:    # its words were clean; another copy's weren't
                 tally["explicit"] += 1
                 withheld.append({"key": r["key"], "collection": r["collection"], "title": r["title"],
-                                 "why": "explicit: another copy of this picture is (plan §9.4)"})
+                                 "why": "explicit: another copy of this picture is"})
             else:
                 tally["duplicate"] += 1
             continue
@@ -321,6 +323,7 @@ def main():
         items = published.get(slug, [])
         name = f.get("name") or c["name"]          # Plates may rename one (two John Bauer sets)
         col_rows.append({"slug": slug, "name": name, "n": len(items), "intro": f["intro"],
+                         "block": block_of(slug, items),
                          "group_label": c["group_label"] or ""})
         json.dump({"slug": slug, "name": name, "intro": f["intro"], "credit": c["credit"] or "",
                    "group_label": c["group_label"] or "", "items": items},
@@ -329,6 +332,7 @@ def main():
 
     built = dt.date.today().isoformat()
     json.dump({"imageBase": args.image_base, "downloadBase": args.download_base, "built": built, "rightsYear": args.year,
+               **({"small": {"base": args.small_base, "h": SMALL_H}} if args.small_base else {}),
                "count": len(list_rows), "collections": col_rows},
               open(os.path.join(out_dir, "config.json"), "w"), ensure_ascii=False, indent=1)
     json.dump({"v": LIST_VERSION, "fields": LIST_FIELDS, "artists": artists, "books": books, "rows": list_rows},
@@ -363,6 +367,14 @@ def main():
         print(f"  {k:>24}: {n}")
     held = Counter(w["collection"] for w in withheld)
     print("  held by collection:", ", ".join(f"{k} {n}" for k, n in held.most_common()))
+
+
+def block_of(slug, items):
+    """A collection's pictures are numbered in a block of their own (1,002,000,000 up, say), so a
+    picture's number is enough to find its collection: the token maker looks up credits that way."""
+    blocks = {it["id"] // 1_000_000 for it in items}
+    assert len(blocks) == 1, f"{slug}: numbers from {len(blocks)} blocks"
+    return blocks.pop()
 
 
 # list.json's rows are arrays, for size; "fields" names each position and "v" changes whenever
@@ -418,10 +430,10 @@ def check(r, f, args):
     or (status, why) for the withheld list."""
     text = words_of(r)
     if (r["nsfw"] or 0) >= 1 or EXPLICIT.search(text) or (r["collection"] in JP_COLLECTIONS and EXPLICIT_JP.search(text)):
-        return ("explicit", "explicit: held at export (plan §9.4)")
+        return ("explicit", "explicit: held at export")
     if r["key"] in getattr(args, "left_out", {}):
         return ("left out", "left out: " + args.left_out[r["key"]])
-    if "licence" in f:          # open-licence art (plan §6.7): its licence is the whole rights question
+    if "licence" in f:          # open-licence art: its licence is the whole rights question
         lic = Verdict("ok", f"{f['licence']['name']}: use, change and sell, with the credit")
         return (("no file", "no picture file") if not os.path.exists(os.path.join(args.thumbs, r["key"] + ".webp"))
                 else ("ok", lic, lic))
@@ -442,7 +454,7 @@ def check(r, f, args):
 def choose_copies(members):
     """One copy per picture. members: [{id, group, ok, pixels}], where group is the id apelles kept
     (duplicate_of, or the image's own id). apelles keeps the largest scan, which may be one we can't
-    publish (a bought pack, plan §3.5): choose again among the copies that may be published, largest
+    publish (a bought pack): choose again among the copies that may be published, largest
     first. If any copy is explicit (its own words, or the source's flag), no copy is published: the
     words may be on one copy only. Returns (chosen ids, ids whose picture has a chosen copy)."""
     groups = {}

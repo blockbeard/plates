@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The leak check (plan §9): fails if anything private could leave with the repo or the site.
+"""The leak check: fails if anything private could leave with the repo or the site.
 
-    python3 tools/leakcheck.py [--history] [--dev] [--site DIR --images DIR]
+    python3 tools/leakcheck.py [--history] [--dev] [--site DIR --images DIR [--small DIR]]
 
 Checks, and exits 1 on any finding (fail closed):
 
@@ -117,7 +117,14 @@ def check_sizes(folder, ids, findings):
                 findings.append(f"download sizes {name}/{fn}: not a published image")
 
 
-def check_bundle(dev, terms, findings, sizes_dir=DEFAULT_SIZES_DIR, site=None, img=None):
+def check_thumbs(folder, ids, findings):
+    for fn in os.listdir(folder):
+        m = re.fullmatch(r"C(\d+)\.webp", fn)
+        if not m or int(m.group(1)) not in ids:
+            findings.append(f"{os.path.basename(folder)}/{fn}: not a published image")
+
+
+def check_bundle(dev, terms, findings, sizes_dir=DEFAULT_SIZES_DIR, site=None, img=None, small=None):
     staged = site is not None
     site = site or os.path.join(ROOT, "site")
     data = os.path.join(site, "data")
@@ -165,10 +172,9 @@ def check_bundle(dev, terms, findings, sizes_dir=DEFAULT_SIZES_DIR, site=None, i
             findings.append("site/img: the development link to every thumbnail, private ones included "
                             "(deploy the published images only; --dev allows it)")
     elif os.path.isdir(img):
-        for fn in os.listdir(img):
-            m = re.fullmatch(r"C(\d+)\.webp", fn)
-            if not m or int(m.group(1)) not in ids:
-                findings.append(f"{os.path.basename(img)}/{fn}: not a published image")
+        check_thumbs(img, ids, findings)
+    if small:
+        check_thumbs(small, ids, findings)
     # The download sizes (tools/sizes.py) go to R2 from their own folder, synced with deletion:
     # it must hold published pictures only. site/dl is its development link.
     dl = os.path.join(site, "dl")
@@ -187,11 +193,12 @@ def main():
     ap.add_argument("--sizes", default=DEFAULT_SIZES_DIR, help="tools/sizes.py's output folder")
     ap.add_argument("--site", help="the staged site, as it goes to Pages (default: site/)")
     ap.add_argument("--images", help="the staged thumbnails, as they go to R2 (default: site/img)")
+    ap.add_argument("--small", help="the staged small thumbnails (tools/small.py), if any")
     a = ap.parse_args()
     findings = []
     terms = private_terms(findings)
     check_repo(terms, a.history, findings)
-    check_bundle(a.dev, terms, findings, a.sizes, a.site, a.images)
+    check_bundle(a.dev, terms, findings, a.sizes, a.site, a.images, a.small)
     for f in findings:
         print(f)
     print(f"leak check: {len(findings)} finding{'s' * (len(findings) != 1)}"

@@ -36,7 +36,7 @@
 
 <main class="work">
   <aside class="tray" aria-label="Tray">
-    <div class="tray-head"><h2>Tray</h2><span id="count"></span></div>
+    <div class="tray-head"><h2>Tray</h2><span id="count"></span><button class="tool quiet" id="clear" type="button" hidden>Clear tray</button></div>
     <ol id="tray"></ol>
     <label class="tool file add">Add images<input id="add" type="file" accept="image/*" multiple></label>
     <p class="hint">Or drop or paste images anywhere on the page.</p>
@@ -168,6 +168,13 @@
     <label for="name-in">Preset name</label>
     <input id="name-in" maxlength="80" required>
     <div class="acts"><button type="button" id="name-cancel">Cancel</button><button value="ok" class="primary">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="clear-dlg" aria-labelledby="clear-q">
+  <form method="dialog" class="card">
+    <p id="clear-q"></p>
+    <div class="acts"><button value="cancel" autofocus>Cancel</button><button value="ok" class="primary">Clear tray</button></div>
   </form>
 </dialog>
 

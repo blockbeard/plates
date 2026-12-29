@@ -70,6 +70,7 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 | `site/plans/` | Plans: the kinds of building, search, filters, and a page for each place |
 | `site/tokens/` | Tokens: the ready-made sets |
 | `site/tokens/make/` | The token maker: crop, borders and custom frames, restyle, paper removal, presets, PNG with the credit in its metadata, zip |
+| `site/js/thumbs.js` | Which thumbnail a grid loads, full or small (`tools/small.py` makes the small ones), and what shows when a picture doesn't load |
 | `site/js/catalogue.js` | Loading the catalogue, image addresses, credit lines, downloads |
 | `site/library/`, `site/table/` | Where Pictures and the token maker used to be: these send old links on (`site/js/moved.js`) |
 | `site/about/` | About, Rights, AI and Takedown pages |
@@ -80,6 +81,7 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 | `tools/rights.py` | The UK and US rights rules |
 | `tools/export.py` | Builds `site/data/` from the picture database (see below) |
 | `tools/sizes.py` | The A6 and A5 downloads, made from the original scans (needs Pillow) |
+| `tools/small.py` | The small thumbnails that grids show, made from the full ones (needs Pillow) |
 | `tools/similar.py` | "Similar pictures", from image vectors (needs numpy) |
 | `tools/looks.py`, `catalogue/looks.json` | Search by look: the small tables the browser uses (`site/pictures/js/look.js`), and descriptions of game words that have no obvious look |
 | `tools/tokens.py` | Cuts the token sets' art from the A6 downloads (needs Pillow) |

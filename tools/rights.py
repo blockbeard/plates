@@ -1,6 +1,6 @@
 """Rights status per image: is it public domain in both the UK and the US?
 
-Not legal advice: the working rule from the plan (PD-Art-Site-Plan.md §3), conservative where
+Not legal advice: the site's working rule, conservative where
 facts are missing. Statuses:
 
   pd-both       public domain in the UK and the US: published
@@ -18,7 +18,7 @@ from typing import Optional
 PD_BOTH, UK_PROTECTED, US_PROTECTED, UNKNOWN = "pd-both", "uk-protected", "us-protected", "unknown"
 
 # Work made this many years before the build with no known author dates is assumed free: even an
-# illustrator aged 15 at the time would have died more than 70 years ago (plan §3.3).
+# illustrator aged 15 at the time would have died more than 70 years ago.
 OLD_WORK_YEARS = 156
 
 
@@ -90,7 +90,7 @@ def classify(f: Facts, build_year: int, undated_ok: bool = False) -> Verdict:
     year = f.year
     assumed = ""
     if year is None:
-        # unknown publication year: assume the latest it could be (plan §3.3)
+        # unknown publication year: assume the latest it could be
         year, assumed = f.death_year, " (year unknown: assumed the artist's death year)"
 
     uk_free = f.death_year < uk_cutoff
@@ -120,7 +120,7 @@ def classify(f: Facts, build_year: int, undated_ok: bool = False) -> Verdict:
 def scan_ok(image_licence: Optional[str], collection_scan: Optional[str]) -> Verdict:
     """The licence the source gives the scan. Free scans pass; CC BY scans are held (share-alike
     and attribution would bind publishers); no licence falls back to the collection's fact: free, seller-allows (a bought pack whose
-    seller says the pictures may be used any way at all, plan §3.5) or bought (held)."""
+    seller says the pictures may be used any way at all) or bought (held)."""
     lic = (image_licence or "").strip()
     low = lic.lower()
     if lic:

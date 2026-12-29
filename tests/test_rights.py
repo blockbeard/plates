@@ -57,7 +57,7 @@ class Classify(unittest.TestCase):
         if free_from is not None:
             self.assertEqual(v.free_from, free_from)
 
-    # the four cases in plan §3.2
+    # the four cases the rules turn on
     def test_golden_age(self):            # Rackham's pre-1931 books
         self.check(Facts(1939, 1905, "GB", "GB"), PD_BOTH)
 

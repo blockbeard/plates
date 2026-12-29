@@ -1,4 +1,4 @@
-"""Similar pictures for each picture page, from apelles's image vectors (plan §5, v1 item 4).
+"""Similar pictures for each picture page, from apelles's image vectors.
 
 apelles keeps one SigLIP 2 vector per image (float16, L2-normalised; keys.json gives the row
 order). Raw, those vectors mostly say who drew it: a Goble dragon's nearest pictures are all

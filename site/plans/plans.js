@@ -3,6 +3,7 @@
 // page, which has the rights, the credit and the downloads. The address holds the state
 // (?q=inn&w=England, ?p=harlech-castle-wales), as there.
 import { placesFrom, results, nearby, alike, hash, FACETS } from './places.js';
+import { thumbProps, rowWidth, boxWidth, watchPictures } from '../js/thumbs.js';
 
 const $ = s => document.querySelector(s), PAGE = 60, nf = new Intl.NumberFormat('en-GB');
 function h(tag, props = {}, ...kids) {
@@ -16,7 +17,6 @@ function h(tag, props = {}, ...kids) {
   return el;
 }
 let D = null, cfg = null;
-const img = d => new URL(cfg.imageBase + d.key + '.webp' + (d.v ? '?v=' + d.v : ''), location.href).href;
 const many = (n, one, more) => `${nf.format(n)} ${n === 1 ? one : more}`;
 const cap = s => s && s[0].toUpperCase() + s.slice(1);
 const label = {
@@ -54,10 +54,11 @@ function follow(st, a) {
 }
 
 // --- pieces --------------------------------------------------------------------------------
-function thumb(d, alt = '') { return h('img', { src: img(d), alt, loading: 'lazy', decoding: 'async', width: d.tw || null, height: d.th || null }); }
+function thumb(d, width, alt = '') { return h('img', { alt, loading: 'lazy', decoding: 'async', ...thumbProps(cfg, d, width) }); }
+const SHEET = { vw: 44, px: 230, pad: 10 }, LARGE = { vw: 92, px: 400, pad: 10 }, TILE = { vw: 44, px: 170, pad: 8 };
 function placeCard(p, st) {
   return h('li', {}, follow({ ...st, p: p.slug }, h('a', { 'data-p': p.slug },
-    h('span', { class: 'sheet' }, thumb(p.plans[0])),
+    h('span', { class: 'sheet' }, thumb(p.plans[0], boxWidth(p.plans[0], SHEET))),
     h('span', { class: 'name', text: p.name }),
     h('span', { class: 'at', text: [D.group.has(p.type) ? cap(p.type) : '', whereIs(p)].filter(Boolean).join(' · ') }),
     h('span', { class: 'n', text: counted(p) }))));
@@ -77,7 +78,7 @@ function renderFront() {
     const id = 'g-' + g.split(' ')[0].toLowerCase();
     box.append(h('section', { 'aria-labelledby': id }, h('h2', { id, text: g }), h('ul', { class: 'tiles' }, have.map(([t, l, , slug]) => {
       const p = D.bySlug.get(slug) || cover(t);
-      return h('li', {}, follow({ t }, h('a', {}, h('span', { class: 'pic' }, thumb(p.plans[0])),
+      return h('li', {}, follow({ t }, h('a', {}, h('span', { class: 'pic' }, thumb(p.plans[0], boxWidth(p.plans[0], TILE))),
         h('span', { class: 'label' }, h('span', { text: l }), ' ', h('span', { class: 'n', text: nf.format(n.get(t)) })))));
     }))));
   }
@@ -169,10 +170,10 @@ function renderPlace(st) {
   $('#p-plans').textContent = '';
   // "Harlech Castle: ground plan" under the heading Harlech Castle needs only "Ground plan"
   const short = d => cap(d.title.startsWith(p.name + ': ') ? d.title.slice(p.name.length + 2) : d.title);
-  $('#p-plans').append(...p.plans.map(d => h('li', {}, h('a', { href: picUrl(d) }, h('span', { class: 'sheet' }, thumb(d)), h('span', { class: 'name', text: short(d) })))));
+  $('#p-plans').append(...p.plans.map(d => h('li', {}, h('a', { href: picUrl(d) }, h('span', { class: 'sheet' }, thumb(d, boxWidth(d, LARGE))), h('span', { class: 'name', text: short(d) })))));
   const others = $('#p-others'); others.textContent = '';
   others.append(...p.others.slice(0, 24).map(d => h('li', { style: `--a:${((d.tw / d.th) || .75).toFixed(3)}`, class: d.blur ? 'blur' : null },
-    h('a', { href: picUrl(d) }, thumb(d, d.title)), h('span', { class: 'cap', text: d.title }))));
+    h('a', { href: picUrl(d) }, thumb(d, rowWidth(d, { small: true }), d.title)), h('span', { class: 'cap', text: d.title }))));
   others.closest('section').hidden = !p.others.length;
   for (const [sel, list, title] of [['#p-near', nearby(D, p), `Also in ${p.region}`], ['#p-like', alike(D, p), `${label.t(p.type)} elsewhere`]]) {
     const ul = $(sel), sec = ul.closest('section'); ul.textContent = ''; sec.hidden = !list.length;
@@ -206,6 +207,7 @@ function render() {
   byLink = false;
 }
 function wire() {
+  watchPictures();
   let t;
   const typed = () => { const st = readState(), q = $('#q').value.trim(); return { ...st, q, p: '', all: q || narrowed({ ...st, q: '' }) ? '' : st.all, sort: st.sort === 'rel' ? '' : st.sort }; };
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go(typed(), { replace: !!readState().q && !readState().p }), 160); });

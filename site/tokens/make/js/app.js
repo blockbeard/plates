@@ -9,6 +9,7 @@ import { makeZip, uniqueNames } from './zip.js';
 import { tokenText } from './pngmeta.js';
 import { safeName, hashSeed, pngNow, pngBlob, dataUrl, download, dragPng } from './files.js';
 import * as db from './store.js';
+import { pictureNumber, factsFor } from './from.js';
 
 const $ = s => document.querySelector(s);
 const PREVIEW = 720, THUMB = 112, WORK_MAX = 2048;
@@ -84,7 +85,10 @@ const cur = () => S.tokens.find(t => t.id === S.current) || null;
 const record = t => ({ id: t.id, name: t.name, blob: t.blob, crop: t.crop, paper: t.paper, added: t.added,
   source: t.source || "", from: t.from || "",       // source, from: a picture on this site and its page
   credit: t.credit || "", author: t.author || "", licence: t.licence || "" });
-const saveToken = t => db.put('tokens', record(t)).catch(e => say('Couldn’t save the token: ' + e.message));
+// Safari's private windows can't keep pictures, and refuse with no error at all: the token still works
+// until the page closes.
+const saveToken = t => db.put('tokens', record(t)).catch(e => say(e?.message ? 'Couldn’t save the token: ' + e.message
+  : 'This browser won’t keep your tokens (a private window?), so download them before you close the page.'));
 const saveTimers = new Map();
 function saveTokenSoon(t) {
   clearTimeout(saveTimers.get(t.id));
@@ -146,6 +150,23 @@ async function removeToken(id) {
   say('Removed “' + t.name + '”.');
 }
 
+// Clearing the tray deletes the tokens from this browser for good, so it asks first. Presets and
+// frames stay.
+$('#clear').addEventListener('click', () => {
+  const n = S.tokens.length, d = $('#clear-dlg'); if (!n) return;
+  $('#clear-q').textContent = n === 1 ? 'Remove the token in the tray? It can’t be brought back.' : `Remove all ${n} tokens in the tray? They can’t be brought back.`;
+  d.returnValue = ''; d.showModal();
+});
+$('#clear-dlg').addEventListener('close', async () => {
+  if ($('#clear-dlg').returnValue !== 'ok') return;
+  const gone = S.tokens.splice(0);
+  for (const t of saveTimers.values()) clearTimeout(t);
+  saveTimers.clear(); S.current = null;
+  await Promise.all(gone.map(t => db.del('tokens', t.id))).catch(() => {});
+  syncCrop(); renderTray(); drawSoon(); $('#add').focus();
+  say('Tray cleared.');
+});
+
 // --- drawing -------------------------------------------------------------------------------
 const renderFor = (t, size) => renderToken({ size, src: sourceOf(t), crop: t ? t.crop : { x: 0.5, y: 0.5, zoom: 1, rot: 0 },
   style: S.style, frame: frameFor(S.style), seed: t ? hashSeed(t.id) : 1 });
@@ -202,7 +223,7 @@ function renderTray() {
   $('#empty').hidden = has;
   $('#crop').querySelectorAll('input, button').forEach(e => { e.disabled = !has; });
   $('#dl').disabled = $('#copy').disabled = !has;
-  $('#dl-all').disabled = !S.tokens.length;
+  $('#dl-all').disabled = !S.tokens.length; $('#clear').hidden = !S.tokens.length;
   if (hadFocus) (ol.querySelector(`li[data-id="${CSS.escape(S.current || '')}"]`) || ol.querySelector('li') || $('#add')).focus();
   drawThumbs();
 }
@@ -502,11 +523,11 @@ async function start() {
   await fromPictures();
 }
 
-// "Make a token" on a picture's page opens /tokens/make/?src=<picture>&name=<title>&from=<image page>
-// &credit=<credit line>&author=<artist>, with &licence=<CC BY 4.0…> for open-licence art, and
-// &crop=<x,y,zoom> from a ready-made token ("Adjust in the token maker").
-// Only pictures from this site or its image host are fetched; the address is then tidied away
-// so a reload doesn't add the picture again.
+// "Make a token" on a picture's page opens /tokens/make/?src=<picture>&name=<title>, with
+// &crop=<x,y,zoom> from a ready-made token ("Adjust in the token maker"). Only pictures from this
+// site or its image host are fetched, and their credit comes from the catalogue, by number: older
+// links carry one too (&credit=, &author=, &licence=, &from=), which is ignored. Once the picture is
+// in, the address is tidied away so a reload doesn't add it again.
 function readCrop(text) {
   const n = (text || '').split(',').map(Number);
   if (n.length !== 3 || n.some(v => !isFinite(v))) return null;
@@ -516,28 +537,30 @@ function readCrop(text) {
 async function fromPictures() {
   const q = new URLSearchParams(location.search), src = q.get('src');
   if (!src) return;
-  history.replaceState(null, '', location.pathname);
-  let url;
+  const done = () => history.replaceState(null, '', location.pathname);
+  const get = async f => { const r = await fetch(new URL('../../data/' + f, location.href)); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
+  let url, cfg, facts;
+  try { url = new URL(src, location.href); } catch { done(); say('That picture isn’t from this site, so it wasn’t added.'); return; }
   try {
-    url = new URL(src, location.href);
-    const allowed = [location.origin];
-    try {
-      const cfg = await (await fetch('../../data/config.json')).json();
-      allowed.push(new URL(cfg.imageBase, location.href).origin);
-    } catch { /* no catalogue here: same origin only */ }
-    if (!allowed.includes(url.origin)) throw new Error('not from this site');
-  } catch { say('That picture isn’t from this site, so it wasn’t added.'); return; }
+    cfg = await get('config.json');
+    if (![location.origin, new URL(cfg.imageBase, location.href).origin].includes(url.origin)) { done(); say('That picture isn’t from this site, so it wasn’t added.'); return; }
+    const id = pictureNumber(url.href);
+    facts = id && await factsFor(id, cfg, get, new URL('../../pictures/', location.href).href);
+    if (!facts) { done(); say('That picture isn’t here any more, so it wasn’t added.'); return; }
+  } catch { say('Couldn’t look that picture up. Reload the page to try again.'); return; }     // the address stays
   const crop = readCrop(q.get('crop'));
   const known = S.tokens.find(t => t.source === url.href);
   if (known) {
-    if (crop) { Object.assign(known.crop, crop); saveToken(known); } select(known.id); say('“' + known.name + '” is already in the tray.'); return; }
+    done(); Object.assign(known, facts); if (crop) Object.assign(known.crop, crop);
+    saveToken(known); select(known.id); say('“' + known.name + '” is already in the tray.'); return;
+  }
   try {
     const res = await fetch(url.href, { mode: 'cors' });
     if (!res.ok) throw new Error(res.status);
     const blob = await res.blob(), name = (q.get('name') || 'Picture').slice(0, 80);
+    done();
     await addFiles([new File([blob], name, { type: blob.type || 'image/webp' })],
-      { source: url.href, from: q.get('from') || '', credit: (q.get('credit') || '').slice(0, 400),
-        author: (q.get('author') || '').slice(0, 120), licence: (q.get('licence') || '').slice(0, 40), ...(crop ? { startCrop: crop } : {}) });
-  } catch { say('Couldn’t fetch that picture.'); }
+      { source: url.href, ...facts, ...(crop ? { startCrop: crop } : {}) });
+  } catch { say('Couldn’t fetch that picture. Reload the page to try again.'); }
 }
 start();

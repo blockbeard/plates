@@ -2,6 +2,7 @@
 // (written by tools/export.py), the per-collection files on demand, and the credit line.
 import { buildIndex, buildVocab } from '../pictures/js/search.js';
 import { loadLook } from '../pictures/js/look.js';
+import { thumbUrl } from './thumbs.js';
 
 function century(y) { return y ? Math.floor(y / 100) * 100 : 0; }
 // est is an artist's working life ('1877–1914') or, for a recent pack, a period ('2000s')
@@ -39,7 +40,10 @@ export function docsFrom(cfg, list) {
   });
 }
 
-export const C = { look: null, cfg: null, docs: [], index: null, vocab: null, vocabJson: null, bySlug: new Map(), byId: new Map(), shards: new Map() };
+// The word index takes as long to build as everything else on the page (a second on a slow phone) and
+// only a search needs it, so it's built the first time it's asked for.
+let index = null;
+export const C = { look: null, cfg: null, docs: [], get index() { return index ||= buildIndex(C.docs); }, vocab: null, vocabJson: null, bySlug: new Map(), byId: new Map(), shards: new Map() };
 
 export async function loadCatalogue(base = '../data/') {
   const get = p => fetch(base + p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
@@ -48,7 +52,7 @@ export async function loadCatalogue(base = '../data/') {
   cfg.collections.forEach((c, i) => { c.i = i; C.bySlug.set(c.slug, c); });
   C.docs = docsFrom(cfg, list);
   for (const d of C.docs) C.byId.set(d.id, d);
-  C.index = buildIndex(C.docs);
+  index = null;
   C.vocabJson = vocab;
   C.vocab = buildVocab(vocab);
   return C;
@@ -66,9 +70,8 @@ export function wantLook(then) {
   if (then) looking.then(l => { if (l) then(); });
 }
 
-/** A picture's thumbnail address. The ?v= is the file's version (tools/export.py): a remade
-    picture gets a new address, so no cache keeps the old one, while the file keeps its name. */
-export const imgUrl = d => new URL(C.cfg.imageBase + d.key + '.webp' + (d.v ? '?v=' + d.v : ''), location.href).href;
+/** A picture's full thumbnail (js/thumbs.js has the small ones, for grids). */
+export const imgUrl = d => thumbUrl(C.cfg, d);
 
 export function shard(slug) {
   if (!C.shards.has(slug)) {
@@ -87,7 +90,7 @@ export function hostName(url) {
 }
 
 /** The credit line offered with every picture (and written into tokens made from it). Open-licence
-    art (plan §6.7) gets the credit its licence asks for, in the artist's words where he gives them;
+    art gets the credit its licence asks for, in the artist's words where he gives them;
     `changed` for a token or other change, where the artist words that differently. */
 export function creditLine(d, it, { changed = false } = {}) {
   // a pack by several artists names each picture's own ({artist} in its credit)
@@ -96,7 +99,7 @@ export function creditLine(d, it, { changed = false } = {}) {
     `${it.source ? '; scan via ' + hostName(it.source) : ''}.`;
 }
 
-/** A picture's hosted download sizes (tools/sizes.py; plan §5): A6 and A5 at 300 dpi, the
+/** A picture's hosted download sizes (tools/sizes.py): A6 and A5 at 300 dpi, the
     smaller first; none without them. An original smaller than A6 comes as itself, `full`. */
 export function downloads(d, it) {
   const dl = it.dl, base = C.cfg?.downloadBase;
@@ -107,7 +110,8 @@ export function downloads(d, it) {
 }
 
 /** Save a file under a given name. The download attribute alone is ignored for another origin
-    (the images live on R2), so fetch it and save the copy; failing that, open it. */
+    (the images live on R2), so fetch it and save the copy; failing that, open it here. Not in a new
+    window: the wait for the fetch makes browsers block that, and nothing would happen at all. */
 export async function saveFile(url, name) {
   try {
     const r = await fetch(url);
@@ -116,7 +120,7 @@ export async function saveFile(url, name) {
     const a = Object.assign(document.createElement('a'), { href: u, download: name });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(u), 60000);
-  } catch { window.open(url, '_blank', 'noopener'); }
+  } catch { location.assign(url); }
 }
 
 /** Dragging a picture hands over the image on screen, and the preview is WebP, which Miro and
@@ -174,11 +178,10 @@ export function pictureDrag(e, img, name) {
 /** A safe file name from a title, accents kept. */
 export const fileName = (title, key, ext) => (title.replace(/[^\p{L}\p{N}\- ]+/gu, '').trim() || key) + ext;
 
-/** The token maker's address for a picture: it opens with the picture in the tray, credit attached. */
-export function tokenLink(tokensPath, d, it, pageUrl) {
-  return tokensPath + '?' + new URLSearchParams({ src: imgUrl(d), name: d.title.slice(0, 60), from: pageUrl,
-    credit: creditLine(d, it, { changed: true }), author: it.artist || '',
-    ...(needsCredit(it) ? { licence: it.licence.name } : {}) });
+/** The token maker's address for a picture: it opens with the picture in the tray, and looks up the
+    credit by the picture's number (tokens/make/js/from.js). */
+export function tokenLink(tokensPath, d) {
+  return tokensPath + '?' + new URLSearchParams({ src: imgUrl(d), name: d.title.slice(0, 60) });
 }
 
 /** Whether a picture's licence requires the credit (CC BY does; CC0 and an artist's own

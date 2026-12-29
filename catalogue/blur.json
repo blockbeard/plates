@@ -1,5 +1,5 @@
 {
- "_about": "Pictures blurred by eye (plan §9.3) because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Those with kind 'sensitive' are blurred for another reason, given in 'why', and the site says so. 'show' lists pictures the rule would blur by a word (a Venus flytrap) that show nothing. Keyed by apelles key (C + image id). Blurring covers every copy of the picture.",
+ "_about": "Pictures blurred by eye because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Those with kind 'sensitive' are blurred for another reason, given in 'why', and the site says so. 'show' lists pictures the rule would blur by a word (a Venus flytrap) that show nothing. Keyed by apelles key (C + image id). Blurring covers every copy of the picture.",
  "images": [
   {
    "key": "C1034000201",

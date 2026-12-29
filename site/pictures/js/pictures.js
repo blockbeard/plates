@@ -6,6 +6,7 @@ import { withLook, lookOff, setLookOff } from './look.js';
 import { SHOWS, LABELS, MIN, groupOf, buildShows } from './shows.js';
 import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
+import { thumbProps, rowWidth, boxWidth, watchPictures } from '../../js/thumbs.js';
 
 const $ = s => document.querySelector(s);
 const PAGE = 150;
@@ -189,12 +190,12 @@ function renderFacets(st, counts) {
   }
 }
 
-function card(d, st) {
+function card(d, st, small = false) {
   const href = urlFor({ ...st, i: d.key });
   const a = (d.tw && d.th) ? d.tw / d.th : 0.75;
   return h('li', { class: d.blur ? (d.blur === 2 ? 'blur sensitive' : 'blur') : null, style: `--a:${a.toFixed(3)}` },
     h('a', { href, 'data-key': d.key, onclick: e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go({ ...st, i: d.key }); } },
-      h('img', { src: imgUrl(d), alt: d.title, loading: 'lazy', decoding: 'async', width: d.tw || null, height: d.th || null })),
+      h('img', { alt: d.title, loading: 'lazy', decoding: 'async', ...thumbProps(D.cfg, d, rowWidth(d, { small })) })),
     h('span', { class: 'cap', text: d.title + (d.artist ? ' · ' + d.artist : '') }));
 }
 
@@ -251,6 +252,8 @@ function renderBrowse(st) {
 
 // --- the front ----------------------------------------------------------------------------
 const FIRST = 24;      // collections listed before "All collections"
+// Tiles are about 170 px wide (44% of a phone). Asking for a little less lets upright pictures use
+// their small copy too: the front has some 50 of them, and a tile is only a signpost.
 function renderFront() {
   document.title = 'Pictures · Plates';
   const box = $('#tiles');
@@ -262,7 +265,7 @@ function renderFront() {
     const id = 'g-' + g.name.split(' ')[0].toLowerCase();
     box.append(h('section', { 'aria-labelledby': id }, h('h2', { id, text: g.name }), h('ul', { class: 'tiles' }, terms.map(t => {
       const d = D.docs[shows.covers.get(t)];
-      return h('li', {}, follow({ t }, h('a', {}, h('span', { class: 'pic' }, d ? h('img', { src: imgUrl(d), alt: '', loading: 'lazy', decoding: 'async' }) : null),
+      return h('li', {}, follow({ t }, h('a', {}, h('span', { class: 'pic' }, d ? h('img', { alt: '', loading: 'lazy', decoding: 'async', ...thumbProps(D.cfg, d, boxWidth(d, { vw: 25, px: 140, cover: true })) }) : null),
         h('span', { class: 'label' }, h('span', { text: LABELS[t] }), ' ', h('span', { class: 'n', text: nf.format(shows.lists.get(t).length) })))));
     }))));
   }
@@ -394,7 +397,7 @@ async function renderDetail(st) {
     const type = pick[0].ext === '.png' ? 'image/png' : pick[0].ext === '.jpg' ? 'image/jpeg' : 'image/webp';
     e.dataTransfer.setData('DownloadURL', `${type}:${dlink.download.replace(/:/g, ' ')}:${pick[0].url}`);
   };
-  $('#d-token').href = tokenLink('../tokens/make/', d, it, location.href);
+  $('#d-token').href = tokenLink('../tokens/make/', d);
 
   const desc = $('#d-desc'); desc.hidden = !it.description; desc.textContent = it.description || '';
   const tags = $('#d-tags'); tags.textContent = '';
@@ -408,7 +411,7 @@ async function renderDetail(st) {
   const near = pl ? rel.slice(0, 24) : rel.sort((a, b) => Math.abs(a.order - d.order) - Math.abs(b.order - d.order)).slice(0, 18).sort((a, b) => a.order - b.order);
   $('#rel-h').textContent = pl ? `More of ${pl.name}` : d.book ? `More from ${d.book}` : `More from ${j.name}`;
   const rg = $('#d-related'); rg.textContent = '';
-  rg.append(...near.map(x => card(x, { ...back })));
+  rg.append(...near.map(x => card(x, { ...back }, true)));
   rg.closest('section').hidden = !near.length;
   const pp = $('#d-place'); pp.hidden = !pl; pp.textContent = '';
   if (pl) pp.append(h('a', { href: placeUrl(pl), text: pl.plans.length > 1 ? `All ${pl.plans.length} plans of ${pl.name}` : `${pl.name} on the Plans page` }));
@@ -419,9 +422,9 @@ async function renderDetail(st) {
   const kin = isPlan ? [...nearby(plansData, pl, 6), ...alike(plansData, pl, 6)] : [];
   const sg = $('#d-similar'); sg.textContent = '';
   $('#sim-h').textContent = isPlan ? 'Other plans' : 'Similar pictures'; $('#sim-note').hidden = isPlan;
-  sg.append(...like.map(x => card(x, { ...back })), ...kin.map(p => {
+  sg.append(...like.map(x => card(x, { ...back }, true)), ...kin.map(p => {
     const x = p.plans[0], at = [p.region, p.country].filter(Boolean).join(', ');
-    return h('li', { style: `--a:${((x.tw / x.th) || .75).toFixed(3)}` }, h('a', { href: placeUrl(p) }, h('img', { src: imgUrl(x), alt: `${p.name}${at ? ', ' + at : ''}`, loading: 'lazy', decoding: 'async', width: x.tw, height: x.th })),
+    return h('li', { style: `--a:${((x.tw / x.th) || .75).toFixed(3)}` }, h('a', { href: placeUrl(p) }, h('img', { alt: `${p.name}${at ? ', ' + at : ''}`, loading: 'lazy', decoding: 'async', ...thumbProps(D.cfg, x, rowWidth(x, { small: true })) })),
       h('span', { class: 'cap', text: [p.name, at].filter(Boolean).join(' · ') }));
   }));
   sg.closest('section').hidden = !like.length && !kin.length;
@@ -488,8 +491,10 @@ function lookArrived() {
 }
 
 function wire() {
+  watchPictures();
   let t;
-  $('#q').addEventListener('focus', () => { if (D.docs.length && !lookOff()) wantLook(lookArrived); });
+  // about to search: get the word index ready (after the click has shown), and the look tables
+  $('#q').addEventListener('focus', () => { if (!D.docs.length) return; setTimeout(() => D.index, 50); if (!lookOff()) wantLook(lookArrived); });
   $('#q').addEventListener('input', () => {
     clearTimeout(t);
     t = setTimeout(() => go({ ...readState(), q: $('#q').value.trim(), i: '' }, { replace: !!readState().q && !readState().i }), 160);

@@ -1,9 +1,9 @@
-// Runs the plan's game queries against the exported catalogue (site/data/) the way the Library's
+// Runs a set of game queries against the exported catalogue (site/data/) the way the Library's
 // search box does, and prints what each finds: the count, the vocabulary groups it widened through,
-// the collections the hits come from, and the top results. A record for §10 item 7, and a quick
+// the collections the hits come from, and the top results. A quick
 // check after each export.
 //
-//   node tools/queries.mjs [query …]        (default: the four from the plan, and a few more)
+//   node tools/queries.mjs [query …]        (default: the ones below)
 import { readFileSync } from 'node:fs';
 import { docsFrom } from '../site/js/catalogue.js';
 import { buildIndex, buildVocab, search } from '../site/pictures/js/search.js';

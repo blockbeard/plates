@@ -1,5 +1,5 @@
 {
-  "_about": "The game vocabulary (plan §7.1): a word a GM types, and the words the catalogue's own titles and tags use for it. A search for any word in a group also finds the others. Words are matched after stemming, so plurals need not be listed. CC0.",
+  "_about": "The game vocabulary: a word a GM types, and the words the catalogue's own titles and tags use for it. A search for any word in a group also finds the others. Words are matched after stemming, so plurals need not be listed. CC0.",
   "terms": {
     "dragon":    {"also": ["wyrm", "drake", "wyvern", "lindworm", "lindwurm", "serpent", "basilisk", "hydra"]},
     "undead":    {"also": ["skeleton", "ghost", "ghoul", "zombie", "corpse", "spectre", "specter", "wraith", "lich", "revenant", "vampire", "phantom", "yurei", "skull", "dead"]},

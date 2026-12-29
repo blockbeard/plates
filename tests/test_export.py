@@ -125,7 +125,7 @@ class OpenLicence(unittest.TestCase):
         for slug, f in facts.items():
             if "licence" in f:
                 self.assertTrue(f["licence"]["credit"] and f["licence"]["url"].startswith("https://"), slug)
-                self.assertNotIn("NC", f["licence"]["name"], slug)      # nothing non-commercial (§6.7)
+                self.assertNotIn("NC", f["licence"]["name"], slug)      # nothing non-commercial
                 self.assertNotIn("ND", f["licence"]["name"], slug)
 
 

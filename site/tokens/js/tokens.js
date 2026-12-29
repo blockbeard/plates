@@ -89,7 +89,7 @@ function card(c) {
   const li = h('li', { 'data-id': c.id },
     h('button', { class: 'card', type: 'button', onclick: () => openCard(c) }, rim, h('span', { text: c.name })),
     h('label', { class: 'tick' }, h('input', { type: 'checkbox', 'aria-label': `Choose ${c.name}`, onchange: e => choose(c, e.target.checked) })));
-  li._paint = () => paint(cv, c, picOf(c)).catch(() => { /* the name still shows */ });
+  li._paint = () => paint(cv, c, picOf(c)).then(() => rim.classList.remove('didnt'), () => rim.classList.add('didnt'));
   return li;
 }
 const cards = new Map();       // kept, so typing doesn't redraw
@@ -207,8 +207,7 @@ async function show(c) {
   $('#t-credit').textContent = (needsCredit(p.it) ? `Credit required (${p.it.licence.name}): ` : 'Picture: ') + credit(p);
   $('#t-page').href = pageOf(p);
   const dl = p.it.dl, src = dl ? `${S.cfg.downloadBase}a6/${p.key}.${dl.f}${dl.v ? '?v=' + dl.v : ''}` : `${S.cfg.imageBase}${p.key}.webp`;
-  $('#t-make').href = 'make/?' + new URLSearchParams({ src: new URL(src, location.href).href, name: c.name, from: pageOf(p), credit: credit(p), author: p.it.artist,
-    crop: makerCrop(p.c), ...(needsCredit(p.it) ? { licence: p.it.licence.name } : {}) });
+  $('#t-make').href = 'make/?' + new URLSearchParams({ src: new URL(src, location.href).href, name: c.name, crop: makerCrop(p.c) });
   img._png = null; img.alt = `${c.name} token: ${p.title}`; img.classList.toggle('square', S.style.shape === 'square');
   for (const b of ['#t-get', '#t-copy']) $(b).disabled = true;
   try {
