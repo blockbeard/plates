@@ -351,18 +351,17 @@ async function renderDetail(st) {
   if (lic && !needsCredit(it)) {
     $('#d-rights').append(`New art that its artist gave away: `,
       h('a', { href: lic.url, text: lic.name, rel: 'license' }),
-      '. Use it, change it and sell what you make, anywhere. Credit isn’t required.');
+      '.');
   } else if (lic) {
     $('#d-rights').append(`Not public domain: the artist released it under `,
       h('a', { href: lic.url, text: lic.name, rel: 'license' }),
-      '. Use it, change it and sell what you make, anywhere, as long as you give the credit below.');
+      ', which requires the credit below.');
   } else {
-    $('#d-rights').textContent = `Public domain in the UK and the US: ${it.rights}. Scan: ${it.scan}. ` +
-      'Use it, change it and sell what you make, in the UK and the US.';
+    $('#d-rights').textContent = `Public domain in the UK and the US: ${it.rights}. Scan: ${it.scan}.`;
   }
   $('#d-rights-note').hidden = !!lic;
-  $('#d-credit-note').textContent = needsCredit(it) ? 'The licence requires a credit. Copy this one (a change you make keeps the same credit):' :
-    'Credit isn’t required, but here’s one:';
+  $('#d-credit-note').textContent = needsCredit(it) ? 'The licence requires a credit. Copy this one (a change you make keeps the same credit):' : '';
+  $('#d-credit-note').hidden = !needsCredit(it);
   const credit = creditLine(d, it);
   $('#d-credit').textContent = credit;
   creditNotice($('#d-needs'), needsCredit(it) && { credit, licence: lic.name }, say);

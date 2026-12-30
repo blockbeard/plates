@@ -46,7 +46,7 @@ export function tokenText(t) {
     ['Author', t.author || ''],
     ['Description', t.credit || ''],
     ['Copyright', t.licence ? `${t.licence}: credit required (see Description).`
-      : 'Public domain in the UK and the US. Check your own country.'],
+      : 'Public domain in the UK and the US.'],
     ['Source', t.from],
   ];
 }
