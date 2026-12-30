@@ -1,0 +1,16 @@
+{
+  "name": "Plates",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "author": "Splatbook",
+  "homepage_url": "https://plates.splatbook.app/",
+  "icon": "https://plates.splatbook.app/favicon.svg",
+  "description": "Search old public-domain pictures and floor plans, and add one to the map.",
+  "action": {
+    "title": "Plates",
+    "icon": "https://plates.splatbook.app/owlbear/icon.svg",
+    "popover": "https://plates.splatbook.app/owlbear/",
+    "width": 420,
+    "height": 620
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plates for Owlbear Rodeo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="owlbear.css">
+<script type="module" src="owlbear.js"></script>
+</head>
+<body>
+<header>
+  <form id="find" role="search">
+    <label for="q" class="sr">Search the pictures</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="troll, tavern, floor plan…">
+  </form>
+  <fieldset><legend>Add as</legend>
+    <label><input type="radio" name="as" value="PROP" checked> Picture</label>
+    <label><input type="radio" name="as" value="MAP"> Map</label>
+  </fieldset>
+</header>
+<main>
+  <p id="status" role="status">Loading the catalogue…</p>
+  <ul id="grid"></ul>
+  <p id="more-wrap" hidden><button id="more" type="button">Show more</button></p>
+</main>
+<footer>Old enough to be public domain, or given away by the artist. <a href="https://plates.splatbook.app/" target="_blank" rel="noopener">Plates</a> has the credits, and the pictures it blurs, which aren’t offered here.</footer>
+</body>
+</html>

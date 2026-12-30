@@ -73,6 +73,7 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 | `site/js/thumbs.js` | Which thumbnail a grid loads, full or small (`tools/small.py` makes the small ones), and what shows when a picture doesn't load |
 | `site/js/catalogue.js` | Loading the catalogue, image addresses, credit lines, downloads |
 | `site/library/`, `site/table/` | Where Pictures and the token maker used to be: these send old links on (`site/js/moved.js`) |
+| `site/owlbear/` | An Owlbear Rodeo extension, on trial: search, and add a picture to the map. `obr.js` is Owlbear's own SDK, bundled |
 | `site/about/` | About, Rights, AI and Takedown pages |
 | `catalogue/collections.json` | Every published collection, with its rights facts and introduction |
 | `catalogue/vocab.json` | The game vocabulary: the words that make *giant* find trolls |
@@ -106,7 +107,7 @@ Issues and pull requests are welcome. Good places to start:
 - **Report a wrong fact:** a date, an artist, a title, or a picture in the wrong category.
 - **The token maker** works without the catalogue, so it's the easiest part to hack on.
 
-Keep to the house style: no build step, no dependencies, no cookies or tracking (visits are
+Keep to the house style: no build step, no dependencies (bar Owlbear's SDK in `site/owlbear/`), no cookies or tracking (visits are
 counted only by Cloudflare's cookieless Web Analytics), and nothing a visitor makes leaves their
 browser.
 
@@ -125,4 +126,6 @@ private. Removals are noted, without names, in [`catalogue/takedowns.md`](catalo
   5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The
   SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available
   at https://creativecommons.org/licenses/by/4.0/legalcode.
+- Owlbear Rodeo's SDK in `site/owlbear/obr.js`: MIT, with the parts it includes, in
+  [`licences.txt`](site/owlbear/licences.txt).
 - The fonts, Alegreya Sans and Marcellus SC: [SIL Open Font License](site/fonts/OFL.txt).

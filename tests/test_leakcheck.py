@@ -28,6 +28,17 @@ class LeakCheck(unittest.TestCase):
         self.assertEqual(rules("Prometheus Bound; Atlas holding up the heavens; Athena"), [])
         self.assertEqual(rules(".local{margin:0}"), [])
 
+    def test_owlbears_own_local_is_not_a_host_and_nothing_else_there_is_let_off(self):
+        def at(where, text, terms=()):
+            found = []
+            leakcheck.scan_text(where, text, list(terms), found)
+            return len(found)
+        sdk = "site/owlbear/obr.js"
+        self.assertEqual(at(sdk, "x;this.local=new ke(t)"), 0)
+        self.assertEqual(at("site/js/home.js", "x;this.local=new ke(t)"), 1)
+        self.assertEqual(at(sdk, "fetch('http://server.local/')"), 1)
+        self.assertEqual(at(sdk, "this.local=new ke(secret-value)", [("a term", "secret-value")]), 1)
+
     def test_private_terms_give_the_line_not_the_text(self):
         found = []
         leakcheck.scan_text("a.txt", "one\ntwo secret-value here\n", [("a term", "SECRET-value")], found)

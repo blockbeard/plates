@@ -45,6 +45,9 @@ RULES = [   # (name, regex): generic on purpose, so this public file names nothi
 DEFAULT_SIZES_DIR = os.path.expanduser("~/Library/Caches/apelles-embed/dl")
 SELF = {"tools/leakcheck.py", "tests/test_leakcheck.py"}     # hold the rules' own patterns
 RULES = [(n, re.compile(r, re.I)) for n, r in RULES]
+# Owlbear's SDK keeps its scene's local items in a property called "local", which reads like a .local
+# host name. Only those exact words, and only in that file; every other rule still covers it.
+NOT_A_HOST = ("owlbear/obr.js", re.compile(r"\bthis\.local=new\b"))
 TEXT_EXT = {".py", ".mjs", ".js", ".json", ".html", ".css", ".md", ".txt", ".sh", ".svg", ".toml", ".yml", ".yaml", ""}
 
 
@@ -78,6 +81,8 @@ def private_terms(findings):
 
 def scan_text(where, text, terms, findings, rules=True):
     low = text.lower()
+    if where.endswith(NOT_A_HOST[0]):
+        text = NOT_A_HOST[1].sub("this.items=new", text)
     for n, line in enumerate(text.splitlines() if rules else [], 1):
         for name, rx in RULES:
             if rx.search(line):
