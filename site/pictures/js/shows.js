@@ -75,7 +75,7 @@ const TAGS_ONLY = new Set([
   'silk-road', 'great-zimbabwe', 'genoa-palaces', 'dutch-forts', 'paris-town-houses',
   'egypt-persia-caucasus', 'bohemian-castles', 'paris-churches', 'dutch-buildings', 'japanese-houses',
   'old-plans', 'iraqi-houses', 'danish-palaces',
-  'german-model-plans', 'schenk-sieges']);
+  'german-model-plans', 'schenk-sieges', 'old-city-views']);
 
 /** An index over each picture's own words: title and tags, less its book's name. A floor plan goes
     under Maps and plans only: its room names (hall, kitchen, prison) would fill the categories meant
