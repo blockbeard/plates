@@ -24,7 +24,7 @@
   <nav class="pages" aria-label="About this site"><a href="./">About</a><a href="rights.html">Rights</a><a href="ai.html" aria-current="page">AI</a><a href="takedown.html">Takedown</a></nav>
 
   <h1>AI</h1>
-  <p class="lede">No picture here was made by AI or changed by it, and none ever will be. AI is used in seven places behind the scenes, listed below with what each one does. Nothing on this site runs an AI model in your browser or sends what you do to one.</p>
+  <p class="lede">No picture here was made by AI or changed by it, and none ever will be. AI is used in nine places behind the scenes, listed below with what each one does. Nothing on this site runs an AI model in your browser or sends what you do to one.</p>
 
   <h2>What we do to the pictures</h2>
   <p>Every picture is the scan its source published, of an old print, drawing or painting, or cut from the scan of a book’s page, or the artist’s own file for the few open-licence packs. What we do to the files is ordinary image processing, with the <a href="https://python-pillow.org/">Pillow</a> and <a href="https://opencv.org/">OpenCV</a> image libraries; none of it is AI:</p>
@@ -56,6 +56,8 @@
   <p><strong>7. Matching pictures to creatures for the ready-made tokens.</strong> The <a href="../tokens/">token sets</a> give 391 creatures a picture each, and most of them a second or third choice. The SigLIP 2 model suggested likely pictures and a first round crop for each. Claude then looked at the suggestions, chose the pictures, and moved the crops that cut off a head or missed the creature. A script did the cutting: a crop that reaches past the edge of a picture is filled in with the colour of its paper, and nothing else is changed. Where no old picture of a creature turned up, the nearest thing stands in, and the token says so. The person who runs the site has since chosen the pictures for more than 60 of them, and set 30 of the crops by hand. <strong>The other choices are Claude’s, and a person has only looked them over</strong>, so tell us if one is wrong, or swap in another picture.</p>
 
   <p><strong>8. Finding and naming the old city views.</strong> Claude searched Wikimedia Commons for the 81 maps and views in <a href="../pictures/?c=old-city-views">Old city views</a>, chose the scans, trimmed each one to its printed frame, and wrote the titles and tags from the names printed on the maps and the library’s own records. The person who runs the site looked at all of them and chose them, but <strong>hasn’t checked every title and tag</strong>. Every one links to its source.</p>
+
+  <p><strong>9. Finding, cutting and naming the building plans.</strong> Most of the <a href="../plans/">plans</a> come from scanned books. Claude searched for the books and wrote the scripts that found the drawings on their pages. The SigLIP 2 model scored how much each drawing looked like a floor plan, and the scripts cut out the likely ones. Claude then sorted them, and wrote the titles, places and kinds of building from the words printed in the books and the libraries’ own records, translating them where they weren’t in English. The person who runs the site has looked at only some of them, and <strong>hasn’t checked every cut, title or place</strong>, so expect some mistakes. Every one links to its source.</p>
 
   <h2>Where it isn’t</h2>
   <ul>

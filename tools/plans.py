@@ -55,7 +55,7 @@ SAME = {"barn": "farm", "manor": "mansion", "country house": "mansion", "tower h
         "dovecote": "farm", "icehouse": "garden building", "basilica": "town hall", "courthouse": "town hall", "town house": "house",
         "great house": "mansion", "harbour": "lock", "assembly rooms": "club", "mint": "factory",
         "slaughterhouse": "workshop", "office": "bank", "government building": "town hall", "orphanage": "hospital", "workhouse": "hospital",
-        "gasworks": "factory", "laundry": "workshop", "asylum": "hospital", "almshouse": "hospital", "police station": "prison", "parliament": "town hall", "gymnasium": "school", "street": "town", "pavilion": "garden building", "mortuary": "tomb", "cemetery": "tomb", "poultry house": "farm", "piggery": "farm", "sheepfold": "farm"}
+        "gasworks": "factory", "power station": "factory", "laundry": "workshop", "asylum": "hospital", "almshouse": "hospital", "police station": "prison", "parliament": "town hall", "gymnasium": "school", "street": "town", "pavilion": "garden building", "mortuary": "tomb", "cemetery": "tomb", "poultry house": "farm", "piggery": "farm", "sheepfold": "farm"}
 
 COUNTRIES = """Scotland England Wales Ireland Iceland Norway Sweden Denmark Finland Estonia Latvia Lithuania Netherlands Belgium Belarus Slovakia
 Luxembourg France Spain Portugal Italy Malta Switzerland Austria Germany Poland Bohemia Hungary Romania Bulgaria Serbia Croatia

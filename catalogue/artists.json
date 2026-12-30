@@ -28,11 +28,18 @@
   "Herbert Chivers": {"us": true},
   "D. S. Hopkins": {"us": true},
   "William S. Wicks": {"us": true},
-  "Henry Grattan Tyrrell": {"us": true},
+  "Henry Grattan Tyrrell": {"died": 1948},
   "Unknown Japanese draughtsman": {"made_before": 1868},
   "Eduard Schmitt and others": {"undated": "a German handbook by several architects; those we could trace died before 1920"},
   "Robert Owen Allsop": {"undated": "an English architect whose dates we haven't found; the book came out in 1890"},
   "Imperial Moscow Archaeological Society": {"undated": "a learned society's survey, its plans unsigned"},
-  "Ludwig Klasen": {"undated": "an architect whose dates we haven't found; he was publishing by 1875"}
- }
+  "Ludwig Klasen": {"undated": "an architect whose dates we haven't found; he was publishing by 1875"},
+    "Sanders Publishing Company": {"us": true},
+    "Herbert A. Shearer": {"us": true},
+    "William Arthur Foster and Deane G. Carter": {"us": true},
+    "Willard L. Case": {"us": true},
+    "Joseph Nasmith": {"died": 1904},
+    "Marshall & Stearns Company": {"us": true},
+    "Sears, Roebuck and Company": {"us": true}
+  }
 }

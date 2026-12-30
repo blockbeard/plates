@@ -77,15 +77,18 @@ const TAGS_ONLY = new Set([
   'old-plans', 'iraqi-houses', 'danish-palaces',
   'german-model-plans', 'schenk-sieges', 'old-city-views']);
 
+/** A bird’s-eye view is a view from above, not a picture of a bird. */
+const noBird = tags => tags.replace(/bird[’']s[- ]eye/gi, '');
+
 /** An index over each picture's own words: title and tags, less its book's name. A floor plan goes
     under Maps and plans only: its room names (hall, kitchen, prison) would fill the categories meant
     for pictures of those places. */
 export function showIndex(docs) {
   return buildIndex(docs.map(d => {
     if (d.kind === 'plan') return { title: '', tags: 'floor plan', artist: '', book: '', collection: '' };
-    if (TAGS_ONLY.has(d.slug)) return { title: '', tags: d.tags, artist: '', book: '', collection: '' };
+    if (TAGS_ONLY.has(d.slug)) return { title: '', tags: noBird(d.tags), artist: '', book: '', collection: '' };
     const bw = new Set(words(d.book));
-    return { title: withoutBook(d.title, bw), tags: withoutBook(d.tags, bw), artist: '', book: '', collection: '' };
+    return { title: withoutBook(d.title, bw), tags: noBird(withoutBook(d.tags, bw)), artist: '', book: '', collection: '' };
   }));
 }
 

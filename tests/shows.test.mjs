@@ -155,3 +155,9 @@ test('the settings are in the vocabulary, with labels, and leave floor plans out
   assert.deepEqual(s.setting, [['forest'], [], [], []]);
   assert.deepEqual(s.of[0].sort(), ['dragon', 'forest']);       // the category is still there for ?t=forest
 });
+
+test('a bird’s-eye view is not a picture of a bird', () => {
+  const d = (tags, slug, i) => ({ id: i, key: 'C' + i, slug, title: 'x', book: '', tags, kind: '', shape: 'landscape', order: i });
+  const docs = [d('city bird’s-eye view map', 'old-city-views', 0), d('bird’s-eye view farm', 'some-book', 1), d('bird tree', 'some-book', 2), d('bird’s nest', 'some-book', 3)];
+  assert.deepEqual(category(showIndex(docs), vocab, docs, 'bird').sort(), [2, 3]);
+});
