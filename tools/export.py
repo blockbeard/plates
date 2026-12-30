@@ -51,6 +51,7 @@ sys.path.insert(0, HERE)
 from rights import Facts, Verdict, classify, classify_artist, death_year, scan_ok, PD_BOTH  # noqa: E402
 import looks  # noqa: E402
 import plans  # noqa: E402
+import previews  # noqa: E402
 import similar  # noqa: E402
 
 DEFAULT_DB = os.path.expanduser("~/Library/Caches/apelles-embed/col/catalogue.sqlite")
@@ -338,6 +339,7 @@ def main():
     json.dump({"v": LIST_VERSION, "fields": LIST_FIELDS, "artists": artists, "books": books, "rows": list_rows},
               open(os.path.join(out_dir, "list.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(drawer, open(os.path.join(out_dir, "plans.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    previews.write(out_dir)
     # The landing page's picture comes from a short list, not the whole catalogue: these wide ones,
     # chosen by eye, that are still published and not blurred.
     v = {r[0]: r[13] for r in list_rows if not r[11]}

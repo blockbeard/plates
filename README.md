@@ -85,6 +85,7 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 | `tools/similar.py` | "Similar pictures", from image vectors (needs numpy) |
 | `tools/looks.py`, `catalogue/looks.json` | Search by look: the small tables the browser uses (`site/pictures/js/look.js`), and descriptions of game words that have no obvious look |
 | `tools/tokens.py` | Cuts the token sets' art from the A6 downloads (needs Pillow) |
+| `worker/previews.js`, `tools/previews.py` | What shows when a picture's or place's link is shared: a small script on Cloudflare fills in the title and image, from lookup files the export writes |
 | `tools/plans.py`, `catalogue/places.json` | Which pictures are plans, and the kind of building, country and region of each |
 | `tools/leakcheck.py` | Checks nothing private goes out with a deployment |
 | `tools/queries.mjs` | Sample game searches, to see how a change to the vocabulary plays |

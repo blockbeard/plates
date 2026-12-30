@@ -10,7 +10,8 @@ Checks, and exits 1 on any finding (fail closed):
            paths, tailnet names, and the private terms below
   bundle   site/ as it would deploy: every collection is listed in catalogue/collections.json;
            every image ID in list.json, the collection files and their similar-picture rows is
-           published (in list.json) and not left out or withheld; no PDFs or archives; site/img is
+           published (in list.json) and not left out or withheld; no link preview shows a picture
+           that's blurred on the site; no PDFs or archives; site/img is
            real files, one per published image (--dev allows the development link to all thumbs)
   sizes    the download sizes' folder (tools/sizes.py, synced to R2) holds published images only
 
@@ -159,6 +160,17 @@ def check_bundle(dev, terms, findings, sizes_dir=DEFAULT_SIZES_DIR, site=None, i
             for s in it.get("similar") or []:
                 if s not in ids:
                     findings.append(f"site/data/c/{fn}: C{it['id']} links to unpublished C{s}")
+    # Link previews are drawn by chat apps, which can't blur: a blurred picture has no image there.
+    F = lst.get("fields") or []
+    blurred = {r[0] for r in lst["rows"] if r[F.index("blur")]} if "blur" in F else set()
+    folder = os.path.join(data, "preview")
+    for fn in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        for key, row in load(os.path.join(folder, fn)).items():
+            i = (row[5] if len(row) > 5 else None) if fn.startswith("plan-") else int(key)
+            if i is not None and i not in ids:
+                findings.append(f"site/data/preview/{fn}: C{i} isn't published")
+            if i in blurred and len(row) > 2:
+                findings.append(f"site/data/preview/{fn}: C{i} is blurred on the site, so its preview can't show it")
     for dp, dns, fns in os.walk(site):
         dns[:] = [d for d in dns if d not in ("_test", "img", "dl")]
         for fn in fns:
