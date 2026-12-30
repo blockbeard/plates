@@ -43,6 +43,12 @@ export const COVERS = {
   machine: 'C1086000558', 'siege engine': 'C1086000089', clock: 'C1074000163',
 };
 
+// The Setting filter: where a scene is, to go with anything else ("dragons" in "forests"). It's worked
+// out from titles and tags exactly as the categories are. Swamps and deserts would be here, but there
+// are about ten pictures of each; taverns too, but most hits are hotels or people drinking.
+export const SETTINGS = ['village', 'castle', 'temple', 'interior', 'dungeon', 'forest', 'mountain', 'sea', 'landscape'];
+export const SETTING_LABELS = { ...LABELS, village: 'Towns and villages' };
+
 // a category with fewer pictures than this has no tile (it's still found by search)
 export const MIN = 6;
 
@@ -116,7 +122,7 @@ export function cover(index, vocabJson, docs, term, { wide = false, exclude = ne
 }
 
 /** Everything the page needs, once per visit: each category's pictures in order and its tile, and
-    each picture's categories. */
+    each picture's categories and settings. */
 export function buildShows(docs, vocabJson) {
   const index = showIndex(docs), lists = new Map(), covers = new Map(), of = docs.map(() => []), used = new Set();
   for (const g of SHOWS) for (const t of g.terms) {
@@ -126,5 +132,10 @@ export function buildShows(docs, vocabJson) {
     const c = cover(index, vocabJson, docs, t, { ...g, exclude: used });
     if (c != null) { used.add(c); covers.set(t, c); }
   }
-  return { lists, covers, of };
+  const setting = docs.map(() => []);
+  for (const t of SETTINGS) {
+    // a fountain with a grotto or sea monsters is an ornament, not a cave or the sea
+    for (const i of lists.get(t)) if (!of[i].includes('fountain')) setting[i].push(t);
+  }
+  return { lists, covers, of, setting };
 }

@@ -3,7 +3,7 @@
 // so every view can be linked to and the back button works.
 import { search, words } from './search.js';
 import { withLook, lookOff, setLookOff } from './look.js';
-import { SHOWS, LABELS, MIN, groupOf, buildShows } from './shows.js';
+import { SHOWS, LABELS, SETTINGS, SETTING_LABELS, MIN, groupOf, buildShows } from './shows.js';
 import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 import { thumbProps, rowWidth, boxWidth, watchPictures } from '../../js/thumbs.js';
@@ -42,7 +42,9 @@ async function load() {
 
 // --- state in the address ------------------------------------------------------------------
 const FACETS = [
-  { key: 't', title: 'Shows', of: d => shows.of[d.order], many: true, label: v => LABELS[v] || v, order: 'count', top: 10 },
+  { key: 't', title: 'Shows', of: d => shows.of[d.order], many: true, label: v => LABELS[v] || v, order: 'count', top: 10,
+    skip: v => SETTINGS.includes(v) },                                  // listed under Setting instead; ?t=castle still works
+  { key: 'e', title: 'Setting', of: d => shows.setting[d.order], many: true, label: v => SETTING_LABELS[v] || v, order: 'fixed', fixed: SETTINGS },
   { key: 'c', title: 'Collection', of: d => d.slug, label: v => D.bySlug.get(v)?.name || v, order: 'count' },
   { key: 'a', title: 'Artist', of: d => d.artist || '', label: v => v || 'Unknown', order: 'count', top: 12 },
   { key: 'b', title: 'Book or series', of: d => d.book || '', label: v => v || 'Loose plates', order: 'count', top: 10, only: st => !!st.c },
@@ -98,12 +100,12 @@ function results(st) {
   const has = (f, d) => (f.many ? f.of(d).includes(st[f.key]) : f.of(d) === st[f.key]);
   const pass = (d, skip) => FACETS.every(f => f.key === skip || !st[f.key] || has(f, d));
   const all = cached.list.filter(([d]) => pass(d));
-  const best = st.q || st.t;                                  // "Best match" means something
+  const best = st.q || st.t || st.e;                                  // "Best match" means something
   const sort = (st.sort === 'rel' && !best ? '' : st.sort) || (best ? 'rel' : 'mix');
   // word matches first, then the ones that only look like it, each sorted among themselves
   const list = [false, true].flatMap(byLook => {
     const part = all.filter(x => x[2] === byLook);
-    if (sort === 'rel' && !st.q) { const at = placeIn(st.t); return part.sort((a, b) => at.get(a[0].order) - at.get(b[0].order)); }
+    if (sort === 'rel' && !st.q) { const at = placeIn(st.t || st.e); return part.sort((a, b) => at.get(a[0].order) - at.get(b[0].order)); }
     if (sort === 'mix') return mixed(part);
     if (sort === 'col') return part.sort((a, b) => colRank(a[0]) - colRank(b[0]) || a[0].order - b[0].order);
     if (sort === 'old') return part.sort((a, b) => (a[0].when || 9999) - (b[0].when || 9999) || a[0].order - b[0].order);
@@ -164,7 +166,7 @@ function renderFacets(st, counts) {
   for (const f of FACETS) {
     if (f.only && !f.only(st) && !st[f.key]) continue;
     const m = counts[f.key];
-    let vals = [...m.keys()];
+    let vals = [...m.keys()].filter(v => !f.skip?.(v));
     if (f.order === 'count') vals.sort((a, b) => m.get(b) - m.get(a) || String(f.label(a)).localeCompare(f.label(b)));
     else if (f.order === 'value') vals.sort((a, b) => (+a || 9999) - (+b || 9999));
     else vals = f.fixed.filter(v => m.has(v));
@@ -215,7 +217,7 @@ function renderBrowse(st) {
   const r = results(st);
   renderFacets(st, r.counts);
   $('#sort').value = r.sort;
-  $('#sort').querySelector('[value=rel]').disabled = !st.q && !st.t;
+  $('#sort').querySelector('[value=rel]').disabled = !st.q && !st.t && !st.e;
   shown = r.list; byWord = r.byWord; showing = 0; autoLoads = 0;
   $('#grid').textContent = '';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
@@ -454,7 +456,7 @@ async function render() {
     if (wired) $('#d-title').focus({ preventScroll: true });   // not on first load: the page itself is the start
     lastDetail = st.i; return;
   }
-  document.title = [st.q, st.t && LABELS[st.t], st.c && D.bySlug.get(st.c)?.name, 'Pictures', 'Plates'].filter(Boolean).join(' · ');
+  document.title = [st.q, st.t && LABELS[st.t], st.e && SETTING_LABELS[st.e], st.c && D.bySlug.get(st.c)?.name, 'Pictures', 'Plates'].filter(Boolean).join(' · ');
   if (front) {
     renderFront(); lastDetail = null;
     const y = scrolls.get(location.search); requestAnimationFrame(() => scrollTo(0, y ?? 0));

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SHOWS, TERMS, LABELS, COVERS, showIndex, category, cover, buildShows } from '../site/pictures/js/shows.js';
+import { SHOWS, TERMS, LABELS, COVERS, showIndex, category, cover, buildShows, SETTINGS, SETTING_LABELS } from '../site/pictures/js/shows.js';
 import { docsFrom } from '../site/js/catalogue.js';
 
 const vocab = JSON.parse(readFileSync(new URL('../catalogue/vocab.json', import.meta.url)));
@@ -143,4 +143,15 @@ test('buildShows: each category has its list and tile, and each picture knows it
   assert.ok(s.of[0].includes('dragon') && s.of[0].includes('knight'));
   assert.deepEqual(s.of[2], []);
   assert.equal(new Set(TERMS).size, SHOWS.reduce((k, g) => k + g.terms.length, 0));
+});
+
+test('the settings are in the vocabulary, with labels, and leave floor plans out', () => {
+  for (const t of SETTINGS) { assert.ok(vocab.terms[t], t); assert.ok(SETTING_LABELS[t], t); }
+  n = 0;
+  const docs = [doc('Dragon in the forest', 'Tales', 'goble'), doc('Dragon on a rock', 'Tales', 'goble'),
+    doc('Grotto fountain with sea monsters', 'Fountains', 'boeckler-fountains', { tags: 'fountain; grotto; sea' }),
+    { ...doc('An inn: plan', 'Inns', 'c', { tags: 'floor plan; inn; hall' }), kind: 'plan' }];
+  const s = buildShows(docs, vocab);
+  assert.deepEqual(s.setting, [['forest'], [], [], []]);
+  assert.deepEqual(s.of[0].sort(), ['dragon', 'forest']);       // the category is still there for ?t=forest
 });
