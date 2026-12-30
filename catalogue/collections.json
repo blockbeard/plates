@@ -297,6 +297,8 @@
     "german-model-plans": {"nationality": "DE", "origin": "DE", "scan": "free",
                           "intro": "A German architect’s pattern books from 1879 to 1896: 3,798 plans and fronts of inns, shops, breweries, farms, factories, schools, prisons, barracks and workers’ cottages."},
     "schenk-sieges": {"nationality": "NL", "origin": "NL", "scan": "free",
-                     "intro": "Star-shaped fortress towns, siege trenches, battles and sea fights, printed in Amsterdam while the wars were still going on."}
+                     "intro": "Star-shaped fortress towns, siege trenches, battles and sea fights, printed in Amsterdam while the wars were still going on."},
+    "old-city-views": {"nationality": null, "origin": null, "scan": "free", "undated": "1572–1618",
+                       "intro": "Eighty-one maps and views of great cities, from London, Venice and Constantinople to Cairo, Goa and Mexico City. Most were engraved for Braun and Hogenberg’s atlas of the 1500s; the rest run from the Nuremberg Chronicle of 1493 to Pittsburgh in 1902."}
   }
 }
