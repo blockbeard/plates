@@ -305,6 +305,12 @@
     "workplaces": {"nationality": null, "origin": null, "scan": "free",
                        "intro": "Factories, cotton mills, offices and a power station, planned room by room in builders’ books printed between 1894 and 1919."},
     "city-buildings": {"nationality": "US", "origin": "US", "scan": "free",
-                       "intro": "Apartment buildings with beds that fold into the wall, from a wall-bed maker’s book of 1918, and floor by floor plans of the houses Sears, Roebuck sold by post in 1916."}
+                       "intro": "Apartment buildings with beds that fold into the wall, from a wall-bed maker’s book of 1918, and floor by floor plans of the houses Sears, Roebuck sold by post in 1916."},
+    "theodor-von-holst": {"nationality": "GB", "origin": "GB", "scan": "free",
+                       "intro": "Theodor von Holst’s engraved frontispiece to the 1831 edition of Mary Shelley’s Frankenstein: the creature wakes, and Frankenstein runs for the door."},
+    "ladyofhats": {"scan": "free",
+                       "licence": {"name": "CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "required": false,
+                                   "credit": "Art by LadyofHats, via Wikimedia Commons, CC0."},
+                       "intro": "Forty-seven fantasy creatures, from basilisk to wight, drawn in ink and grey between 2016 and 2021 by the Wikimedia Commons artist LadyofHats. Given away under CC0."}
   }
 }
