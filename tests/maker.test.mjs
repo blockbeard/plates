@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { restyle, removePaper, outline, levelsRange, hexRgb, lum } from '../site/tokens/make/js/pixels.js';
 import { findHole } from '../site/tokens/make/js/frames.js';
 import { makeZip, crc32, uniqueNames } from '../site/tokens/make/js/zip.js';
-import { normaliseStyle, readPresetFile, presetFile, SHIPPED, shippedStyle, sameStyle, DEFAULT_STYLE } from '../site/tokens/make/js/presets.js';
+import { trayCredits } from '../site/tokens/make/js/files.js';
+import { normaliseStyle, readPresetFile, presetFile, SHIPPED, shippedStyle, sameStyle, DEFAULT_STYLE, PALETTES, customStyle, isColour } from '../site/tokens/make/js/presets.js';
 
 const img = (w, h, f) => {
   const data = new Uint8ClampedArray(w * h * 4);
@@ -178,4 +179,18 @@ test('only tokens from the Library carry text', () => {
   assert.match(t[3][1], /^Public domain/);
   const cc = tokenText({ name: 'Sword 2', credit: 'Sword 2. This work features adaptations…', licence: 'CC BY 4.0', from: 'https://x/?i=C2' });
   assert.equal(cc[3][1], 'CC BY 4.0: credit required (see Description).');
+});
+test('five looks for the ready-made sets, and palettes that survive being tidied', () => {
+  assert.deepEqual(SHIPPED.filter(p => p.note).map(p => p.name), ['Original art', 'Vivid', 'Black and white', 'Ink and bone', 'Woodcut']);
+  for (const p of PALETTES) {
+    assert.ok([p.dark, p.mid, p.light, p.ring].every(isColour), p.name);
+    const s = shippedStyle({ style: customStyle(p) });
+    assert.deepEqual([s.restyle.dark, s.restyle.mid, s.restyle.light, s.border.innerColour], [p.dark, p.mid, p.light, p.ring]);
+  }
+  assert.ok(!isColour('red') && !isColour('#12345') && !isColour(null));
+});
+test('a tray saved together carries the credits it owes', () => {
+  assert.equal(trayCredits([{ name: 'Mine', credit: '' }]), '');
+  const t = trayCredits([{ name: 'Mine' }, { name: 'Rat', credit: 'A rat. Public domain.' }, { name: 'Elf', credit: 'Art by X.', licence: 'CC BY 4.0' }]);
+  assert.match(t, /Rat: A rat\. Public domain\.\r\n/); assert.match(t, /Elf: Art by X\. \[credit required: CC BY 4\.0\]/); assert.doesNotMatch(t, /Mine/);
 });

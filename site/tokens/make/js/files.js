@@ -37,3 +37,10 @@ export function dragPng(e, bytes, url, name) {
   e.dataTransfer.setData('text/uri-list', url);
   try { e.dataTransfer.items.add(new File([bytes], name, { type: 'image/png' })); } catch { /* not in this browser */ }
 }
+
+/** Credits.txt for a tray saved together: a line for each token made from a picture on this site,
+    marked where its licence requires the credit. Empty if there are none (your own images). */
+export function trayCredits(tokens) {
+  const lines = tokens.filter(t => t.credit).map(t => `${t.name}: ${t.credit}${t.licence ? ` [credit required: ${t.licence}]` : ''}`);
+  return lines.length ? ['Pictures from Plates, https://plates.splatbook.app/', 'Where a line says "credit required", keep its credit with the token.', '', ...lines, ''].join('\r\n') : '';
+}

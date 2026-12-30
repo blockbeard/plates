@@ -1,7 +1,7 @@
 // Plates inside Owlbear Rodeo: search the pictures and add one to the map. A first trial.
 // Owlbear shows this page in a panel; obr.js (Owlbear's own kit) talks to the room.
 import OBR, { buildImage } from './obr.js';
-import { C, loadCatalogue, shard, downloads, imgUrl } from '../js/catalogue.js';
+import { C, loadCatalogue, shard, downloads, imgUrl, needsCredit, creditLine, creditNotice } from '../js/catalogue.js';
 import { thumbProps, watchPictures } from '../js/thumbs.js';
 import { search } from '../pictures/js/search.js';
 import { pickFile, gridFor } from './place.js';
@@ -43,6 +43,7 @@ async function add(d, b) {
     const position = await OBR.viewport.inverseTransformPoint({ x: w / 2, y: h / 2 });
     await OBR.scene.items.addItems([buildImage(file, gridFor(file, on)).name(d.title).position(position).layer(on).build()]);
     say(`Added “${d.title}” in the middle of your view.`);
+    creditNotice($('#needs'), needsCredit(it) && { credit: creditLine(d, it), licence: it.licence.name }, say);
   } catch (e) {
     console.error(e);
     say(`Owlbear didn’t take “${d.title}”. You may not have permission to add ${layer() === 'MAP' ? 'maps' : 'props'} in this room.`);

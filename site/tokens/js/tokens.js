@@ -1,9 +1,9 @@
 // Tokens: the ready-made sets. Each creature is a square of art (tools/tokens.py) drawn in the
 // chosen look by the token maker's own code, so a downloaded token is the same as one made there.
 // The address holds the set, name and type (?set=old&q=wolf); ticks last for the visit, and the
-// look, size and swapped pictures are kept in this browser.
-import { readTokens, findCreatures, makerCrop, credit, needsCredit, creditsText } from './sets.js';
-import { normaliseStyle, SHIPPED, shippedStyle } from '../make/js/presets.js';
+// look, its custom colours, the size and swapped pictures are kept in this browser.
+import { readTokens, findCreatures, byType, makerCrop, credit, needsCredit, creditsText, creditNotice } from './sets.js';
+import { normaliseStyle, SHIPPED, shippedStyle, PALETTES, customStyle, isColour } from '../make/js/presets.js';
 import { renderToken, makeCanvas } from '../make/js/render.js';
 import { tokenText } from '../make/js/pngmeta.js';
 import { makeZip } from '../make/js/zip.js';
@@ -12,7 +12,7 @@ import * as db from '../make/js/store.js';
 
 const $ = s => document.querySelector(s);
 const DATA = '../data/', GRID = 224;
-const S = { sets: [], creatures: [], byId: new Map(), cfg: null, style: shippedStyle(SHIPPED[0]), frame: null, size: 400,
+const S = { sets: [], creatures: [], byId: new Map(), cfg: null, style: shippedStyle(SHIPPED[0]), frame: null, look: SHIPPED[0].id, colours: { ...PALETTES[0] }, size: 400,
   own: [], frames: new Map(), swaps: {}, chosen: new Set() };
 
 function h(tag, props = {}, ...kids) {
@@ -48,10 +48,11 @@ function small(p) {
   return art.get(p.f);
 }
 const CENTRE = { x: 0.5, y: 0.5, zoom: 1, rot: 0 };
-const draw = (im, size, c) => renderToken({ size, src: im, crop: CENTRE, style: S.style, frame: S.frame, seed: hashSeed(c.id) });
+const drawIn = ({ style, frame }, im, size, c) => renderToken({ size, src: im, crop: CENTRE, style, frame, seed: hashSeed(c.id) });
+const draw = (im, size, c) => drawIn(S, im, size, c);
 
 async function paint(canvas, c, p, size = GRID) {
-  const want = canvas.dataset.want = p.f + '|' + $('#look').value;
+  const want = canvas.dataset.want = p.f + '|' + S.look + JSON.stringify(S.look === CUSTOM ? S.colours : '');
   const im = await small(p);
   if (canvas.dataset.want !== want) return;
   canvas.width = canvas.height = size;
@@ -64,13 +65,14 @@ const textOf = (c, p) => tokenText({ name: `${c.name} (${p.title})`, author: p.i
 // --- state in the address --------------------------------------------------------------------
 function readState() {
   const p = new URLSearchParams(location.search), set = p.get('set');
-  return { set: S.sets.some(s => s.key === set) ? set : S.sets[0].key, q: p.get('q') || '', type: S.types.includes(p.get('type')) ? p.get('type') : '' };
+  return { set: S.sets.some(s => s.key === set) ? set : S.sets[0].key, q: p.get('q') || '', type: S.types.includes(p.get('type')) ? p.get('type') : '', sort: p.get('sort') === 'type' ? 'type' : '' };
 }
 function urlFor(st) {
   const p = new URLSearchParams();
   if (st.set !== S.sets[0].key) p.set('set', st.set);
   if (st.q) p.set('q', st.q);
   if (st.type) p.set('type', st.type);
+  if (st.sort) p.set('sort', st.sort);
   const s = p.toString();
   return location.pathname + (s ? '?' + s : '');
 }
@@ -96,7 +98,7 @@ const cards = new Map();       // kept, so typing doesn't redraw
 function render() {
   const st = readState(), set = S.sets.find(s => s.key === st.set);
   if (document.activeElement !== $('#q')) $('#q').value = st.q;
-  $('#type').value = st.type;
+  $('#type').value = st.type; $('#sort').value = st.sort;
   for (const a of $('#sets').children) {
     if (a.dataset.set === st.set) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     a.href = urlFor({ ...st, set: a.dataset.set });
@@ -107,10 +109,13 @@ function render() {
   const { list, elsewhere } = findCreatures(S.creatures, st);
   $('#all').hidden = false; $('#all').textContent = `Download all ${inSet}`;
   const grid = $('#grid'); grid.textContent = '';
-  for (const c of list) {
-    if (!cards.has(c.id)) cards.set(c.id, card(c));
-    const li = cards.get(c.id);
-    grid.append(li); seen.observe(li);
+  for (const [kind, some] of st.sort ? byType(list, S.types) : [[null, list]]) {
+    if (kind) grid.append(h('li', { class: 'kind' }, h('h2', { text: kind }), h('span', { text: String(some.length) })));
+    for (const c of some) {
+      if (!cards.has(c.id)) cards.set(c.id, card(c));
+      const li = cards.get(c.id);
+      grid.append(li); seen.observe(li);
+    }
   }
   if (!list.length) {
     const other = S.sets.find(s => s.key !== st.set);
@@ -175,7 +180,8 @@ async function zip(list, name, from) {
     }
   } catch (e) { bad = e; }
   job = null; tray();
-  say(done ? `${nTokens(list.length)} saved, with their credits.` : bad ? 'The download failed. Check your connection and try again.' : 'Stopped. Nothing was saved.');
+  const owed = chosen.filter(x => needsCredit(x.pic.it)).length;
+  say(done ? `${nTokens(list.length)} saved, with their credits.${owed ? ` ${owed} ${owed === 1 ? 'needs' : 'need'} a credit: see Credits.txt.` : ''}` : bad ? 'The download failed. Check your connection and try again.' : 'Stopped. Nothing was saved.');
   (from.hidden || !from.isConnected || $('#tray').hidden && from.closest('#tray') ? $('#all') : from).focus({ preventScroll: true });
 }
 
@@ -205,6 +211,7 @@ let showing = 0;
 async function show(c) {
   const p = picOf(c), me = ++showing, img = $('#t-img');
   $('#t-credit').textContent = (needsCredit(p.it) ? `Credit required (${p.it.licence.name}): ` : 'Picture: ') + credit(p);
+  creditNotice($('#t-needs'), needsCredit(p.it) && { credit: credit(p), licence: p.it.licence.name }, say);
   $('#t-page').href = pageOf(p);
   const dl = p.it.dl, src = dl ? `${S.cfg.downloadBase}a6/${p.key}.${dl.f}${dl.v ? '?v=' + dl.v : ''}` : `${S.cfg.imageBase}${p.key}.webp`;
   $('#t-make').href = 'make/?' + new URLSearchParams({ src: new URL(src, location.href).href, name: c.name, crop: makerCrop(p.c) });
@@ -220,11 +227,52 @@ async function show(c) {
 }
 
 // --- looks -----------------------------------------------------------------------------------
+// Each look is a button showing the same three creatures: a painting, a line drawing and a brown
+// engraving, so it's plain which looks make them match.
+const CUSTOM = 'custom', TRIO = ['bandit', 'goblin', 'assassin'];
+const TONES = [['dark', 'Shadows'], ['mid', 'Middle tones'], ['light', 'Highlights'], ['ring', 'Ring']];
+const styleOf = id => {
+  const own = S.own.find(p => p.id === id), shipped = SHIPPED.find(p => p.id === id && p.note);
+  const style = own ? own.style : id === CUSTOM ? shippedStyle({ style: customStyle(S.colours) }) : shipped ? shippedStyle(shipped) : null;
+  return style && { style, frame: (style.frame.id && S.frames.get(style.frame.id)) || null };
+};
 function setLook(id) {
-  const own = S.own.find(p => p.id === id), shipped = SHIPPED.find(p => p.id === id) || SHIPPED[0];
-  S.style = own ? own.style : shippedStyle(shipped);
-  S.frame = (S.style.frame.id && S.frames.get(S.style.frame.id)) || null;
-  $('#look').value = own ? own.id : shipped.id;
+  const found = styleOf(id);
+  S.look = found ? id : SHIPPED[0].id;
+  Object.assign(S, found || styleOf(S.look));
+  $(`#looks input[value="${CSS.escape(S.look)}"]`).checked = true;
+  $('#custom').hidden = S.look !== CUSTOM;
+}
+function lookButton({ id, name, note }) {
+  const trio = h('span', { class: 'trio' }, TRIO.map(() => h('canvas', { width: 128, height: 128 })));
+  const el = h('label', { class: 'look' }, h('input', { type: 'radio', name: 'look', value: id }), trio, h('strong', { text: name }), h('span', { class: 'small', text: note }));
+  el._paint = async () => {
+    const look = styleOf(id), few = TRIO.map(k => S.byId.get(k)).filter(Boolean);
+    const three = few.length === 3 ? few : S.creatures.slice(0, 3);
+    const ims = await Promise.all(three.map(c => small(c.pics[0])));
+    ims.forEach((im, i) => { const cv = trio.children[i].getContext('2d'); cv.clearRect(0, 0, 128, 128); cv.drawImage(drawIn(look, im, 128, three[i]), 0, 0); });
+    trio.classList.toggle('square', look.style.shape === 'square');
+  };
+  el._paint().catch(() => {});
+  return el;
+}
+function buildLooks() {
+  $('#looks').append(...SHIPPED.filter(p => p.note).map(lookButton),
+    lookButton({ id: CUSTOM, name: 'Custom', note: 'A matching set in colours you choose' }),
+    ...S.own.map(p => lookButton({ id: p.id, name: p.name, note: 'Yours, from the token maker' })));
+  let t;
+  const recolour = c => {
+    S.colours = { ...S.colours, ...c }; syncColours(); setLook(CUSTOM); remember('custom', JSON.stringify(S.colours));
+    clearTimeout(t); t = setTimeout(() => { redraw(); $('#looks input[value=custom]').parentElement._paint().catch(() => {}); }, 60);
+  };
+  $('#palettes').append(...PALETTES.map(p => h('button', { class: 'palette', type: 'button', 'data-id': p.id, onclick: () => recolour(p) },
+    h('span', { class: 'chip', style: `background:linear-gradient(90deg,${p.dark} 33%,${p.mid} 33% 67%,${p.light} 67%);border-color:${p.ring}` }), p.name)));
+  $('#pickers').append(...TONES.map(([k, name]) => h('label', {}, h('input', { type: 'color', 'data-tone': k, oninput: e => recolour({ [k]: e.target.value }) }), name)));
+  syncColours();
+}
+function syncColours() {
+  for (const i of $('#pickers').querySelectorAll('input')) i.value = S.colours[i.dataset.tone];
+  for (const b of $('#palettes').children) { const p = PALETTES.find(x => x.id === b.dataset.id); b.setAttribute('aria-pressed', String(TONES.every(([k]) => p[k] === S.colours[k]))); }
 }
 async function ownLooks() {
   try {
@@ -233,9 +281,6 @@ async function ownLooks() {
     }
     S.own = (await db.all('presets')).map(p => ({ id: p.id, name: p.name, style: normaliseStyle(p.style) }));
   } catch { /* no storage here (a private window?): the shipped looks still work */ }
-  const opts = list => list.map(p => h('option', { value: p.id, text: p.name }));
-  if (S.own.length) $('#look').append(h('optgroup', { label: 'Yours' }, opts(S.own)), h('optgroup', { label: 'Ready-made' }, opts(SHIPPED)));
-  else $('#look').append(...opts(SHIPPED));
 }
 
 // --- the page --------------------------------------------------------------------------------
@@ -244,7 +289,8 @@ function wire() {
   $('#controls').addEventListener('submit', e => e.preventDefault());
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go({ ...readState(), q: $('#q').value.trim() }), 120); });
   $('#type').addEventListener('change', () => go({ ...readState(), type: $('#type').value }));
-  $('#look').addEventListener('change', () => { setLook($('#look').value); remember('look', $('#look').value); redraw(); });
+  $('#sort').addEventListener('change', () => go({ ...readState(), sort: $('#sort').value }));
+  $('#looks').addEventListener('change', e => { setLook(e.target.value); remember('look', S.look); redraw(); });
   $('#size').addEventListener('change', () => { S.size = +$('#size').value; remember('size', S.size); });
   $('#skip').addEventListener('click', e => { e.preventDefault(); $('#grid').focus({ preventScroll: true }); $('#grid').scrollIntoView(); });
   addEventListener('popstate', render);
@@ -258,7 +304,7 @@ function wire() {
   $('#t-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { showing++; cards.get(open?.id)?.querySelector('.card').focus({ preventScroll: true }); });
-  $('#t-get').addEventListener('click', () => { const p = img._png; if (p) { download(new Blob([p.bytes], { type: 'image/png' }), p.name); say(`${open.name} saved.`); } });
+  $('#t-get').addEventListener('click', () => { const p = img._png; if (p) { download(new Blob([p.bytes], { type: 'image/png' }), p.name); say(`${open.name} saved.${$('#t-needs').hidden ? '' : ' It needs a credit.'}`); } });
   $('#t-copy').addEventListener('click', async () => {
     const p = img._png; if (!p) return;
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([p.bytes], { type: 'image/png' }) })]); say('Copied: paste it wherever you need it.'); }
@@ -279,7 +325,11 @@ function wire() {
   }
   for (const c of S.creatures) S.byId.set(c.id, c);
   try { S.swaps = JSON.parse(recall('swaps')) || {}; } catch { S.swaps = {}; }
-  setLook(recall('look'));
+  try { const c = JSON.parse(recall('custom')); if (c && TONES.every(([k]) => isColour(c[k]))) S.colours = c; } catch { /* the first palette, then */ }
+  // looks this page used to offer: the old Crystal haze is Vivid now, and Old brass is a palette
+  const was = recall('look');
+  if (was === 'old-brass') S.colours = { ...PALETTES[1] };
+  buildLooks(); setLook({ 'crystal-haze': 'vivid', 'old-brass': CUSTOM }[was] || was);
   const size = recall('size'); if (size && $(`#size option[value="${CSS.escape(size)}"]`)) { $('#size').value = size; S.size = +size; }
   $('#type').append(...S.types.map(t => h('option', { value: t, text: t })));
   $('#sets').append(...S.sets.map(s => h('a', { 'data-set': s.key, href: '?set=' + s.key, onclick: e => {

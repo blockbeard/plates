@@ -10,6 +10,8 @@ import { tokenText } from './pngmeta.js';
 import { safeName, hashSeed, pngNow, pngBlob, dataUrl, download, dragPng } from './files.js';
 import * as db from './store.js';
 import { pictureNumber, factsFor } from './from.js';
+import { creditNotice } from '../../../js/catalogue.js';
+import { trayCredits } from './files.js';
 
 const $ = s => document.querySelector(s);
 const PREVIEW = 720, THUMB = 112, WORK_MAX = 2048;
@@ -202,6 +204,10 @@ const drawThumbs = debounce(() => {
 function redraw() { drawSoon(); drawThumbs(); }
 
 function renderTray() {
+  const now = cur(), owed = S.tokens.filter(t => t.licence).length;
+  creditNotice($('#needs'), now?.licence && { credit: now.credit, licence: now.licence }, say);
+  $('#all-needs').hidden = !owed;
+  $('#all-needs').textContent = `${owed} of these ${owed === 1 ? 'needs' : 'need'} a credit. The zip has a Credits.txt with what to write.`;
   const ol = $('#tray');
   // rebuilding the list would drop keyboard focus to the page: put it back on the current token
   // (or, after a removal, the next one), or on Add images when the tray is empty
@@ -464,6 +470,7 @@ document.addEventListener('paste', e => {
 $('#dl').addEventListener('click', async () => {
   const t = cur(); if (!t) return;
   download(await tokenPng(t), safeName(t.name) + '.png');
+  if (t.licence) say('Saved. Remember: this one needs a credit.');
 });
 $('#copy').addEventListener('click', async () => {
   const t = cur(); if (!t) return;
@@ -492,6 +499,8 @@ $('#dl-all').addEventListener('click', async () => {
       const blob = await tokenPng(S.tokens[i]);
       files.push({ name: names[i], data: new Uint8Array(await blob.arrayBuffer()) });
     }
+    const credits = trayCredits(S.tokens);
+    if (credits) files.push({ name: 'Credits.txt', data: new TextEncoder().encode('\ufeff' + credits) });
     const p = presetById(S.presetId);
     download(new Blob([makeZip(files)], { type: 'application/zip' }), safeName((p ? p.name : 'My') + ' tokens') + '.zip');
   } catch (e) { say('Couldn’t make the zip: ' + e.message); }

@@ -1,6 +1,6 @@
 // The ready-made sets: finding creatures, their file names and credits. Pure: the tests import it.
 import { fold } from '../../pictures/js/search.js';
-import { creditLine, needsCredit } from '../../js/catalogue.js';
+import { creditLine, needsCredit, creditNotice } from '../../js/catalogue.js';
 
 export const TOKENS_VERSION = 1;
 
@@ -29,12 +29,15 @@ export function findCreatures(all, { set, q = '', type = '' }) {
 }
 const first = (c, want) => (c.find[0].startsWith(want[0]) ? 1 : 0);
 
+/** The list as [type, creatures] pairs, in the order of `types`, keeping the list's own order in each. */
+export const byType = (list, types) => types.map(t => [t, list.filter(c => c.type === t)]).filter(([, l]) => l.length);
+
 /** The crop, as the token maker's address wants it. Ours is a radius as a fraction of the
     picture's shorter side; the maker's zoom 1 is a circle that just fits, radius a half. */
 export const makerCrop = ([x, y, r]) => [x, y, +(0.5 / r).toFixed(3)].join(',');
 
 export const credit = p => creditLine(p, p.it, { changed: true });
-export { needsCredit };
+export { needsCredit, creditNotice };
 
 /** Credits.txt, for a download: the SRD's own credit if any name comes from it, then each picture. */
 export function creditsText(chosen, sets, page) {

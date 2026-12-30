@@ -184,6 +184,18 @@ export function tokenLink(tokensPath, d) {
   return tokensPath + '?' + new URLSearchParams({ src: imgUrl(d), name: d.title.slice(0, 60) });
 }
 
+/** The warning beside a download button, for a picture whose licence requires its credit: `need` is
+    {credit, licence}, or nothing for the pictures that ask for none. */
+export function creditNotice(el, need, say) {
+  el.hidden = !need; el.textContent = '';
+  if (!need) return;
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'tool', textContent: 'Copy the credit' });
+  b.onclick = async () => { try { await navigator.clipboard.writeText(need.credit); say('Credit copied.'); } catch { say('Couldn’t copy: select the text instead.'); } };
+  const strong = Object.assign(document.createElement('strong'), { textContent: 'This one needs a credit.' });
+  const line = Object.assign(document.createElement('span'), { className: 'line', textContent: need.credit });
+  el.append(strong, ` If you use it, its licence (${need.licence}) says to name the artist: `, line, b);
+}
+
 /** Whether a picture's licence requires the credit (CC BY does; CC0 and an artist's own
     public-domain dedication don't, so their pictures are treated like public-domain ones). */
 export function needsCredit(it) {

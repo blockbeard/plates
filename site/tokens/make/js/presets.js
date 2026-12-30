@@ -17,27 +17,42 @@ export const DEFAULT_STYLE = Object.freeze({
   size: 400,
 });
 
-// Shipped presets carry generic names; what a GM calls their own is up to them.
+// A colour map built from four colours: how Custom works on the ready-made sets, and the two
+// coloured presets here.
+export const customStyle = ({ dark, mid, light, ring }) => ({
+  border: { style: 'double', width: 6, colour: dark, innerWidth: 2, innerColour: ring },
+  restyle: { levels: 1, contrast: 0.08, map: 'tri', dark, mid, light } });
+export const PALETTES = [
+  { id: 'crystal-haze', name: 'Crystal haze', dark: '#1c0f33', mid: '#7a55b8', light: '#efe4fb', ring: '#c8a8f0' },
+  { id: 'old-brass', name: 'Old brass', dark: '#1f1610', mid: '#9a7440', light: '#f3e7cc', ring: '#c9a556' },
+  { id: 'deep-sea', name: 'Deep sea', dark: '#0b1f2e', mid: '#3f7f94', light: '#e2f1f0', ring: '#8cc7cf' },
+  { id: 'old-forest', name: 'Old forest', dark: '#14211a', mid: '#5d7f52', light: '#eef0da', ring: '#a9bf7a' },
+  { id: 'embers', name: 'Embers', dark: '#2a0f0c', mid: '#b04a2c', light: '#fbe6cd', ring: '#e8964e' },
+];
+
+// Shipped presets carry generic names; what a GM calls their own is up to them. Those with a note
+// are the looks offered on the ready-made sets. The first keeps the id it had as "Plain black",
+// because visitors' browsers have saved it.
 export const SHIPPED = [
-  { id: 'plain-black', name: 'Plain black', style: {} },
-  { id: 'ink-and-bone', name: 'Ink and bone', style: {
+  { id: 'plain-black', name: 'Original art', note: 'Each picture in its own colours', style: {} },
+  { id: 'vivid', name: 'Vivid', note: 'Its own colours, turned up', style: {
+    restyle: { levels: 0.6, saturation: 0.7, contrast: 0.06 } } },
+  { id: 'black-and-white', name: 'Black and white', note: 'A matching set in clean greys', style: {
+    border: { colour: '#000000' }, restyle: { levels: 1, contrast: 0.12, map: 'mono' } } },
+  { id: 'ink-and-bone', name: 'Ink and bone', note: 'A matching set in soft black on cream', style: {
     border: { width: 6 },
     restyle: { levels: 1, contrast: 0.12, map: 'duo', dark: '#141110', light: '#efe6d4' } } },
-  { id: 'crystal-haze', name: 'Crystal haze', style: {
-    border: { style: 'double', width: 6, colour: '#3d2163', innerWidth: 2, innerColour: '#c8a8f0' },
-    restyle: { levels: 0.6, saturation: 0.7, contrast: 0.06 } } },
-  { id: 'old-brass', name: 'Old brass', style: {
-    border: { style: 'double', width: 5, colour: '#2a2018', innerWidth: 2, innerColour: '#c9a556' },
-    restyle: { levels: 0.8, map: 'tri', dark: '#1f1610', mid: '#9a7440', light: '#f3e7cc' } } },
-  { id: 'woodcut', name: 'Woodcut', style: {
+  { id: 'woodcut', name: 'Woodcut', note: 'A matching set in solid black, no greys', style: {
     border: { width: 7 },
     restyle: { levels: 1, ink: 0.5 }, background: { mode: 'fill', colour: BONE } } },
+  ...PALETTES.slice(0, 2).map(p => ({ id: p.id, name: p.name, style: customStyle(p) })),
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const num = (v, lo, hi, d) => (typeof v === 'number' && isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
 const pick = (v, list, d) => (list.includes(v) ? v : d);
 const hex = (v, d) => (typeof v === 'string' && HEX.test(v) ? v.toLowerCase() : d);
+export const isColour = v => typeof v === 'string' && HEX.test(v);
 const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 
 // Anything in, a complete and valid style out: imported files and old saves can't break the page.

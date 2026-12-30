@@ -177,6 +177,8 @@ body.blurring .sensitive a::after{content:"Sensitive: click to see"}
 .d-top .back{margin:0}
 .steps{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:14px}
 .steps .off{opacity:.5;cursor:default}
+.needs{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--ox-soft);border:1px solid var(--ox);font-size:15px;line-height:1.4}
+.needs .line{display:block;margin:6px 0 10px;user-select:all}
 .acts.first{margin:0 0 16px}
 @media (max-width:760px){#front{padding:12px 14px 36px}.tiles{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
   .bar nav a{padding:10px}.tool,.facet li button,.facet .all{min-height:44px}.chip{min-height:36px}.facet summary{margin:-5px -10px -3px;padding:9px 10px 7px}}

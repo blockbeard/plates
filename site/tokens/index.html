@@ -35,10 +35,20 @@
   </div>
   <p class="blurb" id="blurb"></p>
 
+  <fieldset class="looks"><legend>Pick a look</legend>
+    <p class="small" id="look-note">It goes on every token here, and in your download.</p>
+    <div class="lookrow" id="looks"></div>
+    <div class="custom" id="custom" role="group" aria-label="Your colours" hidden>
+      <div class="palettes" id="palettes"></div>
+      <div class="pickers" id="pickers"></div>
+      <p class="small">For borders, frames and more, use the <a href="make/">token maker</a>. Looks you save there show up here too.</p>
+    </div>
+  </fieldset>
+
   <form class="controls" id="controls">
     <label class="f-name">Name <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="goblin, wolf, dragon…"></label>
     <label>Type <select id="type"><option value="">All types</option></select></label>
-    <label>Look <select id="look"></select></label>
+    <label>Sort by <select id="sort"><option value="">Name, A to Z</option><option value="type">Creature type</option></select></label>
     <label>Size <select id="size"><option value="256">256 px</option><option value="280">280 px</option><option value="400" selected>400 px</option><option value="512">512 px</option></select></label>
   </form>
   <p class="count" id="count" aria-live="polite">Loading the tokens…</p>
@@ -61,6 +71,7 @@
     <div class="t-facts">
       <h2 id="t-name" tabindex="-1"></h2>
       <p class="t-type" id="t-type"></p>
+      <p class="needs" id="t-needs" hidden></p>
       <div class="acts">
         <button class="tool primary" id="t-get" type="button">Download PNG</button>
         <button class="tool" id="t-copy" type="button">Copy image</button>

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readTokens, findCreatures, makerCrop, creditsText, slug } from '../site/tokens/js/sets.js';
+import { readTokens, findCreatures, byType, makerCrop, creditsText, slug } from '../site/tokens/js/sets.js';
 import { newAddress } from '../site/js/moved.js';
 
 globalThis.location ??= { href: 'https://example.test/tokens/' };
@@ -54,4 +54,12 @@ test('old addresses go to the same place under the new names', () => {
   assert.equal(go('/table', ''), 'pictures/');
   assert.equal(go('/table/tokens/', '?src=x&name=y'), 'tokens/make/?src=x&name=y');
   assert.equal(go('/table/tokens', ''), 'tokens/make/');
+});
+test('sorted by type: the types in order, the names still in theirs, empty types left out', () => {
+  const t = made(), { list } = findCreatures(t.creatures, { set: '5e' });
+  assert.deepEqual(byType(list, t.types).map(([k, l]) => [k, l.map(c => c.name)]),
+    [['Beast', ['Giant Rat', 'Rat']], ['Dragon', ['Black Dragon']], ['Monstrosity', ['Wererat']]]);
+});
+test('every creature has one of the listed types, so none is lost when sorted', () => {
+  assert.deepEqual(list.creatures.filter(c => !list.types.includes(c.type)).map(c => c.name), []);
 });

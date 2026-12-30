@@ -5,7 +5,7 @@ import { search, words } from './search.js';
 import { withLook, lookOff, setLookOff } from './look.js';
 import { SHOWS, LABELS, SETTINGS, SETTING_LABELS, MIN, groupOf, buildShows } from './shows.js';
 import { placesFrom, nearby, alike } from '../../plans/places.js';
-import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
+import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, creditNotice, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 import { thumbProps, rowWidth, boxWidth, watchPictures } from '../../js/thumbs.js';
 
 const $ = s => document.querySelector(s);
@@ -365,6 +365,7 @@ async function renderDetail(st) {
     'Credit isn’t required, but here’s one:';
   const credit = creditLine(d, it);
   $('#d-credit').textContent = credit;
+  creditNotice($('#d-needs'), needsCredit(it) && { credit, licence: lic.name }, say);
   $('#d-copy').onclick = async () => {
     try { await navigator.clipboard.writeText(credit); say('Credit line copied.'); } catch { say('Couldn’t copy: select the text instead.'); }
   };
@@ -388,7 +389,7 @@ async function renderDetail(st) {
     if (!f) return;
     a.href = f.url; a.download = fileName(d.title, d.key, f.preview ? f.ext : ` (${f.name})${f.ext}`);
     a.textContent = f.preview ? `Download preview (${d.tw} px)` : label(f);
-    a.onclick = e => { e.preventDefault(); saveFile(a.href, a.download); };
+    a.onclick = e => { e.preventDefault(); saveFile(a.href, a.download).then(() => { if (needsCredit(it)) say('Saved. Remember: this one needs a credit.'); }); };
   });
   const dlink = $('#d-download');
   // Dragged to the desktop (Chrome, Edge) the picture saves under its title, not a bare number;
