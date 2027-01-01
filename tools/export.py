@@ -155,7 +155,8 @@ def main():
     db = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
     cols = {r["slug"]: dict(r) for r in db.execute("select * from collections")}
-    rows = db.execute("select * from images order by collection, grp, seq").fetchall()
+    written = json.load(open(os.path.join(ROOT, "catalogue", "tags.json")))["tags"]
+    rows = [with_tags(r, written) for r in db.execute("select * from images order by collection, grp, seq")]
 
     out_dir = os.path.join(ROOT, "site", "data")
     os.makedirs(os.path.join(out_dir, "c"), exist_ok=True)
@@ -415,6 +416,15 @@ def file_version(path):
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()[:8]
+
+
+def with_tags(r, written):
+    """A catalogue row with the tags in catalogue/tags.json, if its source gave it none. Done before
+    anything reads the words, so these tags are searched, sorted by, and checked like any others."""
+    r = dict(r)
+    if not (r["tags"] or "").strip() and r["key"] in written:
+        r["tags"] = written[r["key"]]
+    return r
 
 
 def needs_blur(r, marked, show=()):

@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
 import argparse  # noqa: E402
 import json  # noqa: E402
-from export import ROOT, check, choose_copies, download_sizes, file_version, needs_blur, working_life  # noqa: E402
+from export import EXPLICIT, NUDITY, ROOT, check, choose_copies, download_sizes, file_version, needs_blur, with_tags, working_life  # noqa: E402
 
 
 def m(i, group, ok, pixels):
@@ -93,6 +93,25 @@ class Blur(unittest.TestCase):
         for r in rows:
             self.assertRegex(r["key"], r"^C\d{10}$")
             self.assertTrue(r["why"] and r["collection"])
+
+
+class WrittenTags(unittest.TestCase):
+    def test_they_fill_a_gap_but_never_replace_the_sources_own(self):
+        written = {"C1": "dragon; cave"}
+        self.assertEqual(with_tags({"key": "C1", "tags": ""}, written)["tags"], "dragon; cave")
+        self.assertEqual(with_tags({"key": "C1", "tags": None}, written)["tags"], "dragon; cave")
+        self.assertEqual(with_tags({"key": "C1", "tags": "wyrm"}, written)["tags"], "wyrm")
+        self.assertEqual(with_tags({"key": "C2", "tags": ""}, written)["tags"], "")
+
+    def test_the_list_is_well_formed(self):
+        for key, tags in json.load(open(os.path.join(ROOT, "catalogue", "tags.json")))["tags"].items():
+            with self.subTest(key):
+                self.assertRegex(key, r"^C\d+$")
+                each = tags.split("; ")
+                self.assertTrue(all(t and t == t.strip() and ";" not in t for t in each))
+                self.assertEqual(len(each), len(set(each)))
+                # a tag must not blur or hold a picture by accident: blur.json is for that
+                self.assertIsNone(NUDITY.search(tags) or EXPLICIT.search(tags))
 
 
 class OpenLicence(unittest.TestCase):
