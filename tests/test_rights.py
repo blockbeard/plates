@@ -1,5 +1,6 @@
 """python3 -m unittest discover tests   (from the repo root)"""
 
+import json
 import os
 import sys
 import unittest
@@ -46,8 +47,15 @@ class ClassifyArtist(unittest.TestCase):
         self.check({"made_before": 1868}, None, PD_BOTH)
         self.check({"made_before": 1900}, None, None)
         self.check({"us": True}, None, None)               # no year, no answer
-        self.check({"undated": "why"}, 1904, PD_BOTH)
         self.check({}, 1904, None)
+
+    def test_a_birth_date_alone_counts_at_170_years(self):
+        self.check({"born": 1839}, 1896, PD_BOTH)          # Ludwig Klasen
+        self.check({"born": 1856}, 1896, PD_BOTH)
+        self.check({"born": 1857}, 1896, UNKNOWN)          # next January, not this year
+        self.check({"born": 1857}, 1896, PD_BOTH, 2027)
+        self.check({"born": 1839}, None, None)             # no year of publication, no answer
+        self.check({"born": 1839}, 1931, US_PROTECTED)     # however old the artist
 
 
 class Classify(unittest.TestCase):
@@ -82,13 +90,18 @@ class Classify(unittest.TestCase):
         self.check(Facts(None, 1820, "JP", "JP"), PD_BOTH)       # old enough
         self.check(Facts(None, None, None, None), UNKNOWN)
 
-    def test_undated_exception(self):     # Buel's Sea and Land, 1887
-        self.assertEqual(classify(Facts(None, 1887, "US", "US"), 2026).status, UNKNOWN)
-        self.assertEqual(classify(Facts(None, 1887, "US", "US"), 2026, undated_ok=True).status, PD_BOTH)
-        # never for work still in US copyright, work with no year, or an artist known to be protected
-        self.assertEqual(classify(Facts(None, 1931, "US", "US"), 2026, undated_ok=True).status, UNKNOWN)
-        self.assertEqual(classify(Facts(None, None, "US", "US"), 2026, undated_ok=True).status, UNKNOWN)
-        self.assertEqual(classify(Facts(1960, 1887, "GB", "GB"), 2026, undated_ok=True).status, UK_PROTECTED)
+    def test_undated_work_counts_at_150_years(self):
+        self.check(Facts(None, 1876, "US", "US"), PD_BOTH)
+        self.check(Facts(None, 1877, "US", "US"), UNKNOWN, 2027)
+        self.assertEqual(classify(Facts(None, 1877, "US", "US"), 2027).status, PD_BOTH)
+
+    def test_there_are_no_exceptions(self):     # books that were, until January 2027
+        for year in (1887, 1889, 1890, 1897, 1904, 1911):
+            self.assertEqual(classify(Facts(None, year, "US", "US"), 2027).status, UNKNOWN, year)
+        root = os.path.join(os.path.dirname(__file__), "..", "catalogue")
+        for name in ("artists", "collections"):
+            facts = json.load(open(os.path.join(root, name + ".json"), encoding="utf-8"))[name]
+            self.assertFalse([k for k, f in facts.items() if "undated_ok" in f or (name == "artists" and "undated" in f)])
 
     def test_missing_nationality_when_it_matters(self):
         self.check(Facts(1966, 1925, None, "US"), UNKNOWN)

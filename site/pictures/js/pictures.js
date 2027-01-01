@@ -1,8 +1,9 @@
 // Pictures: the front (search, categories, collections), the results, and a page for each picture.
 // One page; the address holds the state (?q=troll&c=kittelsen, ?t=dragon, ?all=1, ?i=C1010000333),
 // so every view can be linked to and the back button works.
-import { search, words } from './search.js';
-import { withLook, lookOff, setLookOff } from './look.js';
+import { words } from './search.js';
+import { lookOff, setLookOff } from './look.js';
+import { ask } from './ask.js';
 import { SHOWS, LABELS, SETTINGS, SETTING_LABELS, MIN, groupOf, buildShows } from './shows.js';
 import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, creditNotice, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
@@ -84,17 +85,17 @@ const scrolls = new Map();
 function saveScroll() { scrolls.set(location.search, scrollY); }
 
 // --- browse --------------------------------------------------------------------------------
-let shown = [], showing = 0, byWord = 0, lastQueryKey = null, cached = null, autoLoads = 0;
+const PICKED = 0, WORD = 1, LOOK = 2;
+let shown = [], showing = 0, byWord = 0, picks = 0, lastQueryKey = null, cached = null, autoLoads = 0;
 
 function results(st) {
   // search, then the facets; each facet's counts ignore its own choice
   const key = st.q + (D.look && !lookOff() ? '\u0000look' : '');       // again once the look tables arrive
   if (key !== lastQueryKey) {
-    const r = search(D.index, D.vocab, st.q);
-    if (r.hits) {
-      const l = withLook(lookOff() ? null : D.look, st.q, r.hits);
-      cached = { list: [...l.hits.map(([i, s]) => [D.docs[i], s, false]), ...l.looked.map(([i, s]) => [D.docs[i], s, true])], widened: r.widened };
-    } else cached = { list: D.docs.map(d => [d, 0, false]), widened: [] };
+    // each: [picture, score, how it was found]: PICKED for a token, by WORD, or by LOOK
+    const r = ask(D, lookOff() ? null : D.look, st.q);
+    cached = { ...r, list: r.hits ? [...r.chosen.map(id => [D.byId.get(id), 0, PICKED]), ...r.hits.map(([i, s]) => [D.docs[i], s, WORD]), ...r.looked.map(([i, s]) => [D.docs[i], s, LOOK])]
+      : D.docs.map(d => [d, 0, WORD]) };
     lastQueryKey = key;
   }
   const has = (f, d) => (f.many ? f.of(d).includes(st[f.key]) : f.of(d) === st[f.key]);
@@ -102,9 +103,9 @@ function results(st) {
   const all = cached.list.filter(([d]) => pass(d));
   const best = st.q || st.t || st.e;                                  // "Best match" means something
   const sort = (st.sort === 'rel' && !best ? '' : st.sort) || (best ? 'rel' : 'mix');
-  // word matches first, then the ones that only look like it, each sorted among themselves
-  const list = [false, true].flatMap(byLook => {
-    const part = all.filter(x => x[2] === byLook);
+  // the ones chosen for a token, then word matches, then the ones that only look like it, each sorted among themselves
+  const list = [PICKED, WORD, LOOK].flatMap(how => {
+    const part = all.filter(x => x[2] === how);
     if (sort === 'rel' && !st.q) { const at = placeIn(st.t || st.e); return part.sort((a, b) => at.get(a[0].order) - at.get(b[0].order)); }
     if (sort === 'mix') return mixed(part);
     if (sort === 'col') return part.sort((a, b) => colRank(a[0]) - colRank(b[0]) || a[0].order - b[0].order);
@@ -117,7 +118,7 @@ function results(st) {
     for (const [d] of cached.list) if (pass(d, f.key)) for (const v of f.many ? f.of(d) : [f.of(d)]) m.set(v, (m.get(v) || 0) + 1);
     counts[f.key] = m;
   }
-  return { list: list.map(x => x[0]), byWord: list.filter(x => !x[2]).length, counts, widened: cached.widened, sort };
+  return { list: list.map(x => x[0]), picks: list.filter(x => x[2] === PICKED).length, byWord: list.filter(x => x[2] !== LOOK).length, counts, widened: cached.widened, artist: cached.artist, text: cached.text, without: cached.without, sort };
 }
 
 // A category's own order: the plainest matches first, and wide pictures first for places.
@@ -204,6 +205,9 @@ function card(d, st, small = false) {
 function showMore(st) {
   const grid = $('#grid'), next = shown.slice(showing, showing + PAGE);
   next.forEach((d, n) => {
+    if (picks && showing + n === 0) grid.append(h('li', { class: 'bylook' }, h('h2', { text: 'Chosen for tokens' }),
+      h('p', {}, 'The pictures on ', h('a', { href: '../tokens/', text: 'the Tokens page' }), ' for this creature, or the nearest to it.')));
+    if (picks && showing + n === picks && byWord > picks) grid.append(h('li', { class: 'bylook' }, h('h2', { text: 'By title and tag' })));
     if (st.q && showing + n === byWord) grid.append(h('li', { class: 'bylook' }, h('h2', { text: byWord ? 'These look like it' : `Pictures that look like “${st.q}”` }),
       h('p', { text: 'Matched by what the picture looks like, not by its title, so expect a few surprises. ' },
         h('button', { type: 'button', class: 'quiet', text: 'Hide these', onclick: () => chooseLook(true) }))));
@@ -218,20 +222,22 @@ function renderBrowse(st) {
   renderFacets(st, r.counts);
   $('#sort').value = r.sort;
   $('#sort').querySelector('[value=rel]').disabled = !st.q && !st.t && !st.e;
-  shown = r.list; byWord = r.byWord; showing = 0; autoLoads = 0;
+  shown = r.list; byWord = r.byWord; picks = r.picks; showing = 0; autoLoads = 0;
   $('#grid').textContent = '';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
   if (st.q) {
-    const looked = n - byWord;
+    const looked = n - byWord, asked = r.without?.length ? r.text : st.q;
+    if (r.without?.length) sum.append(`Nothing for “${st.q}”, so this leaves out “${r.without.join(' ')}”. `);
     if (byWord || !looked) {
-      sum.append(h('b', { text: nf.format(byWord) }), ` ${byWord === 1 ? 'picture' : 'pictures'} for “${st.q}”`);
+      sum.append(h('b', { text: nf.format(byWord) }), ` ${byWord === 1 ? 'picture' : 'pictures'} for “${asked}”`);
       if (r.widened.length) {
         const q = words(st.q);
         const also = [...new Set(r.widened.flatMap(g => g.names))].filter(n => !q.includes(words(n).join(' '))).slice(0, 6);
         sum.append(h('span', { class: 'also', text: `, also searching for ${also.join(', ')}…` }));
       }
       if (looked) sum.append(`. Then ${nf.format(looked)} more that ${looked === 1 ? 'looks' : 'look'} like it.`);
-    } else sum.append(`No titles or tags match “${st.q}”, but `, h('b', { text: nf.format(looked) }), ` ${looked === 1 ? 'picture looks' : 'pictures look'} like it`);
+    } else sum.append(`No titles or tags match “${asked}”, but `, h('b', { text: nf.format(looked) }), ` ${looked === 1 ? 'picture looks' : 'pictures look'} like it`);
+    if (r.artist && r.text) sum.append(`${/[.]$/.test(sum.textContent) ? '' : '.'} Only ${r.artist}’s pictures.`);
     if (lookOff()) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: 'Also search by look', onclick: () => chooseLook(false) }));
   } else sum.append(h('b', { text: nf.format(n) }), n === D.docs.length ? ' public-domain pictures' : ` of ${nf.format(D.docs.length)} pictures`);
 
@@ -244,7 +250,7 @@ function renderBrowse(st) {
 
   if (!n) {
     $('#grid').append(h('li', { class: 'empty', style: 'height:auto;width:100%' },
-      st.q ? `Nothing matches “${st.q}”${FACETS.some(f => st[f.key]) ? ' with these filters' : ''}. Try a broader word (creature rather than owlbear), or the artist’s name.`
+      st.q ? `Nothing matches “${st.q}”${FACETS.some(f => st[f.key]) ? ' with these filters' : ''}. Try a broader word (dragon rather than wyrmling), or the artist’s name.`
         : 'Nothing matches these filters.'));
     $('#more-wrap').hidden = true;
     return;

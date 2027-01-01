@@ -24,12 +24,11 @@ the US**:
 
 - **UK:** the artist died more than 70 years ago.
 - **US:** first published before 1932 (the cutoff moves every 1 January).
-- **A missing fact keeps a picture out, never lets one in**, with three exceptions. An undated plate
-  counts as published the year its artist died; unsigned work is left out unless it's very old.
-  The exceptions are J. W. Buel's *Sea and Land* (1887), about 70 drawings lent for two surveys
-  of Scottish castles and churches (1887–1897), and building plans from three books, all explained
-  on the Rights page. Joint authors, government surveys and American books have their facts in
-  `catalogue/artists.json`.
+- **No exceptions.** An undated plate counts as published the year its artist died. When the
+  artist's death date can't be found, the picture is left out unless the artist was born at least 170
+  years ago or, with no dates at all (unsigned work included), it was made at least 150 years ago.
+  The Rights page gives the odds behind those numbers. Joint authors, government surveys and American
+  books have their facts in `catalogue/artists.json`.
 - **The scan must be free too:** released as CC0 or the Public Domain Mark, tagged public domain
   on Wikimedia Commons, or bought from a seller who allows any use. A scan offered only with
   conditions (CC BY, say) is left out even when the picture is old.
