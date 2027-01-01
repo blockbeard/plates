@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chosen, only, toggle, matches } from '../site/js/filters.js';
+import { cameFrom, backLink } from '../site/pictures/js/back.js';
 import { direction, guardSliders } from '../site/js/touch.js';
 import { slips, nearest, suggest } from '../site/pictures/js/spell.js';
 import { startTurn, turned, twoFingers, SLACK } from '../site/tokens/make/js/turn.js';
@@ -63,4 +64,21 @@ test('two fingers turn the art, but not for the small twist in a pinch', () => {
   turned(u, 179, 0); assert.equal(turned(u, -151, 0), 31);
   assert.equal(turned(startTurn(0), 90, 170), -108);
   assert.deepEqual(twoFingers(new Map([[1, { x: 0, y: 0 }], [2, { x: 0, y: 10 }]])), { d: 10, a: 90 });
+});
+
+test('a picture opened from Tokens or Plans goes back there', () => {
+  const at = 'https://x.test/pictures/?i=C1';
+  assert.deepEqual(cameFrom(at, 'https://x.test/tokens/?c=orc'), { url: 'https://x.test/tokens/?c=orc', name: 'the tokens' });
+  assert.equal(cameFrom(at, 'https://x.test/plans/?p=hatra').name, 'the plan');
+  assert.equal(cameFrom(at, 'https://x.test/plans/index.html').name, 'the plans');
+  for (const no of ['', 'https://x.test/', 'https://x.test/tokens/make/', 'https://x.test/pictures/?q=orc', 'https://other.test/tokens/'])
+    assert.equal(cameFrom(at, no), null, no);
+});
+
+test('the back link only says results when there are some', () => {
+  const origin = { url: '/tokens/', name: 'the tokens' };
+  assert.deepEqual(backLink({ results: true, origin, collection: 'Goya' }), { text: '← Back to the results', how: 'results' });
+  assert.deepEqual(backLink({ origin, collection: 'Goya' }), { text: '← Back to the tokens', how: 'origin' });
+  assert.deepEqual(backLink({ collection: 'Goya' }), { text: '← All of Goya', how: 'collection' });
+  assert.equal(backLink({}).how, 'all');
 });

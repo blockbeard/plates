@@ -304,7 +304,9 @@ function wire() {
   const dlg = $('#dlg'), img = $('#t-img');
   $('#t-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { showing++; cards.get(open?.id)?.querySelector('.card').focus({ preventScroll: true }); });
+  // off to the picture's page: remember the creature, so coming back finds it open again
+  $('#t-page').addEventListener('click', e => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.button)) history.replaceState({ open: open.id }, ''); });
+  dlg.addEventListener('close', () => { if (history.state?.open) history.replaceState(null, ''); showing++; cards.get(open?.id)?.querySelector('.card').focus({ preventScroll: true }); });
   $('#t-get').addEventListener('click', () => { const p = img._png; if (p) { download(new Blob([p.bytes], { type: 'image/png' }), p.name); say(`${open.name} saved.${$('#t-needs').hidden ? '' : ' It needs a credit.'}`); } });
   $('#t-copy').addEventListener('click', async () => {
     const p = img._png; if (!p) return;
@@ -338,4 +340,6 @@ function wire() {
     e.preventDefault(); go({ ...readState(), set: s.key }, { replace: false });
   } }, s.name, ' ', h('span', { class: 'n', text: String(S.creatures.filter(c => c.sets.includes(s.key)).length) }))));
   wire(); render(); redraw();
+  const left = S.byId.get(history.state?.open);      // back from its picture's page
+  if (left) { cards.get(left.id)?.scrollIntoView({ block: 'center' }); openCard(left); }
 })();

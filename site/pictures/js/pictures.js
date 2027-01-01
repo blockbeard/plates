@@ -8,6 +8,7 @@ import { SHOWS, LABELS, SETTINGS, SETTING_LABELS, MIN, groupOf, buildShows } fro
 import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, creditNotice, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 import { thumbProps, rowWidth, boxWidth, watchPictures } from '../../js/thumbs.js';
+import { cameFrom, backLink } from './back.js';
 import { chosen, only, toggle, matches } from '../../js/filters.js';
 import { onTouch, putAway, tapped, settled } from '../../js/touch.js';
 
@@ -79,7 +80,10 @@ function go(st, { replace = false } = {}) {
   if (url === location.pathname + location.search) return render();
   if (!replace) saveScroll();
   // opening a picture from a list remembers so, and "Back to the results" then goes back for real
-  const state = replace ? history.state : { fromList: !!st.i && !readState().i };
+  const was = readState(), state = replace ? history.state : { fromList: !!st.i && !was.i };
+  // from picture to picture: still remember the Tokens or Plans page the first one was opened from
+  const o = history.state?.origin;
+  if (!replace && o && st.i && was.i) state.origin = { ...o, steps: o.steps && o.steps + 1 };
   history[replace ? 'replaceState' : 'pushState'](state, '', url);
   render();
 }
@@ -332,10 +336,18 @@ function stepLinks(st, d) {
 }
 
 // --- one picture ---------------------------------------------------------------------------
+/** Where the back link goes: the results if there are any, or the page or collection it came from. */
+function backWay(st, d) {
+  const back = { ...st, i: '' }, origin = history.state?.origin, name = d && D.bySlug.get(d.slug)?.name;
+  const w = backLink({ results: !isFront(back), origin, collection: name });
+  const to = w.how === 'results' ? back : w.how === 'collection' ? { c: d.slug } : {};
+  return { ...w, to, origin, href: w.how === 'origin' ? origin.url : urlFor(to) };
+}
 async function renderDetail(st) {
   const d = D.byId.get(+st.i.slice(1));
   const back = { ...st, i: '' };
-  $('#back').href = urlFor(back);
+  const way = backWay(st, d);
+  $('#back').href = way.href; $('#back').textContent = way.text;
   $('#detail').classList.toggle('missing', !d);
   if (!d) {
     document.title = 'Not found · Pictures · Plates';
@@ -558,13 +570,19 @@ function wire() {
   });
   $('#back').addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const st = readState(), way = backWay(st, D.byId.get(+st.i.slice(1)));
+    if (way.how === 'origin' && !way.origin.steps) return;     // opened in a tab of its own: follow the link
     e.preventDefault();
-    if (history.state?.fromList) history.back(); else go({ ...readState(), i: '' });
+    if (way.how === 'origin') history.go(-way.origin.steps);   // really back, to the same place on that page
+    else if (history.state?.fromList) history.back(); else go(way.to);
   });
   $('#d-unblur').addEventListener('click', () => { $('#d-img').parentElement.classList.remove('blurred'); $('#d-unblur').hidden = true; });
 }
 
 (async () => {
+  // opened by a link on Tokens or Plans: the back link goes there
+  const origin = !history.state && readState().i && cameFrom(location.href, document.referrer);
+  if (origin) history.replaceState({ origin: { ...origin, steps: history.length > 1 ? 1 : 0 } }, '');
   wire();
   try { await load(); } catch (e) {
     console.error(e);
