@@ -203,9 +203,11 @@ def main():
     # Blurring is per picture too: if any copy's words say nudity, every copy is blurred. Nudity's
     # label wins where copies differ.
     group_of = {m["id"]: m["group"] for m in members}
+    # 'show' covers every copy too: one copy named there stops all their words counting.
+    shown = {group_of[r["id"]] for r in rows if r["id"] in group_of and r["key"] in args.show}
     blur_groups = {}
     for r in rows:
-        why = r["id"] in group_of and needs_blur(r, args.blur, args.show)
+        why = r["id"] in group_of and needs_blur(r, args.blur, {r["key"]} if group_of[r["id"]] in shown else ())
         if why:
             g = group_of[r["id"]]
             blur_groups[g] = min(why, blur_groups.get(g, why))

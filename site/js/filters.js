@@ -7,3 +7,5 @@ export const only = v => (v && !v.includes(SEP) ? v : '');
 export const toggle = (v, x) => { const has = chosen(v); return (has.includes(x) ? has.filter(y => y !== x) : [...has, x]).join(SEP); };
 /** Does one of this thing's values match one of the choices? */
 export function matches(v, values) { const want = chosen(v); return values.some(x => want.includes(x)); }
+/** Does this thing have every choice? For tags, where a second one narrows. */
+export function matchesAll(v, values) { return chosen(v).every(x => values.includes(x)); }

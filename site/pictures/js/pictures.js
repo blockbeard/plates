@@ -5,11 +5,12 @@ import { words } from './search.js';
 import { lookOff, setLookOff } from './look.js';
 import { ask } from './ask.js';
 import { SHOWS, LABELS, SETTINGS, SETTING_LABELS, MIN, groupOf, buildShows } from './shows.js';
+import { buildTags, findTags, spread, tagKey } from './tags.js';
 import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, creditNotice, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 import { thumbProps, rowWidth, boxWidth, watchPictures } from '../../js/thumbs.js';
 import { cameFrom, backLink } from './back.js';
-import { chosen, only, toggle, matches } from '../../js/filters.js';
+import { chosen, only, toggle, matches, matchesAll } from '../../js/filters.js';
 import { onTouch, putAway, tapped, settled } from '../../js/touch.js';
 
 const $ = s => document.querySelector(s);
@@ -36,6 +37,8 @@ function say(msg) {
 }
 
 let shows = null;       // each category's pictures and tile (shows.js)
+let tagged = null;      // every picture's tags (tags.js), worked out when first wanted
+const T = () => tagged ||= buildTags(D.docs);
 
 // --- data ----------------------------------------------------------------------------------
 async function load() {
@@ -49,6 +52,8 @@ const FACETS = [
   { key: 't', title: 'Shows', of: d => shows.of[d.order], many: true, label: v => LABELS[v] || v, order: 'count', top: 10,
     skip: v => SETTINGS.includes(v) },                                  // listed under Setting instead; ?t=castle still works
   { key: 'e', title: 'Setting', of: d => shows.setting[d.order], many: true, label: v => SETTING_LABELS[v] || v, order: 'fixed', fixed: SETTINGS },
+  // several tags narrow: the pictures that have them all
+  { key: 'g', title: 'Tags', of: d => T().of[d.order], many: true, every: true, label: v => T().label.get(v) || v, order: 'count', top: 12, find: 'Find a tag' },
   { key: 'c', title: 'Collection', of: d => d.slug, label: v => D.bySlug.get(v)?.name || v, order: 'count' },
   { key: 'a', title: 'Artist', of: d => d.artist || '', label: v => v || 'Unknown', order: 'count', top: 12 },
   { key: 'b', title: 'Book or series', of: d => d.book || '', label: v => v || 'Loose plates', order: 'count', top: 10, only: st => !!st.c },
@@ -105,7 +110,7 @@ function results(st) {
       : D.docs.map(d => [d, 0, WORD]) };
     lastQueryKey = key;
   }
-  const has = (f, d) => matches(st[f.key], f.many ? f.of(d) : [f.of(d)]);
+  const has = (f, d) => (f.every ? matchesAll : matches)(st[f.key], f.many ? f.of(d) : [f.of(d)]);
   const pass = (d, skip) => FACETS.every(f => f.key === skip || !st[f.key] || has(f, d));
   const all = cached.list.filter(([d]) => pass(d));
   const kind = only(st.t) || (st.t ? '' : only(st.e)), best = st.q || kind;   // "Best match" means something
@@ -122,7 +127,8 @@ function results(st) {
   const counts = {};
   for (const f of FACETS) {
     const m = new Map();
-    for (const [d] of cached.list) if (pass(d, f.key)) for (const v of f.many ? f.of(d) : [f.of(d)]) m.set(v, (m.get(v) || 0) + 1);
+    // a filter that narrows counts what each further choice would leave
+    for (const [d] of cached.list) if (pass(d, f.every ? '' : f.key)) for (const v of f.many ? f.of(d) : [f.of(d)]) m.set(v, (m.get(v) || 0) + 1);
     counts[f.key] = m;
   }
   return { list: list.map(x => x[0]), picks: list.filter(x => x[2] === PICKED).length, byWord: list.filter(x => x[2] !== LOOK).length, counts, widened: cached.widened, artist: cached.artist, text: cached.text, without: cached.without, maybe: cached.maybe, anywhere: cached.list.length, sort };
@@ -175,7 +181,8 @@ function renderFacets(st, counts) {
   for (const f of FACETS) {
     if (f.only && !f.only(st) && !st[f.key]) continue;
     const m = counts[f.key];
-    let vals = [...m.keys()].filter(v => !f.skip?.(v));
+    const total = f.every ? shown.length : 0;              // a tag every result has wouldn't narrow anything
+    let vals = [...m.keys()].filter(v => !f.skip?.(v) && !(total && m.get(v) === total));
     if (f.order === 'count') vals.sort((a, b) => m.get(b) - m.get(a) || String(f.label(a)).localeCompare(f.label(b)));
     else if (f.order === 'value') vals.sort((a, b) => (+a || 9999) - (+b || 9999));
     else vals = f.fixed.filter(v => m.has(v));
@@ -185,12 +192,19 @@ function renderFacets(st, counts) {
     const many = f.top && vals.length > f.top && !box.dataset['all' + f.key];
     const list = many ? vals.slice(0, f.top) : vals;
     list.unshift(...mine.filter(v => !list.includes(v)));      // a chosen one is never hidden
+    const pick = v => go(orAll({ ...st, [f.key]: toggle(st[f.key], v), i: '' }));
+    const item = v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(mine.includes(v)), 'data-fk': f.key, 'data-fv': v, onclick: () => pick(v) },
+      h('span', { text: f.label(v) }), h('span', { class: 'n', text: nf.format(m.get(v) || 0) })));
+    const ul = h('ul', {}, list.map(item));
     const det = h('details', { class: 'facet', 'data-k': f.key, open: !narrow || opened.has(f.key) || null },
       h('summary', {}, h('h2', { text: f.title })),
-      h('ul', {}, list.map(v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(mine.includes(v)), 'data-fk': f.key, 'data-fv': v,
-        onclick: () => go(orAll({ ...st, [f.key]: toggle(st[f.key], v), i: '' })) },
-      h('span', { text: f.label(v) }), h('span', { class: 'n', text: nf.format(m.get(v) || 0) }))))),
-      many ? h('button', { class: 'all', type: 'button', onclick: () => { box.dataset['all' + f.key] = '1'; renderFacets(st, counts); } },
+      f.find && many ? finder(f.find, text => {
+        const found = text ? findTags(T(), text, m).slice(0, 30) : list;
+        ul.replaceChildren(...(found.length ? found.map(item) : [h('li', { class: 'none', text: 'None of these pictures has a tag like that.' })]));
+        return found[0];
+      }, v => pick(v)) : null,
+      ul,
+      many && !f.find ? h('button', { class: 'all', type: 'button', onclick: () => { box.dataset['all' + f.key] = '1'; renderFacets(st, counts); } },
         `All ${vals.length}`) : null);
     box.append(det);
   }
@@ -200,6 +214,15 @@ function renderFacets(st, counts) {
       || box.querySelector('.chip') || btns[0];
     to?.focus({ preventScroll: true });
   }
+}
+
+/** A box that finds a tag as you type. look(text) redraws the list and returns the first one found,
+    which Enter chooses. */
+function finder(name, look, choose) {
+  let first;
+  return h('input', { type: 'search', class: 'finder', placeholder: name, 'aria-label': name, autocomplete: 'off', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'search',
+    oninput: e => { first = look(e.target.value.trim()); },
+    onkeydown: e => { if (e.key !== 'Enter') return; e.preventDefault(); putAway(e.target); if (e.target.value.trim() && first) choose(first); } });
 }
 
 function card(d, st, small = false) {
@@ -231,10 +254,11 @@ const meant = (st, q) => h('span', {}, 'Did you mean ', h('button', { type: 'but
 
 function renderBrowse(st) {
   const r = results(st);
+  shown = r.list;
   renderFacets(st, r.counts);
   $('#sort').value = r.sort;
   $('#sort').querySelector('[value=rel]').disabled = !st.q && !only(st.t) && !only(st.e);
-  shown = r.list; byWord = r.byWord; picks = r.picks; showing = 0; autoLoads = 0;
+  byWord = r.byWord; picks = r.picks; showing = 0; autoLoads = 0;
   $('#grid').textContent = '';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
   if (st.q) {
@@ -279,6 +303,7 @@ function renderBrowse(st) {
 
 // --- the front ----------------------------------------------------------------------------
 const FIRST = 24;      // collections listed before "All collections"
+const TAGS = 48;       // tags listed at first, and the most added at a time after that
 // Tiles are about 170 px wide (44% of a phone). Asking for a little less lets upright pictures use
 // their small copy too: the front has some 50 of them, and a tile is only a signpost.
 function renderFront() {
@@ -296,6 +321,7 @@ function renderFront() {
         h('span', { class: 'label' }, h('span', { text: LABELS[t] }), ' ', h('span', { class: 'n', text: nf.format(shows.lists.get(t).length) })))));
     }))));
   }
+  renderTags();
   const n = new Map();
   for (const d of D.docs) n.set(d.slug, (n.get(d.slug) || 0) + 1);
   const cols = [...n.keys()].sort((a, b) => n.get(b) - n.get(a) || a.localeCompare(b));
@@ -307,6 +333,24 @@ function renderFront() {
     const rest = items(cols.slice(FIRST));
     $('#cols').append(...rest); more.hidden = true; rest[0].querySelector('a').focus();
   };
+}
+/** The front's tags: those used across the most collections, and a box that finds any of them. */
+function renderTags() {
+  const tiles = new Set(SHOWS.flatMap(g => g.terms).map(tagKey));
+  const all = spread(T(), D.docs, { skip: k => tiles.has(k) }), ul = $('#tag-list'), more = $('#tags-more');
+  let upTo = TAGS;
+  const link = k => h('li', {}, follow({ g: k }, h('a', {}, T().label.get(k), ' ', h('span', { class: 'n', text: nf.format(T().n.get(k)) }))));
+  const draw = (keys = all.slice(0, upTo)) => ul.replaceChildren(...keys.map(link));
+  const rest = () => { more.hidden = upTo >= all.length; };
+  draw(); rest();
+  more.onclick = () => { const at = upTo; upTo += TAGS * 2; draw(); rest(); ul.children[at]?.querySelector('a').focus(); };
+  $('#tag-find').replaceWith(finder('Find a tag', text => {
+    if (!text) { draw(); rest(); return undefined; }
+    const found = findTags(T(), text).slice(0, 60);
+    draw(found); more.hidden = true;
+    if (!found.length) ul.append(h('li', { class: 'none', text: 'No tag like that. The search box at the top looks at titles too.' }));
+    return found[0];
+  }, k => go({ g: k })));
 }
 /** A real link that also works without leaving the page. */
 function follow(st, a) {
@@ -444,7 +488,8 @@ async function renderDetail(st) {
 
   const desc = $('#d-desc'); desc.hidden = !it.description; desc.textContent = it.description || '';
   const tags = $('#d-tags'); tags.textContent = '';
-  for (const t of it.tags.slice(0, 16)) tags.append(h('a', { href: urlFor({ q: t }), text: t, onclick: e => { e.preventDefault(); go({ q: t }); } }));
+  // to everything else with the tag; if nothing else has it, a search for its words
+  for (const t of it.tags.slice(0, 16)) { const k = tagKey(t); tags.append(follow(T().n.get(k) > 1 ? { g: k } : { q: t }, h('a', { text: t }))); }
 
   // A picture of a place we hold plans of: everything else of that place, from any collection.
   const pl = it.place && (await drawer())?.bySlug.get(it.place), isPlan = pl && pl.plans.some(x => x.id === d.id);
@@ -498,7 +543,7 @@ async function render() {
     lastDetail = st.i; return;
   }
   const names = (v, of) => chosen(v).map(of).filter(Boolean).join(', ');
-  document.title = [st.q, names(st.t, v => LABELS[v]), names(st.e, v => SETTING_LABELS[v]), names(st.c, v => D.bySlug.get(v)?.name), 'Pictures', 'Plates'].filter(Boolean).join(' · ');
+  document.title = [st.q, names(st.t, v => LABELS[v]), names(st.e, v => SETTING_LABELS[v]), names(st.g, v => T().label.get(v)), names(st.c, v => D.bySlug.get(v)?.name), 'Pictures', 'Plates'].filter(Boolean).join(' · ');
   settled();
   if (front) {
     renderFront(); lastDetail = null;

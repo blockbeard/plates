@@ -1,5 +1,5 @@
 {
- "_about": "Pictures blurred by eye because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Those with kind 'sensitive' are blurred for another reason, given in 'why', and the site says so. 'show' lists pictures the rule would blur by a word (a Venus flytrap) that show nothing. Keyed by apelles key (C + image id). Blurring covers every copy of the picture.",
+ "_about": "Pictures blurred by eye because their words don't say nudity, so the NUDITY rule in tools/export.py misses them. Those with kind 'sensitive' are blurred for another reason, given in 'why', and the site says so. 'show' lists pictures the rule would blur by a word (a Venus flytrap) that show nothing. Keyed by apelles key (C + image id). Both cover every copy of the picture.",
  "images": [
   {
    "key": "C1034000201",
@@ -2388,46 +2388,16 @@
    "kind": "sensitive"
   },
   {
-   "key": "C1001000056",
-   "collection": "rackham",
-   "title": "Dragon of the Hesperides",
-   "why": "nude figure by the dragon"
-  },
-  {
-   "key": "C1001000060",
-   "collection": "rackham",
-   "title": "Fairy Wife",
-   "why": "a bare-chested fairy"
-  },
-  {
-   "key": "C1001000063",
-   "collection": "rackham",
-   "title": "Goblin Thieves",
-   "why": "nude figures on the rocks"
-  },
-  {
    "key": "C1001000120",
    "collection": "rackham",
    "title": "Daphne, root-bound",
    "why": "bare-breasted woman"
   },
   {
-   "key": "C1001000122",
-   "collection": "rackham",
-   "title": "Fair Ligea",
-   "why": "bare-breasted siren"
-  },
-  {
    "key": "C1001000125",
    "collection": "rackham",
    "title": "Huntress Dian",
    "why": "bare-breasted huntress"
-  },
-  {
-   "key": "C1001000131",
-   "collection": "rackham",
-   "title": "Sabrina fair",
-   "why": "bare-breasted water spirit"
   },
   {
    "key": "C1001000140",
@@ -2446,12 +2416,6 @@
    "collection": "rackham",
    "title": "Appear, flickering fire",
    "why": "nude figure in the flames"
-  },
-  {
-   "key": "C1001000429",
-   "collection": "rackham",
-   "title": "Fasolt seizes Freia",
-   "why": "bare-breasted goddess"
   },
   {
    "key": "C1001000431",
@@ -2506,12 +2470,6 @@
    "collection": "rackham",
    "title": "Warning is true",
    "why": "nude swimmers"
-  },
-  {
-   "key": "C1001000566",
-   "collection": "rackham",
-   "title": "Clerk Colville",
-   "why": "bare-breasted mermaid"
   },
   {
    "key": "C1001000579",
@@ -2623,12 +2581,6 @@
    "why": "bare-breasted mermaid"
   },
   {
-   "key": "C1002000116",
-   "collection": "goble",
-   "title": "A great many ghosts",
-   "why": "a nude figure under the tree"
-  },
-  {
    "key": "C1002000133",
    "collection": "goble",
    "title": "She came to the upper world",
@@ -2657,12 +2609,6 @@
    "collection": "goble",
    "title": "A water-baby, sitting on the white sand",
    "why": "nude children"
-  },
-  {
-   "key": "C1002000334",
-   "collection": "goble",
-   "title": "Fairies brought her a pretty pair of wings",
-   "why": "a nude fairy"
   },
   {
    "key": "C1002000336",
@@ -2755,6 +2701,84 @@
    "collection": "rarer-monsters",
    "title": "Venus flytrap in flower",
    "why": "a plant"
+  },
+  {
+   "key": "C1027000239",
+   "collection": "dore",
+   "title": "Astronomy for amateurs (1904)",
+   "why": "two clothed figures in a wood"
+  },
+  {
+   "key": "C1002000359",
+   "collection": "goble",
+   "title": "Aeneas & Achates meeting Venus",
+   "why": "everyone is clothed"
+  },
+  {
+   "key": "C1012000392",
+   "collection": "haeckel",
+   "title": "Haeckel Blastoidea",
+   "why": "sea creatures"
+  },
+  {
+   "key": "C1014000819",
+   "collection": "hj-ford",
+   "title": "The Violet Fairy Book - Facing page 196",
+   "why": "she is clothed"
+  },
+  {
+   "key": "C1010000304",
+   "collection": "kittelsen",
+   "title": "Huldra - The Wood Nymph",
+   "why": "she is clothed"
+  },
+  {
+   "key": "C1010000305",
+   "collection": "kittelsen",
+   "title": "Huldra - The Wood Nymph",
+   "why": "she is clothed"
+  },
+  {
+   "key": "C1153000166",
+   "collection": "milo-winter",
+   "title": "Hercules tells the nymphs his story",
+   "why": "everyone is clothed"
+  },
+  {
+   "key": "C1153000033",
+   "collection": "milo-winter",
+   "title": "Proserpina and the sea nymphs",
+   "why": "only bare backs and shoulders, under long hair"
+  },
+  {
+   "key": "C1062000398",
+   "collection": "monster-finds",
+   "title": "Faun and nymph",
+   "why": "a bare-chested faun and a clothed woman"
+  },
+  {
+   "key": "C1044000289",
+   "collection": "naturen-bloeme",
+   "title": "Nereide (sea-nymph)",
+   "why": "a bestiary's sea creature"
+  },
+  {
+   "key": "C1001000014",
+   "collection": "rackham",
+   "title": "Venus & the Cat",
+   "why": "she is clothed; the statue behind her is tiny"
+  },
+  {
+   "key": "C1001000138",
+   "collection": "rackham",
+   "title": "Wood nymphs",
+   "why": "everyone is clothed"
+  },
+  {
+   "key": "C1001000611",
+   "collection": "rackham",
+   "title": "Ariel, like water-nymph",
+   "why": "Ariel is clothed"
   }
  ]
 }
