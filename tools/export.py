@@ -440,9 +440,7 @@ def check(r, f, args):
         return (("no file", "no picture file") if not os.path.exists(os.path.join(args.thumbs, r["key"] + ".webp"))
                 else ("ok", lic, lic))
     says = getattr(args, "artists", {}).get(r["artist"] or "") if not death_year(r["artist_dates"]) else None
-    v = (classify_artist(says, r["year"], args.year) if says else None) or classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year,
-                 # the exception is for work with no dates at all, never for dates this can't read
-                 bool(f.get("undated_ok")) and not (r["artist_dates"] or "").strip())
+    v = (classify_artist(says, r["year"], args.year) if says else None) or classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year)
     if v.status != PD_BOTH:
         return (v.status, f"{v.status}: {v.reason}" + (f"; free from 1 January {v.free_from}" if v.free_from else ""))
     s = scan_ok(r["image_licence"], f["scan"])

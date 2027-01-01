@@ -17,9 +17,15 @@ from typing import Optional
 
 PD_BOTH, UK_PROTECTED, US_PROTECTED, UNKNOWN = "pd-both", "uk-protected", "us-protected", "unknown"
 
-# Work made this many years before the build with no known author dates is assumed free: even an
-# illustrator aged 15 at the time would have died more than 70 years ago.
-OLD_WORK_YEARS = 156
+# When the artist's death date can't be found, two tests, with no exceptions. Both ask whether someone
+# could still have been alive 70 years ago. The youngest contributor to our own books whose dates we
+# know was 20 when the book came out, so work made 150 years before the build is by someone born at
+# least 170 years before it. In the Office for National Statistics' cohort life tables (England and
+# Wales, 2022-based), of people aged 20 in 1877 about 1 man in 5,200 and 1 woman in 740 were alive at
+# the start of 1957. People live longer as time goes on: look at the odds again by 2037.
+YOUNGEST = 20
+OLD_WORK_YEARS = 150                            # neither date known: the work is at least this old
+OLD_BIRTH_YEARS = OLD_WORK_YEARS + YOUNGEST     # only the birth known: born at least this long ago
 
 
 @dataclass
@@ -50,7 +56,7 @@ GOVERNMENT_TERM = {"GB": 50, "IN": 60}      # years from publication (Crown copy
 
 def classify_artist(says: dict, year: Optional[int], build_year: int) -> Optional[Verdict]:
     """For a credit listed in catalogue/artists.json: joint authors, a government survey, an American
-    book. None when its facts don't settle it, and classify() decides as for anyone else. Every
+    book, an artist whose birth is known but not their death. None when its facts don't settle it, and classify() decides as for anyone else. Every
     answer but made_before needs the year of publication, and US copyright to have ended."""
     if says.get("made_before"):
         made = says["made_before"]
@@ -68,24 +74,22 @@ def classify_artist(says: dict, year: Optional[int], build_year: int) -> Optiona
         return Verdict(UK_PROTECTED, f"published by the government in {year}", year + term + 1)
     if says.get("us"):
         return Verdict(PD_BOTH, f"US work published in {year}: UK term follows the US term")
-    if says.get("undated"):
-        return Verdict(PD_BOTH, f"published in {year}; {says['undated']}: an exception, explained on the Rights page")
+    if says.get("born"):
+        born = says["born"]
+        if born <= build_year - OLD_BIRTH_YEARS:
+            return Verdict(PD_BOTH, f"artist born in {born} (no death date found); published in {year}")
+        return Verdict(UNKNOWN, f"artist born in {born}, no death date found", born + OLD_BIRTH_YEARS)
     return None
 
 
-def classify(f: Facts, build_year: int, undated_ok: bool = False) -> Verdict:
-    """undated_ok: the collection is a named exception on the Rights page (its undated_ok in
-    catalogue/collections.json): work out of US copyright goes out though its artist is unknown
-    or can't be dated. An artist whose dates are known is still judged by them."""
+def classify(f: Facts, build_year: int) -> Verdict:
     uk_cutoff = build_year - 70      # UK: life plus 70, to the end of the year: died before this year
     us_cutoff = build_year - 95      # US: published before this year is public domain
 
     if f.death_year is None:
         if f.year is not None and f.year <= build_year - OLD_WORK_YEARS:
             return Verdict(PD_BOTH, f"no author dates, but made in {f.year}")
-        if undated_ok and f.year is not None and f.year < us_cutoff:
-            return Verdict(PD_BOTH, f"published in {f.year}; artist unknown or not dated: an exception, explained on the Rights page")
-        return Verdict(UNKNOWN, "no author dates")
+        return Verdict(UNKNOWN, "no author dates", f.year + OLD_WORK_YEARS if f.year is not None else None)
 
     year = f.year
     assumed = ""

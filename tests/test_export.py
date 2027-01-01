@@ -55,11 +55,11 @@ class LeftOut(unittest.TestCase):
         args = argparse.Namespace(year=2026, thumbs="/nonexistent", left_out={"C1029000027": "a blank page"})
         self.assertEqual(check(self.ROW, self.FACTS, args), ("left out", "left out: a blank page"))
 
-    def test_the_undated_exception_never_covers_dates_it_cannot_read(self):
-        facts = {"nationality": "US", "origin": "US", "scan": "free", "undated_ok": "a reason"}
-        args = argparse.Namespace(year=2026, thumbs="/nonexistent", left_out={})
-        for dates, want in ((None, "no file"), ("", "no file"), ("1860–after 1957", "unknown")):    # "no file": the rights passed
-            self.assertEqual(check(dict(self.ROW, artist_dates=dates, year=1887, image_licence=""), facts, args)[0], want, dates)
+    def test_work_with_no_death_date_goes_by_its_age(self):
+        facts = {"nationality": "US", "origin": "US", "scan": "free"}
+        args = argparse.Namespace(year=2027, thumbs="/nonexistent", left_out={})
+        for year, want in ((1877, "no file"), (1878, "unknown"), (1887, "unknown")):    # "no file": the rights passed
+            self.assertEqual(check(dict(self.ROW, artist_dates="", year=year, image_licence=""), facts, args)[0], want, year)
 
     def test_the_list_is_well_formed(self):
         rows = json.load(open(os.path.join(ROOT, "catalogue", "left-out.json")))["images"]

@@ -1,5 +1,5 @@
 {
- "_about": "Rights facts for credits that aren't one person with one set of dates (tools/rights.py). died: the last of the named authors to die. government: the country whose government published the work; its copyright ran for a set time from publication (UK Crown copyright, 50 years; Government of India, 60), whoever drew the plates. us: published in the US by Americans, so once the US term ends the UK's ends with it (CDPA 1988 s.12(6)). made_before: the latest year undated work can have been made. undated: a named exception, with the reason; the Rights page must explain it.",
+ "_about": "Rights facts for credits that aren't one person with one set of dates (tools/rights.py). died: the last of the named authors to die. government: the country whose government published the work; its copyright ran for a set time from publication (UK Crown copyright, 50 years; Government of India, 60), whoever drew the plates. us: published in the US by Americans, so once the US term ends the UK's ends with it (CDPA 1988 s.12(6)). made_before: the latest year undated work can have been made. born: an artist whose death date we can't find; free once they were born long enough ago (tools/rights.py).",
  "artists": {
   "James Fergusson and James Burgess": {"died": 1916},
   "Edmund W. Smith": {"died": 1901},
@@ -30,10 +30,7 @@
   "William S. Wicks": {"us": true},
   "Henry Grattan Tyrrell": {"died": 1948},
   "Unknown Japanese draughtsman": {"made_before": 1868},
-  "Eduard Schmitt and others": {"undated": "a German handbook by several architects; those we could trace died before 1920"},
-  "Robert Owen Allsop": {"undated": "an English architect whose dates we haven't found; the book came out in 1890"},
-  "Imperial Moscow Archaeological Society": {"undated": "a learned society's survey, its plans unsigned"},
-  "Ludwig Klasen": {"undated": "an architect whose dates we haven't found; he was publishing by 1875"},
+  "Ludwig Klasen": {"born": 1839},
     "Sanders Publishing Company": {"us": true},
     "Herbert A. Shearer": {"us": true},
     "William Arthur Foster and Deane G. Carter": {"us": true},
