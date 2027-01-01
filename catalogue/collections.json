@@ -311,6 +311,22 @@
     "ladyofhats": {"scan": "free",
                        "licence": {"name": "CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "required": false,
                                    "credit": "Art by LadyofHats, via Wikimedia Commons, CC0."},
-                       "intro": "Forty-seven fantasy creatures, from basilisk to wight, drawn in ink and grey between 2016 and 2021 by the Wikimedia Commons artist LadyofHats. Given away under CC0."}
+                       "intro": "Forty-seven fantasy creatures, from basilisk to wight, drawn in ink and grey between 2016 and 2021 by the Wikimedia Commons artist LadyofHats. Given away under CC0."},
+    "mines-and-fountains": {"nationality": null, "origin": null, "scan": "free",
+                       "intro": "How metal was dug, washed and smelted in 1556, from Agricola’s On Metals: mine shafts, water wheels, bellows and furnaces. Then the fountains, pumps and musical water machines that Salomon de Caus drew in 1615."},
+    "constantinople-churches": {"nationality": null, "origin": null, "scan": "free",
+                       "intro": "Byzantine churches of old Constantinople, most of them mosques by the time they were drawn, with a few from Syria and Anatolia beside them. From a survey printed in 1912."},
+    "greek-assyrian-plans": {"nationality": null, "origin": null, "scan": "free",
+                       "intro": "The Greek towns of Priene and Thera, house by house and temple by temple, with the desert palace of Hatra, the temple of Anu and Adad at Assur, and an Egyptian pyramid temple at Abusir. All from excavation reports printed between 1899 and 1909."},
+    "catalan-plans": {"nationality": "ES", "origin": "ES", "scan": "free",
+                       "intro": "The palace of the Generalitat in Barcelona, and the baths of Girona and Caldes de Malavella, planned by the architect Josep Puig i Cadafalch."},
+    "brangwyn": {"nationality": "GB", "origin": "GB", "scan": "free",
+                       "intro": "Twelve of Frank Brangwyn’s pictures for an edition of The Arabian Nights printed in 1896."},
+    "cecile-walton": {"nationality": "GB", "origin": "GB", "scan": "free",
+                       "intro": "Cecile Walton’s colour plates for Polish fairy tales, with dragons, a mermaid and a house that walks on chicken’s feet, and two drawings of old Edinburgh. All from 1920."},
+    "milo-winter": {"nationality": "US", "origin": "US", "scan": "free",
+                       "intro": "Milo Winter’s illustrations for Alice in Wonderland, Hans Andersen and Aesop, and for a story about a bee, printed between 1916 and 1920."},
+    "wild-folk": {"nationality": null, "origin": "US", "scan": "free",
+                       "intro": "Bears, raccoons, foxes and a striking eagle, drawn by Carton Moore-Park and Charles Livingston Bull for a book of animal stories printed in 1922."}
   }
 }
