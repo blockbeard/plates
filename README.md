@@ -23,7 +23,7 @@ A picture is published only if, as far as we can tell, it is public domain in **
 the US**:
 
 - **UK:** the artist died more than 70 years ago.
-- **US:** first published before 1931 (the cutoff moves every 1 January).
+- **US:** first published before 1932 (the cutoff moves every 1 January).
 - **A missing fact keeps a picture out, never lets one in**, with three exceptions. An undated plate
   counts as published the year its artist died; unsigned work is left out unless it's very old.
   The exceptions are J. W. Buel's *Sea and Land* (1887), about 70 drawings lent for two surveys
