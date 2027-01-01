@@ -11,7 +11,7 @@ the picture as it's printed. A sixth, [dark, light], raises the contrast of a bu
 two levels (0 to 255) become black and white. A person or an assistant chose these by
 looking (see about/ai.html); this script only cuts.
 
-Writes site/data/tokens.json, tokens-front.json (the landing page's few) and site/data/tok/: a square of SIZE px for each picture (named after
+Writes site/data/tokens.json, tokens-front.json (the landing page's few), picked.json (for the search) and site/data/tok/: a square of SIZE px for each picture (named after
 the picture and its crop, so a changed crop gets a new address) and a small one for the grid.
 A crop may reach past the edge of the picture: that part takes the paper's colour, and the seam is
 softened. Nothing is ever drawn, traced or painted out.
@@ -141,6 +141,12 @@ def print_size(dl, i, info):
     return dl / 'a6' / fn
 
 
+def write_picked(data, out):
+    """picked.json: each creature's pictures, for the search to put first (site/pictures/js/ask.js)."""
+    names = {n: [p[0] for p in c['pictures']] for c in data['creatures'] for n in [c['name'], *c.get('also', [])]}
+    (out / 'picked.json').write_text(json.dumps({'v': 1, 'names': names}, ensure_ascii=False, separators=(',', ':')))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--site', type=Path, default=ROOT / 'site')
@@ -212,6 +218,7 @@ def main():
     doc = {'v': VERSION, 'pictures': pics, 'licences': licences, 'sets': data['sets'], 'types': data['types'], 'creatures': [row(c) for c in data['creatures']]}
     (a.site / 'data/tokens.json').write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')))
     byname = {c['name']: c for c in data['creatures']}
+    write_picked(data, a.site / 'data')
     front = [name(byname[n]['pictures'][0]) for n in data['front']]         # the landing page's tokens
     (a.site / 'data/tokens-front.json').write_text(json.dumps(front, separators=(',', ':')))
     size = sum(f.stat().st_size for f in out.iterdir()) / 1e6

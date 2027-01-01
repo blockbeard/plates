@@ -102,6 +102,7 @@ function prefixTerms(index, p, limit = 60) {
 
 // what a match through the vocabulary or a prefix is worth, against the word itself
 const SYNONYM = 0.6, PREFIX = 0.7;
+const WHOLE = 3;      // in this many pictures' own words, it's a word and not the start of one
 
 /** hits for one alternative (all its words must be in the doc): Map(doc -> score) */
 function altHits(index, alt, ownOnly = false) {
@@ -124,10 +125,12 @@ function mergeMax(into, from, factor) {
   }
 }
 
-/** Parse and run a query. The last word also matches as a prefix (search as you type).
+/** Parse and run a query. The last word also matches as a prefix (search as you type); with
+    prefixLast 'unknown', only while it isn't a whole word the catalogue or `knows` has, so "hag"
+    doesn't find The Hague.
     Every query word must match (directly, through the vocabulary, or as a prefix).
     Returns { hits: [[doc, score]] best first, widened: [vocabulary groups used] }. */
-export function search(index, vocab, q, { prefixLast = true } = {}) {
+export function search(index, vocab, q, { prefixLast = true, knows = null } = {}) {
   // the same words as the index ("troll's" is one word, troll), so a possessive isn't a stray "s"
   const raw = (fold(q).match(/[a-z0-9]+(?:'s)?/g) || []).map(w => w.replace(/'s$/, ''));
   const qwords = raw.filter(w => !STOP.has(w));
@@ -146,6 +149,7 @@ export function search(index, vocab, q, { prefixLast = true } = {}) {
       units.push({ alt: [w], groups: (vocab && vocab.get(w)) || [], last: i === qwords.length - 1, rw: qwords[i] });
     }
   }
+  const whole = w => prefixLast === 'unknown' && ((vocab && vocab.has(w)) || (index.own.get(w)?.size || 0) >= WHOLE || !!(knows && knows(w)));
   const widened = new Set();
   let total = null;
   units.forEach(({ alt, groups, last, rw }) => {
@@ -154,7 +158,7 @@ export function search(index, vocab, q, { prefixLast = true } = {}) {
       widened.add(g);
       for (const a of g.alts) mergeMax(hits, altHits(index, a, true), SYNONYM);
     }
-    if (prefixLast && last && alt.length === 1 && rw.length >= 2) {
+    if (prefixLast && last && alt.length === 1 && rw.length >= 2 && !whole(alt[0])) {
       for (const t of prefixTerms(index, rw)) if (t !== alt[0]) mergeMax(hits, index.post.get(t), PREFIX);
     }
     if (total === null) total = hits;

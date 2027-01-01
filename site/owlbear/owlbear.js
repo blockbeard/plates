@@ -25,7 +25,7 @@ function more() {
   $('#grid').append(...next.map(card)); $('#more-wrap').hidden = shown >= found.length;
 }
 function look(q) {
-  const r = search(C.index, C.vocab, q), all = r.hits ? r.hits.map(([i]) => C.docs[i]) : [];
+  const r = search(C.index, C.vocab, q, { prefixLast: 'unknown' }), all = r.hits ? r.hits.map(([i]) => C.docs[i]) : [];
   found = all.filter(d => !d.blur); shown = 0; $('#grid').textContent = '';
   say(!q.trim() ? 'Type what you’re after.' : found.length ? `${nf.format(found.length)} for “${q}”. Choose one to add it to the map.` : `Nothing for “${q}”. Try a broader word.`);
   more(); scrollTo(0, 0);

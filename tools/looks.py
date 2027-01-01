@@ -4,6 +4,9 @@
     <python with apelles's embed.py and its model> tools/looks.py words --apelles DIR --captions FILE
                                        once, or when catalogue/looks.json or the word list changes:
                                        the model's numbers for each word, into the cache (WORDS)
+    <the same python> tools/looks.py describe --apelles DIR
+                                       once, when only looks.json's descriptions changed: the words'
+                                       numbers stay exactly as they were
     tools/export.py                    then fits and writes site/data/look* on every export (numpy)
 
 A model that matches words to pictures (SigLIP 2) gives every picture and every phrase 1,152
@@ -22,7 +25,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORDS = os.path.expanduser("~/Library/Caches/apelles-embed/looksearch/words.npz")
+WORDS = os.path.expanduser("~/Library/Caches/apelles-embed/looksearch/words-names.npz")
 FILES = ("look.json", "look-words.bin", "look-pics.bin")
 VERSION = 1
 DIM = 160
@@ -91,6 +94,29 @@ def make_words(args):
         vec[:len(words)] = teach(vec[:len(words)], [r for _, r in lessons], answers - shared, np.asarray(matrix[::3], "f4"), args.device)
     np.savez(WORDS, vec=vec.astype("f2"), words=np.array(words), phrases=np.array(phrases))
     print(f"{len(words)} words and {len(phrases)} descriptions -> {WORDS}")
+
+
+def describe(args):
+    """New descriptions for looks.json, beside the words already worked out (words): what every word
+    has in common is measured again, since it's taken off the descriptions too."""
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    sys.path.insert(0, os.path.join(args.apelles, "tools"))
+    import embed
+    import numpy as np
+    z = np.load(args.start or WORDS, allow_pickle=False)
+    words, had = z["words"].tolist(), z["phrases"].tolist()
+    looks = json.load(open(os.path.join(ROOT, "catalogue", "looks.json")))["looks"]
+    phrases = sorted({d for ds in looks.values() for d in ds})
+    model, proc = embed.load("siglip2-so400m", args.device)
+
+    def ask(say):
+        return np.concatenate([embed.embed_texts(model, proc, say[i:i + 256], args.device) for i in range(0, len(say), 256)])
+    vec = ask(["a picture of " + d for d in phrases]) - CROWD * ask(["a picture of a " + w for w in words]).mean(0)
+    both = [(phrases.index(p), len(words) + i) for i, p in enumerate(had) if p in phrases]
+    off = max(float(np.abs(vec[a] - z["vec"][b]).max()) for a, b in both)
+    assert off < 0.002, f"the old descriptions come out differently now (by {off:.4f}): run words instead"
+    np.savez(WORDS, vec=np.concatenate([z["vec"][:len(words)], vec.astype("f2")]), words=z["words"], phrases=np.array(phrases))
+    print(f"{len(words)} words kept, {len(phrases)} descriptions ({len(set(phrases) - set(had))} new) -> {WORDS}")
 
 
 def teach(vec, rows, answers, pics, device, rounds=40, hold=0.05):
@@ -185,13 +211,16 @@ def save(tables, out_dir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=["words", "write"], help="write: refit site/data/look* to the export already there")
+    ap.add_argument("what", choices=["words", "describe", "write"], help="write: refit site/data/look* to the export already there")
     ap.add_argument("--apelles", help="the checkout holding tools/embed.py")
     ap.add_argument("--captions", help="[[word, count]] from picture captions, commonest first")
     ap.add_argument("--phrases", help="[phrase], short ones from picture captions, to teach the words")
     ap.add_argument("--vectors", default=os.path.expanduser("~/Library/Caches/apelles-embed/emb/siglip2-so400m"))
     ap.add_argument("--device", default="mps")
+    ap.add_argument("--start", help="describe: the words file to start from, if not WORDS")
     args = ap.parse_args()
+    if args.what == "describe":
+        return describe(args)
     if args.what == "words":
         return make_words(args)
     import similar

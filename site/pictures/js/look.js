@@ -9,6 +9,12 @@ export const LOOK_VERSION = 1;
 // How far above the average picture a match must stand, in standard deviations: always FLOOR, and
 // at least SHARE of the best match, so a query with clear answers doesn't trail off into vague ones.
 export const FLOOR = 3.2, SHARE = 0.55, MOST = 60;
+// Among one artist's pictures the best few are wanted even where others' would match better.
+export const AMONG = 1.5;
+// When nothing else matches, a fainter likeness is better than an empty page.
+export const FAINT = 2.6;
+// How much looking like the query counts beside the words: as much as a tag.
+const LOOKS = 2;
 
 /** The published pictures' ids in order, as one number: the tables fit one export only. */
 export function checksum(ids) {
@@ -85,17 +91,18 @@ export function lookScores(look, q) {
 }
 
 /** Word matches first, then pictures that only look like it. hits: [[doc, score]] from search().
-    Among word matches worth the same, those that look most like the query come first.
+    A word match that also looks like the query moves up. among: a Set of docs to keep to, or null.
     Returns { hits, looked: [[doc, z]] }. */
-export function withLook(look, q, hits) {
+export function withLook(look, q, hits, among = null) {
   const z = lookScores(look, q);
   if (!z) return { hits, looked: [] };
-  const sorted = hits.map(([i, s]) => [i, s]).sort((a, b) => b[1] - a[1] || z[b[0]] - z[a[0]] || a[0] - b[0]);
-  const have = new Set(hits.map(([i]) => i)), all = [];
   let top = -99;
-  for (let i = 0; i < z.length; i++) if (z[i] > top) top = z[i];
-  const least = Math.max(FLOOR, top * SHARE);
-  for (let i = 0; i < z.length; i++) if (z[i] >= least && !have.has(i)) all.push([i, z[i]]);
+  for (let i = 0; i < z.length; i++) if (z[i] > top && (!among || among.has(i))) top = z[i];
+  const worth = ([i, s]) => s + LOOKS * Math.max(0, Math.min(1, z[i] / Math.max(top, FLOOR)));
+  const sorted = hits.map(h => [h, worth(h)]).sort((a, b) => b[1] - a[1] || z[b[0][0]] - z[a[0][0]] || a[0][0] - b[0][0]).map(([h]) => [h[0], h[1]]);
+  const have = new Set(hits.map(([i]) => i)), all = [];
+  const least = Math.max(among ? AMONG : hits.length || top >= FLOOR ? FLOOR : FAINT, top * SHARE);
+  for (let i = 0; i < z.length; i++) if (z[i] >= least && !have.has(i) && (!among || among.has(i))) all.push([i, z[i]]);
   return { hits: sorted, looked: all.sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, MOST) };
 }
 

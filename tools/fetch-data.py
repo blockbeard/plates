@@ -69,7 +69,7 @@ def main():
                     f.write(data)
         with ThreadPoolExecutor(4) as ex:
             list(ex.map(fetch, sorted(set(files))))
-        for name, data in (("tokens-front.json", get(base + "tokens-front.json")), ("tokens.json", tokens)):
+        for name, data in (("tokens-front.json", get(base + "tokens-front.json")), ("picked.json", get(base + "picked.json")), ("tokens.json", tokens)):
             with open(os.path.join(out, name), "wb") as f:
                 f.write(data)
         print(f"  tok/ ({len(set(files))} files)")

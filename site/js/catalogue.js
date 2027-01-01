@@ -2,6 +2,7 @@
 // (written by tools/export.py), the per-collection files on demand, and the credit line.
 import { buildIndex, buildVocab } from '../pictures/js/search.js';
 import { loadLook } from '../pictures/js/look.js';
+import { artistNames, readPicked } from '../pictures/js/ask.js';
 import { thumbUrl } from './thumbs.js';
 
 function century(y) { return y ? Math.floor(y / 100) * 100 : 0; }
@@ -42,17 +43,18 @@ export function docsFrom(cfg, list) {
 
 // The word index takes as long to build as everything else on the page (a second on a slow phone) and
 // only a search needs it, so it's built the first time it's asked for.
-let index = null;
-export const C = { look: null, cfg: null, docs: [], get index() { return index ||= buildIndex(C.docs); }, vocab: null, vocabJson: null, bySlug: new Map(), byId: new Map(), shards: new Map() };
+let index = null, names = null;
+export const C = { look: null, picked: [], get names() { return names ||= artistNames(C.docs, C.index, C.vocab); }, cfg: null, docs: [], get index() { return index ||= buildIndex(C.docs); }, vocab: null, vocabJson: null, bySlug: new Map(), byId: new Map(), shards: new Map() };
 
 export async function loadCatalogue(base = '../data/') {
   const get = p => fetch(base + p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
-  const [cfg, list, vocab] = await Promise.all([get('config.json'), get('list.json'), get('vocab.json')]);
+  // the pictures chosen for tokens only put a few results first, so the page works without them
+  const [cfg, list, vocab, picked] = await Promise.all([get('config.json'), get('list.json'), get('vocab.json'), get('picked.json').catch(() => null)]);
   C.cfg = cfg; C.base = base;
   cfg.collections.forEach((c, i) => { c.i = i; C.bySlug.set(c.slug, c); });
   C.docs = docsFrom(cfg, list);
   for (const d of C.docs) C.byId.set(d.id, d);
-  index = null;
+  index = null; names = null; C.picked = readPicked(picked);
   C.vocabJson = vocab;
   C.vocab = buildVocab(vocab);
   return C;

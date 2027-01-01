@@ -82,6 +82,7 @@ button.quiet{background:none;border:0;padding:2px 0;font:inherit;color:var(--ox)
 .grid li.bylook{height:auto;width:100%;max-width:none;flex:1 0 100%;padding:14px 0 4px}
 .grid li.bylook h2{margin:0;font-size:19px}
 .grid li.bylook p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.grid li.bylook p a{display:inline;width:auto;height:auto;background:none;color:var(--accent,inherit);text-decoration:underline}
 .grid .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:13px;line-height:1.25;color:#fff;
   background:linear-gradient(transparent,rgba(20,16,18,.78));opacity:0;transition:opacity .16s var(--ease);pointer-events:none;
   border-radius:0 0 4px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
