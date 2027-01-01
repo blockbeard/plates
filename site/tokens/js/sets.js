@@ -33,8 +33,8 @@ const first = (c, want) => (c.find[0].startsWith(want[0]) ? 1 : 0);
 export const byType = (list, types) => types.map(t => [t, list.filter(c => c.type === t)]).filter(([, l]) => l.length);
 
 /** The crop, as the token maker's address wants it. Ours is a radius as a fraction of the
-    picture's shorter side; the maker's zoom 1 is a circle that just fits, radius a half. */
-export const makerCrop = ([x, y, r]) => [x, y, +(0.5 / r).toFixed(3)].join(',');
+    picture's shorter side; the maker's zoom 1 is a circle that just fits, radius a half. A turned token adds its degrees. */
+export const makerCrop = ([x, y, r, turn]) => [x, y, +(0.5 / r).toFixed(3), ...(turn ? [turn] : [])].join(',');
 
 export const credit = p => creditLine(p, p.it, { changed: true });
 export { needsCredit, creditNotice };

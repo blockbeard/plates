@@ -40,6 +40,17 @@ class Tokens(unittest.TestCase):
         self.assertEqual(out.getpixel((50, 2)), (240, 230, 210))
         self.assertLess(out.getpixel((50, 50))[0], 30)
 
+    def test_a_turned_token_keeps_its_middle(self):
+        im = Image.new("RGB", (200, 100), "white")
+        im.paste((200, 0, 0), (150, 10, 170, 30))      # a red mark, its middle at (.8, .2)
+        for turn in (0, 90, 180, -90):
+            t, x, y = tokens.turned(im, .8, .2, turn)
+            self.assertEqual(t.size, (200, 100) if turn in (0, 180) else (100, 200))
+            self.assertEqual(t.getpixel((round(x * t.size[0]), round(y * t.size[1]))), (200, 0, 0), turn)
+        self.assertLess(tokens.turned(im, .8, .2, -90)[2], .5)       # anticlockwise: the right-hand end goes to the top
+        self.assertEqual(tokens.check(self.data(pictures=[[1, .5, .5, .4, -90]]), {1: 0}), [])
+        self.assertTrue(tokens.check(self.data(pictures=[[1, .5, .5, .4, 45]]), {1: 0}))
+
     def test_the_list_itself(self):
         d = json.loads((ROOT / "catalogue/creatures.json").read_text())
         rows = {p[0]: 0 for c in d["creatures"] for p in c["pictures"]}

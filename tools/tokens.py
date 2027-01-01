@@ -5,7 +5,9 @@
 
 Reads catalogue/creatures.json: each creature's name, type, sets, and its pictures, best first, as
 [picture id, x, y, r]: the middle of the round crop as fractions of the picture's width and height,
-and its radius as a fraction of the picture's shorter side. A person or an assistant chose these by
+and its radius as a fraction of the picture's shorter side. A fifth number turns the token, in
+degrees clockwise (-90, 90 or 180), for a creature printed lying down; the middle is still given on
+the picture as it's printed. A person or an assistant chose these by
 looking (see about/ai.html); this script only cuts.
 
 Writes site/data/tokens.json, tokens-front.json (the landing page's few) and site/data/tok/: a square of SIZE px for each picture (named after
@@ -77,6 +79,16 @@ def square(im, x, y, r, size=SIZE):
     return out
 
 
+def turned(im, x, y, turn):
+    """The picture turned clockwise by quarter turns, and where the crop's middle has gone."""
+    ways = {90: (Image.Transpose.ROTATE_270, 1 - y, x), 180: (Image.Transpose.ROTATE_180, 1 - x, 1 - y),
+            -90: (Image.Transpose.ROTATE_90, y, 1 - x)}      # Pillow counts the other way round
+    if not turn:
+        return im, x, y
+    how, nx, ny = ways[turn]
+    return im.transpose(how), nx, ny
+
+
 def check(data, rows):
     """What's wrong with creatures.json, as a list of sentences. rows: id -> blurred?"""
     bad, names, firsts = [], set(), {}
@@ -88,10 +100,11 @@ def check(data, rows):
         if c['type'] not in data['types']: bad.append(f"{n}: no type called {c['type']}")
         if not c['sets'] or not set(c['sets']) <= keys: bad.append(f'{n}: in no set, or an unknown one')
         if not c['pictures']: bad.append(f'{n} has no picture')
-        for i, x, y, r in c['pictures']:
+        for i, x, y, r, *turn in c['pictures']:
             if i not in rows: bad.append(f'{n}: picture C{i} is not in the published list')
             elif rows[i]: bad.append(f'{n}: picture C{i} is blurred')
             if not (0 <= x <= 1 and 0 <= y <= 1 and .03 < r <= 2): bad.append(f'{n}: the crop of C{i} is out of range')
+            if turn and turn not in ([90], [180], [-90]): bad.append(f'{n}: C{i} can only be turned by 90, 180 or -90')
         if c['pictures']:
             f = c['pictures'][0][0]
             if f in firsts: bad.append(f'{n} and {firsts[f]} open with the same picture, C{f}')
@@ -153,11 +166,12 @@ def main():
         for p in c['pictures']:
             jobs[name(p)] = p
     def cut(job):
-        n, (i, x, y, r) = job
+        n, (i, x, y, r, *turn) = job
         big, small = out / f'{n}.webp', out / f's-{n}.webp'
         if big.exists() and small.exists():
             return 0
-        im = square(flat(Image.open(print_size(dl, i, items[i].get('dl')))), x, y, r)
+        im, x, y = turned(flat(Image.open(print_size(dl, i, items[i].get('dl')))), x, y, turn[0] if turn else 0)
+        im = square(im, x, y, r)
         im.save(big, quality=84, method=5)
         im.resize((SMALL, SMALL), Image.LANCZOS).save(small, quality=78, method=5)
         return 1

@@ -533,15 +533,15 @@ async function start() {
 }
 
 // "Make a token" on a picture's page opens /tokens/make/?src=<picture>&name=<title>, with
-// &crop=<x,y,zoom> from a ready-made token ("Adjust in the token maker"). Only pictures from this
+// &crop=<x,y,zoom> or <x,y,zoom,degrees> from a ready-made token ("Adjust in the token maker"). Only pictures from this
 // site or its image host are fetched, and their credit comes from the catalogue, by number: older
 // links carry one too (&credit=, &author=, &licence=, &from=), which is ignored. Once the picture is
 // in, the address is tidied away so a reload doesn't add it again.
 function readCrop(text) {
   const n = (text || '').split(',').map(Number);
-  if (n.length !== 3 || n.some(v => !isFinite(v))) return null;
+  if (n.length < 3 || n.length > 4 || n.some(v => !isFinite(v))) return null;
   const lim = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-  return { x: lim(n[0], 0, 1), y: lim(n[1], 0, 1), zoom: lim(n[2], 0.3, 10) };
+  return { x: lim(n[0], 0, 1), y: lim(n[1], 0, 1), zoom: lim(n[2], 0.3, 10), rot: lim(n[3] || 0, -180, 180) };
 }
 async function fromPictures() {
   const q = new URLSearchParams(location.search), src = q.get('src');
