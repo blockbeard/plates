@@ -78,6 +78,7 @@ python3 -m unittest discover tests      # rights rules, export, download sizes, 
 | `catalogue/vocab.json` | The game vocabulary: the words that make *giant* find trolls |
 | `catalogue/creatures.json` | The token sets: each creature's name, type, pictures and crops |
 | `catalogue/left-out.json`, `blur.json` | Pictures left out or blurred by eye |
+| `catalogue/titles.json` | Titles corrected by eye |
 | `tools/rights.py` | The UK and US rights rules |
 | `tools/export.py` | Builds `site/data/` from the picture database (see below) |
 | `tools/sizes.py` | The A6 and A5 downloads, made from the original scans (needs Pillow) |

@@ -1,0 +1,131 @@
+{
+ "_about": "Titles corrected by eye where the one on Wikimedia Commons names the wrong thing. export.py uses these instead of the catalogue's. 'was' is the title it replaces: if the catalogue's ever changes, the export stops so that someone looks again. Keyed by apelles key (C + image id).",
+ "titles": [
+  {
+   "key": "C1048000042",
+   "collection": "gessner",
+   "was": "Oarfish",
+   "title": "Stingray's tail"
+  },
+  {
+   "key": "C1048000043",
+   "collection": "gessner",
+   "was": "Sea serpent (Aquila piscis)",
+   "title": "Stingray's tail (Aquila piscis)"
+  },
+  {
+   "key": "C1048000078",
+   "collection": "gessner",
+   "was": "Crab on a rock (Balanus)",
+   "title": "Barnacles on a rock (Balanus)"
+  },
+  {
+   "key": "C1048000254",
+   "collection": "gessner",
+   "was": "Winged serpent monster",
+   "title": "Eagle with a snake"
+  },
+  {
+   "key": "C1048000256",
+   "collection": "gessner",
+   "was": "Sea slug",
+   "title": "Hippopotamus tooth"
+  },
+  {
+   "key": "C1048000293",
+   "collection": "gessner",
+   "was": "Water mammal",
+   "title": "Otter eating a fish"
+  },
+  {
+   "key": "C1048000337",
+   "collection": "gessner",
+   "was": "Dogfish (Galeus rhodius)",
+   "title": "Sturgeon (Galeus rhodius)"
+  },
+  {
+   "key": "C1048000348",
+   "collection": "gessner",
+   "was": "Flatfish (Orbis scutatus)",
+   "title": "Pufferfish (Orbis scutatus)"
+  },
+  {
+   "key": "C1048000385",
+   "collection": "gessner",
+   "was": "Limpet (Patella maior)",
+   "title": "Abalone (Patella maior)"
+  },
+  {
+   "key": "C1048000442",
+   "collection": "gessner",
+   "was": "Angler fish",
+   "title": "Winged serpent"
+  },
+  {
+   "key": "C1048000446",
+   "collection": "gessner",
+   "was": "Spiny marine fish",
+   "title": "Tree frog among leaves"
+  },
+  {
+   "key": "C1048000459",
+   "collection": "gessner",
+   "was": "Angler fish",
+   "title": "Fish skull"
+  },
+  {
+   "key": "C1048000493",
+   "collection": "gessner",
+   "was": "Mantis shrimp (Squilla lata)",
+   "title": "Slipper lobster (Squilla lata)"
+  },
+  {
+   "key": "C1048000536",
+   "collection": "gessner",
+   "was": "Flatfish",
+   "title": "Electric ray"
+  },
+  {
+   "key": "C1048000653",
+   "collection": "gessner",
+   "was": "Giraffe with a rider",
+   "title": "Llama with its handler"
+  },
+  {
+   "key": "C1048000662",
+   "collection": "gessner",
+   "was": "Resting elk",
+   "title": "Fallow deer lying down"
+  },
+  {
+   "key": "C1048000672",
+   "collection": "gessner",
+   "was": "Unicorn skull",
+   "title": "Deer skull with antlers"
+  },
+  {
+   "key": "C1048000673",
+   "collection": "gessner",
+   "was": "Unicorn head (Unicornis)",
+   "title": "Horned hare"
+  },
+  {
+   "key": "C1048000685",
+   "collection": "gessner",
+   "was": "Sable by a tree",
+   "title": "Wolverine by a tree"
+  },
+  {
+   "key": "C1048000722",
+   "collection": "gessner",
+   "was": "Shrew (Sorex)",
+   "title": "Garden dormouse (Sorex)"
+  },
+  {
+   "key": "C1048000731",
+   "collection": "gessner",
+   "was": "Long-necked deer",
+   "title": "Giraffe with its handler"
+  }
+ ]
+}

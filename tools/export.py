@@ -156,7 +156,8 @@ def main():
     db.row_factory = sqlite3.Row
     cols = {r["slug"]: dict(r) for r in db.execute("select * from collections")}
     written = json.load(open(os.path.join(ROOT, "catalogue", "tags.json")))["tags"]
-    rows = [with_tags(r, written) for r in db.execute("select * from images order by collection, grp, seq")]
+    titles = {x["key"]: x for x in json.load(open(os.path.join(ROOT, "catalogue", "titles.json")))["titles"]}
+    rows = [with_title(with_tags(r, written), titles) for r in db.execute("select * from images order by collection, grp, seq")]
 
     out_dir = os.path.join(ROOT, "site", "data")
     os.makedirs(os.path.join(out_dir, "c"), exist_ok=True)
@@ -426,6 +427,17 @@ def with_tags(r, written):
     r = dict(r)
     if not (r["tags"] or "").strip() and r["key"] in written:
         r["tags"] = written[r["key"]]
+    return r
+
+
+def with_title(r, titles):
+    """A catalogue row with its title corrected from catalogue/titles.json. Stops if the catalogue's
+    title isn't the one that was corrected, so a fix at the source is never hidden by an old one."""
+    fix = titles.get(r["key"])
+    if fix:
+        if r["title"] != fix["was"]:
+            raise SystemExit(f"titles.json: {r['key']} is now called {r['title']!r}, not {fix['was']!r}: look again")
+        r["title"] = fix["title"]
     return r
 
 

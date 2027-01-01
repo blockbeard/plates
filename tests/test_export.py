@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
 import argparse  # noqa: E402
 import json  # noqa: E402
-from export import EXPLICIT, NUDITY, ROOT, check, choose_copies, download_sizes, file_version, needs_blur, with_tags, working_life  # noqa: E402
+from export import EXPLICIT, NUDITY, ROOT, check, choose_copies, download_sizes, file_version, needs_blur, with_tags, with_title, working_life  # noqa: E402
 
 
 def m(i, group, ok, pixels):
@@ -112,6 +112,26 @@ class WrittenTags(unittest.TestCase):
                 self.assertEqual(len(each), len(set(each)))
                 # a tag must not blur or hold a picture by accident: blur.json is for that
                 self.assertIsNone(NUDITY.search(tags) or EXPLICIT.search(tags))
+
+
+class CorrectedTitles(unittest.TestCase):
+    FIX = {"C1": {"was": "Giraffe", "title": "Llama"}}
+
+    def test_a_wrong_title_is_replaced_and_others_are_left_alone(self):
+        self.assertEqual(with_title({"key": "C1", "title": "Giraffe"}, self.FIX)["title"], "Llama")
+        self.assertEqual(with_title({"key": "C2", "title": "Giraffe"}, self.FIX)["title"], "Giraffe")
+
+    def test_it_stops_if_the_catalogue_title_has_changed(self):
+        with self.assertRaises(SystemExit):
+            with_title({"key": "C1", "title": "Alpaca"}, self.FIX)
+
+    def test_the_list_is_well_formed(self):
+        rows = json.load(open(os.path.join(ROOT, "catalogue", "titles.json")))["titles"]
+        self.assertEqual(len(rows), len({r["key"] for r in rows}))
+        for r in rows:
+            self.assertRegex(r["key"], r"^C\d{10}$")
+            self.assertTrue(r["title"] and r["collection"] and r["title"] != r["was"])
+            self.assertIsNone(NUDITY.search(r["title"]) or EXPLICIT.search(r["title"]))
 
 
 class OpenLicence(unittest.TestCase):
