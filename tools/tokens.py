@@ -7,13 +7,14 @@ Reads catalogue/creatures.json: each creature's name, type, sets, and its pictur
 [picture id, x, y, r]: the middle of the round crop as fractions of the picture's width and height,
 and its radius as a fraction of the picture's shorter side. A fifth number turns the token, in
 degrees clockwise (-90, 90 or 180), for a creature printed lying down; the middle is still given on
-the picture as it's printed. A person or an assistant chose these by
+the picture as it's printed. A sixth, [dark, light], raises the contrast of a busy engraving: those
+two levels (0 to 255) become black and white. A person or an assistant chose these by
 looking (see about/ai.html); this script only cuts.
 
 Writes site/data/tokens.json, tokens-front.json (the landing page's few) and site/data/tok/: a square of SIZE px for each picture (named after
 the picture and its crop, so a changed crop gets a new address) and a small one for the grid.
 A crop may reach past the edge of the picture: that part takes the paper's colour, and the seam is
-softened. Nothing else is changed.
+softened. Nothing is ever drawn, traced or painted out.
 
 The pictures are cut from their A6 downloads: the copy in DIR, or else the image host's, which is
 then kept in DIR.
@@ -89,6 +90,11 @@ def turned(im, x, y, turn):
     return im.transpose(how), nx, ny
 
 
+def contrast(im, dark, light):
+    """The whole picture with `dark` and below made black, `light` and above made white."""
+    return im.point([max(0, min(255, round(255 * (v - dark) / (light - dark)))) for v in range(256)] * 3)
+
+
 def check(data, rows):
     """What's wrong with creatures.json, as a list of sentences. rows: id -> blurred?"""
     bad, names, firsts = [], set(), {}
@@ -100,11 +106,12 @@ def check(data, rows):
         if c['type'] not in data['types']: bad.append(f"{n}: no type called {c['type']}")
         if not c['sets'] or not set(c['sets']) <= keys: bad.append(f'{n}: in no set, or an unknown one')
         if not c['pictures']: bad.append(f'{n} has no picture')
-        for i, x, y, r, *turn in c['pictures']:
+        for i, x, y, r, *more in c['pictures']:
             if i not in rows: bad.append(f'{n}: picture C{i} is not in the published list')
             elif rows[i]: bad.append(f'{n}: picture C{i} is blurred')
             if not (0 <= x <= 1 and 0 <= y <= 1 and .03 < r <= 2): bad.append(f'{n}: the crop of C{i} is out of range')
-            if turn and turn not in ([90], [180], [-90]): bad.append(f'{n}: C{i} can only be turned by 90, 180 or -90')
+            if more and more[0] not in (0, 90, 180, -90): bad.append(f'{n}: C{i} can only be turned by 90, 180 or -90')
+            if more[1:] and not (len(more) == 2 and len(more[1]) == 2 and 0 <= more[1][0] < more[1][1] - 60 <= 195): bad.append(f'{n}: the contrast of C{i} is out of range')
         if c['pictures']:
             f = c['pictures'][0][0]
             if f in firsts: bad.append(f'{n} and {firsts[f]} open with the same picture, C{f}')
@@ -166,12 +173,14 @@ def main():
         for p in c['pictures']:
             jobs[name(p)] = p
     def cut(job):
-        n, (i, x, y, r, *turn) = job
+        n, (i, x, y, r, *more) = job
         big, small = out / f'{n}.webp', out / f's-{n}.webp'
         if big.exists() and small.exists():
             return 0
-        im, x, y = turned(flat(Image.open(print_size(dl, i, items[i].get('dl')))), x, y, turn[0] if turn else 0)
+        im, x, y = turned(flat(Image.open(print_size(dl, i, items[i].get('dl')))), x, y, more[0] if more else 0)
         im = square(im, x, y, r)
+        if more[1:]:
+            im = contrast(im, *more[1])
         im.save(big, quality=84, method=5)
         im.resize((SMALL, SMALL), Image.LANCZOS).save(small, quality=78, method=5)
         return 1

@@ -51,6 +51,15 @@ class Tokens(unittest.TestCase):
         self.assertEqual(tokens.check(self.data(pictures=[[1, .5, .5, .4, -90]]), {1: 0}), [])
         self.assertTrue(tokens.check(self.data(pictures=[[1, .5, .5, .4, 45]]), {1: 0}))
 
+    def test_contrast_stretches_the_whole_picture(self):
+        im = Image.new("RGB", (3, 1))
+        im.putdata([(35, 35, 35), (125, 125, 125), (230, 215, 125)])
+        out = tokens.contrast(im, 35, 215)
+        self.assertEqual([out.getpixel((n, 0)) for n in range(3)], [(0, 0, 0), (128, 128, 128), (255, 255, 128)])
+        self.assertEqual(tokens.check(self.data(pictures=[[1, .5, .5, .4, 0, [35, 215]]]), {1: 0}), [])
+        for bad in ([35], [200, 100], [0, 300]):
+            self.assertTrue(tokens.check(self.data(pictures=[[1, .5, .5, .4, 0, bad]]), {1: 0}), bad)
+
     def test_the_list_itself(self):
         d = json.loads((ROOT / "catalogue/creatures.json").read_text())
         rows = {p[0]: 0 for c in d["creatures"] for p in c["pictures"]}

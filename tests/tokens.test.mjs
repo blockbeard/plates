@@ -31,6 +31,7 @@ test('the crop carries over to the token maker', () => {
   assert.equal(makerCrop([.5, .4, .25]), '0.5,0.4,2');
   assert.equal(makerCrop([.5, .5, .5]), '0.5,0.5,1');
   assert.equal(makerCrop([.7, .5, .5, -90]), '0.7,0.5,1,-90');      // a token turned on its side
+  assert.equal(makerCrop([.5, .5, .5, 0, [35, 215]]), '0.5,0.5,1');   // contrast stays with the token
 });
 test('Credits.txt has each picture, what a licence asks for, and the SRD only when its names are used', () => {
   const t = made(), pick = n => { const c = t.creatures.find(x => x.name === n); return { creature: c, pic: c.pics[0] }; };
