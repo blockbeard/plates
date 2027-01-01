@@ -31,7 +31,7 @@
     <label class="tool file">Import<input id="p-import" type="file" accept=".json,application/json"></label>
     <button class="tool quiet" id="p-delete" type="button" hidden>Delete preset</button>
   </div>
-  <p class="local">Everything stays in this browser: nothing is uploaded.</p>
+  <p class="local">Your tokens are kept in this browser, on this device, for next time. Nothing is uploaded. Clearing your browsing data can delete them, so download any you want to keep.</p>
 </header>
 
 <main class="work">
@@ -39,14 +39,15 @@
     <div class="tray-head"><h2>Tray</h2><span id="count"></span><button class="tool quiet" id="clear" type="button" hidden>Clear tray</button></div>
     <ol id="tray"></ol>
     <label class="tool file add">Add images<input id="add" type="file" accept="image/*" multiple></label>
-    <p class="hint">Or drop or paste images anywhere on the page.</p>
+    <p class="hint mouse">Or drop or paste images anywhere on the page.</p>
   </aside>
 
   <section class="stage" aria-label="Token">
     <div class="well" id="well">
       <canvas id="preview" width="720" height="720" tabindex="0" role="img" aria-describedby="crop-keys" aria-label="Token preview. Drag to move the art; scroll or pinch to zoom."></canvas>
       <div class="empty" id="empty">
-        <p>Drop an image here to make a token</p>
+        <p class="mouse">Drop an image here to make a token</p>
+        <p class="touch">Add an image below to make a token</p>
         <p class="hint">Or start from a <a href="../">ready-made token</a> or any of <a href="../../pictures/">the pictures</a>.</p>
       </div>
     </div>
@@ -54,10 +55,11 @@
       <label>Zoom <input id="zoom" type="range" min="-1.2" max="2.3" step="0.01" value="0"></label>
       <label>Rotate <input id="rot" type="range" min="-180" max="180" step="1" value="0"></label>
       <button class="tool" id="reset" type="button">Reset crop</button>
+      <button class="tool" id="again" type="button">Start again</button>
       <label class="check"><input id="paper" type="checkbox"> Remove paper</label>
       <label id="paper-t-wrap" hidden>Paper brightness <input id="paper-t" type="range" min="0.6" max="0.98" step="0.01" value="0.86"></label>
-      <p class="hint">Drag the art to move it; scroll or pinch to zoom. "Remove paper" clears white paper joined to the edges of engravings and drawings.</p>
-      <p class="hint" id="crop-keys">With the keyboard: Tab to the token, then the arrow keys move the art (Shift for bigger steps), + and − zoom, and 0 resets the crop.</p>
+      <p class="hint"><span class="mouse">Drag the art to move it; scroll or pinch to zoom.</span><span class="touch">Drag the art to move it. Use two fingers to zoom and turn it.</span> "Remove paper" clears white paper joined to the edges of engravings and drawings.</p>
+      <p class="hint mouse" id="crop-keys">With the keyboard: Tab to the token, then the arrow keys move the art (Shift for bigger steps), + and − zoom, and 0 resets the crop.</p>
     </div>
     <div class="get" id="get" aria-label="Get this token" role="group">
       <p class="needs" id="needs" hidden></p>
@@ -65,7 +67,7 @@
         <button class="tool primary" id="dl" type="button">Download PNG</button>
         <button class="tool" id="copy" type="button">Copy image</button>
       </div>
-      <div class="row drag-row">
+      <div class="row drag-row mouse">
         <img id="drag-token" draggable="true" width="60" height="60" alt="This token: drag it out" hidden>
         <p class="hint">Drag the token from here to your desktop to save it as a PNG, or onto anything that takes a dropped image. If that doesn’t work with your setup, you can use the Download or Copy buttons above.</p>
       </div>
@@ -154,12 +156,12 @@
           <option value="256">256 px</option><option value="280">280 px</option><option value="400">400 px</option>
           <option value="512">512 px</option><option value="1024">1024 px</option></select></label>
       </div>
-      <p class="hint">Download PNG, Copy image and the drag-out token sit under the preview.</p>
+      <p class="hint mouse">Download PNG, Copy image and the drag-out token sit under the preview.</p>
       <div class="row">
         <button class="tool" id="dl-all" type="button">Download all as .zip</button>
       </div>
       <p class="hint" id="all-needs" hidden></p>
-      <p class="hint">Roll20 takes files, not drags from web pages: drag the token to your desktop or download it, then drag the file in. "Copy image" puts the PNG on the clipboard for anything that takes a paste.</p>
+      <p class="hint mouse">Roll20 takes files, not drags from web pages: drag the token to your desktop or download it, then drag the file in. "Copy image" puts the PNG on the clipboard for anything that takes a paste.</p>
     </section>
   </aside>
 </main>

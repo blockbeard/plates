@@ -32,12 +32,12 @@ h2{font-size:15px;color:var(--dust);letter-spacing:.04em}
 .presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .presets label[for]{color:var(--dust);font-size:14px}
 .changed{font-size:13px;color:var(--gilt)}
-.local{margin:0 0 0 auto;font-size:13px;color:var(--faint)}
+.local{margin:0 0 0 auto;font-size:13px;color:var(--faint);max-width:56ch}
 
 select,input[type=range]{accent-color:var(--gilt)}
 select{height:34px;background:var(--well);color:var(--bone);border:1px solid var(--edge);border-radius:8px;padding:0 10px;font:inherit;font-size:14px;max-width:220px}
 input[type=color]{width:34px;height:34px;padding:2px;border:1px solid var(--edge);border-radius:8px;background:transparent;cursor:pointer;flex:none}
-input[type=range]{width:100%;min-width:90px}
+input[type=range]{width:100%;min-width:90px;touch-action:pan-y}
 .tool{display:inline-flex;align-items:center;gap:6px;height:34px;background:none;border:1px solid var(--edge);border-radius:8px;padding:0 12px;
   cursor:pointer;color:var(--dust);font:inherit;font-size:14px;white-space:nowrap;transition:color .16s var(--ease),border-color .16s var(--ease)}
 .tool:hover{color:var(--bone);border-color:var(--dust)}
@@ -100,6 +100,13 @@ dialog::backdrop{background:rgba(10,8,12,.6)}
 .status{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--felt-hi);border:1px solid var(--edge);
   border-radius:8px;padding:8px 14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease);max-width:90vw}
 .status.on{opacity:1}
+.status.on.asks{pointer-events:auto;width:max-content}
+.status button{margin-left:8px;padding:4px 10px;border:1px solid var(--gilt);border-radius:6px;background:none;color:var(--gilt);font:inherit;cursor:pointer}
+/* advice about dropping files and dragging to the desktop is no use to a finger */
+.touch{display:none}
+@media (hover:none){.mouse{display:none!important}.touch{display:revert}}
+a,button,label{-webkit-tap-highlight-color:rgba(201,165,86,.2)}
+.tool:active:not(:disabled){color:var(--gilt);border-color:var(--gilt);background:rgba(201,165,86,.1)}
 
 @media (max-width:980px){
   html,body{height:auto}

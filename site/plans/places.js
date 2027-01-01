@@ -1,6 +1,8 @@
 // Plans: the places behind the page, their search, their filters and their neighbours. No page
 // here, so the node tests can import it (tests/plans.test.mjs).
-import { buildIndex, search, words } from '../pictures/js/search.js';
+import { buildIndex, search, stem, words } from '../pictures/js/search.js';
+import { suggest, wordCounts } from '../pictures/js/spell.js';
+import { matches } from '../js/filters.js';
 
 export const PLANS_VERSION = 1;
 
@@ -134,7 +136,7 @@ export function hash(k) { let x = 2166136261; for (let i = 0; i < k.length; i++)
 export function results(D, st) {
   const r = st.q ? search(D.index, D.vocab, st.q) : { hits: null };
   const found = r.hits ? r.hits.map(([i, s]) => [D.places[i], s]) : D.places.map(p => [p, 0]);
-  const has = (f, p) => (f.many ? f.of(p).includes(st[f.key]) : f.of(p) === st[f.key]);
+  const has = (f, p) => matches(st[f.key], f.many ? f.of(p) : [f.of(p)]);
   const pass = (p, skip) => FACETS.every(f => f.key === skip || !st[f.key] || has(f, p));
   const sort = (st.sort === 'rel' && !r.hits ? '' : st.sort) || (r.hits ? 'rel' : 'mix');
   let list = found.filter(([p]) => pass(p));
@@ -151,7 +153,13 @@ export function results(D, st) {
     for (const [p] of found) if (pass(p, f.key)) for (const v of f.many ? f.of(p) : [f.of(p)]) m.set(v, (m.get(v) || 0) + 1);
     counts[f.key] = m;
   }
-  return { list: list.map(x => x[0]), counts, sort };
+  // nothing at all for a word no place has: offer the nearest one ("monastry")
+  let maybe = '';
+  if (r.hits && !r.hits.length) {
+    maybe = suggest(st.q, w => D.index.post.has(stem(w)) || D.vocab.has(stem(w)), D.counts ||= wordCounts(D.index));
+    if (maybe && !search(D.index, D.vocab, maybe).hits?.length) maybe = '';
+  }
+  return { list: list.map(x => x[0]), counts, sort, found: found.length, maybe };
 }
 
 /** One place from each kind and country in turn, in a fixed shuffle: 700 Scottish castles must not

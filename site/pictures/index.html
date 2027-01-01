@@ -23,7 +23,7 @@
   <nav aria-label="Site"><a href="./" aria-current="page">Pictures</a><a href="../plans/">Plans</a><a href="../tokens/">Tokens</a><a href="../about/">About</a></nav>
   <form class="find" role="search" id="find">
     <label for="q" class="sr">Search the pictures</label>
-    <input id="q" type="search" name="q" autocomplete="off" spellcheck="false"
+    <input id="q" type="search" name="q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
       placeholder="troll, dragon, tavern, Doré…">
   </form>
   <label class="blur-switch"><input type="checkbox" id="blur-on" checked> Blur sensitive pictures</label>
@@ -72,6 +72,7 @@
         <a class="tool primary" id="d-token">Make a token</a>
         <a class="tool" id="d-download" download>Download preview</a>
         <a class="tool" id="d-download-a5" download hidden>Download A5</a>
+        <button class="tool" id="d-share" type="button">Copy link</button>
       </div>
       <dl id="d-list"></dl>
       <section class="rights" aria-labelledby="rights-h">

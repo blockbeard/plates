@@ -8,6 +8,8 @@ import { SHOWS, LABELS, SETTINGS, SETTING_LABELS, MIN, groupOf, buildShows } fro
 import { placesFrom, nearby, alike } from '../../plans/places.js';
 import { C as D, loadCatalogue, wantLook, imgUrl, shard, hostName, creditLine, needsCredit, creditNotice, dragFile, pictureDrag, printSize, fileName, tokenLink, downloads, saveFile } from '../../js/catalogue.js';
 import { thumbProps, rowWidth, boxWidth, watchPictures } from '../../js/thumbs.js';
+import { chosen, only, toggle, matches } from '../../js/filters.js';
+import { onTouch, putAway, tapped, settled } from '../../js/touch.js';
 
 const $ = s => document.querySelector(s);
 const PAGE = 150;
@@ -62,6 +64,7 @@ function readState() {
 // anything that narrows the pictures; without one (or ?all=1, or an order) the page is the front
 const narrowed = st => !!st.q || FACETS.some(f => st[f.key]);
 const isFront = st => !st.i && !st.all && !st.sort && !narrowed(st);
+const unfiltered = st => ({ ...st, ...Object.fromEntries(FACETS.map(f => [f.key, ''])), i: '' });
 // a filter taken off leaves the visitor in the results, not back at the front
 const orAll = st => (narrowed(st) ? st : { ...st, all: '1' });
 function urlFor(st) {
@@ -98,15 +101,15 @@ function results(st) {
       : D.docs.map(d => [d, 0, WORD]) };
     lastQueryKey = key;
   }
-  const has = (f, d) => (f.many ? f.of(d).includes(st[f.key]) : f.of(d) === st[f.key]);
+  const has = (f, d) => matches(st[f.key], f.many ? f.of(d) : [f.of(d)]);
   const pass = (d, skip) => FACETS.every(f => f.key === skip || !st[f.key] || has(f, d));
   const all = cached.list.filter(([d]) => pass(d));
-  const best = st.q || st.t || st.e;                                  // "Best match" means something
+  const kind = only(st.t) || (st.t ? '' : only(st.e)), best = st.q || kind;   // "Best match" means something
   const sort = (st.sort === 'rel' && !best ? '' : st.sort) || (best ? 'rel' : 'mix');
   // the ones chosen for a token, then word matches, then the ones that only look like it, each sorted among themselves
   const list = [PICKED, WORD, LOOK].flatMap(how => {
     const part = all.filter(x => x[2] === how);
-    if (sort === 'rel' && !st.q) { const at = placeIn(st.t || st.e); return part.sort((a, b) => at.get(a[0].order) - at.get(b[0].order)); }
+    if (sort === 'rel' && !st.q) { const at = placeIn(kind); return part.sort((a, b) => at.get(a[0].order) - at.get(b[0].order)); }
     if (sort === 'mix') return mixed(part);
     if (sort === 'col') return part.sort((a, b) => colRank(a[0]) - colRank(b[0]) || a[0].order - b[0].order);
     if (sort === 'old') return part.sort((a, b) => (a[0].when || 9999) - (b[0].when || 9999) || a[0].order - b[0].order);
@@ -118,7 +121,7 @@ function results(st) {
     for (const [d] of cached.list) if (pass(d, f.key)) for (const v of f.many ? f.of(d) : [f.of(d)]) m.set(v, (m.get(v) || 0) + 1);
     counts[f.key] = m;
   }
-  return { list: list.map(x => x[0]), picks: list.filter(x => x[2] === PICKED).length, byWord: list.filter(x => x[2] !== LOOK).length, counts, widened: cached.widened, artist: cached.artist, text: cached.text, without: cached.without, sort };
+  return { list: list.map(x => x[0]), picks: list.filter(x => x[2] === PICKED).length, byWord: list.filter(x => x[2] !== LOOK).length, counts, widened: cached.widened, artist: cached.artist, text: cached.text, without: cached.without, maybe: cached.maybe, anywhere: cached.list.length, sort };
 }
 
 // A category's own order: the plainest matches first, and wide pictures first for places.
@@ -158,11 +161,12 @@ function renderFacets(st, counts) {
   const opened = new Set([...box.querySelectorAll('details[open]')].map(d => d.dataset.k));
   box.textContent = '';
   const narrow = matchMedia('(max-width:860px)').matches;
-  const chosen = FACETS.filter(f => st[f.key]);
-  if (chosen.length) {
-    box.append(h('div', { class: 'chips' }, chosen.map(f => h('button', { class: 'chip', type: 'button', 'data-chip': f.key,
-      'aria-label': `Remove filter: ${f.title}, ${f.label(st[f.key])}`,
-      onclick: () => go(orAll({ ...st, [f.key]: '', i: '' })) }, f.label(st[f.key]) + ' ×'))));
+  const on = FACETS.flatMap(f => chosen(st[f.key]).map(v => [f, v]));
+  if (on.length) {
+    box.append(h('div', { class: 'chips' }, on.map(([f, v]) => h('button', { class: 'chip', type: 'button', 'data-chip': f.key,
+      'aria-label': `Remove filter: ${f.title}, ${f.label(v)}`,
+      onclick: () => go(orAll({ ...st, [f.key]: toggle(st[f.key], v), i: '' })) }, f.label(v) + ' ×')),
+    on.length > 1 ? h('button', { class: 'quiet', type: 'button', text: 'Clear all filters', onclick: () => go(orAll(unfiltered(st))) }) : null));
   }
   for (const f of FACETS) {
     if (f.only && !f.only(st) && !st[f.key]) continue;
@@ -171,15 +175,16 @@ function renderFacets(st, counts) {
     if (f.order === 'count') vals.sort((a, b) => m.get(b) - m.get(a) || String(f.label(a)).localeCompare(f.label(b)));
     else if (f.order === 'value') vals.sort((a, b) => (+a || 9999) - (+b || 9999));
     else vals = f.fixed.filter(v => m.has(v));
-    if (st[f.key] && !vals.includes(st[f.key])) vals.unshift(st[f.key]);
+    const mine = chosen(st[f.key]);
+    vals.unshift(...mine.filter(v => !vals.includes(v)));
     if (vals.length < 2 && !st[f.key]) continue;
     const many = f.top && vals.length > f.top && !box.dataset['all' + f.key];
     const list = many ? vals.slice(0, f.top) : vals;
-    if (st[f.key] && !list.includes(st[f.key])) list.unshift(st[f.key]);      // the chosen one is never hidden
+    list.unshift(...mine.filter(v => !list.includes(v)));      // a chosen one is never hidden
     const det = h('details', { class: 'facet', 'data-k': f.key, open: !narrow || opened.has(f.key) || null },
       h('summary', {}, h('h2', { text: f.title })),
-      h('ul', {}, list.map(v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(st[f.key] === v), 'data-fk': f.key, 'data-fv': v,
-        onclick: () => go(orAll({ ...st, [f.key]: st[f.key] === v ? '' : v, i: '' })) },
+      h('ul', {}, list.map(v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(mine.includes(v)), 'data-fk': f.key, 'data-fv': v,
+        onclick: () => go(orAll({ ...st, [f.key]: toggle(st[f.key], v), i: '' })) },
       h('span', { text: f.label(v) }), h('span', { class: 'n', text: nf.format(m.get(v) || 0) }))))),
       many ? h('button', { class: 'all', type: 'button', onclick: () => { box.dataset['all' + f.key] = '1'; renderFacets(st, counts); } },
         `All ${vals.length}`) : null);
@@ -197,7 +202,7 @@ function card(d, st, small = false) {
   const href = urlFor({ ...st, i: d.key });
   const a = (d.tw && d.th) ? d.tw / d.th : 0.75;
   return h('li', { class: d.blur ? (d.blur === 2 ? 'blur sensitive' : 'blur') : null, style: `--a:${a.toFixed(3)}` },
-    h('a', { href, 'data-key': d.key, onclick: e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go({ ...st, i: d.key }); } },
+    h('a', { href, 'data-key': d.key, onclick: e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); tapped(e.currentTarget); go({ ...st, i: d.key }); } },
       h('img', { alt: d.title, loading: 'lazy', decoding: 'async', ...thumbProps(D.cfg, d, rowWidth(d, { small })) })),
     h('span', { class: 'cap', text: d.title + (d.artist ? ' · ' + d.artist : '') }));
 }
@@ -217,11 +222,14 @@ function showMore(st) {
   $('#more-wrap').hidden = showing >= shown.length;
 }
 
+/** "Did you mean hyena?" */
+const meant = (st, q) => h('span', {}, 'Did you mean ', h('button', { type: 'button', class: 'quiet', text: q, onclick: () => go({ ...st, q }) }), '?');
+
 function renderBrowse(st) {
   const r = results(st);
   renderFacets(st, r.counts);
   $('#sort').value = r.sort;
-  $('#sort').querySelector('[value=rel]').disabled = !st.q && !st.t && !st.e;
+  $('#sort').querySelector('[value=rel]').disabled = !st.q && !only(st.t) && !only(st.e);
   shown = r.list; byWord = r.byWord; picks = r.picks; showing = 0; autoLoads = 0;
   $('#grid').textContent = '';
   const n = shown.length, sum = $('#summary'); sum.textContent = '';
@@ -239,19 +247,26 @@ function renderBrowse(st) {
     } else sum.append(`No titles or tags match “${asked}”, but `, h('b', { text: nf.format(looked) }), ` ${looked === 1 ? 'picture looks' : 'pictures look'} like it`);
     if (r.artist && r.text) sum.append(`${/[.]$/.test(sum.textContent) ? '' : '.'} Only ${r.artist}’s pictures.`);
     if (lookOff()) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: 'Also search by look', onclick: () => chooseLook(false) }));
+    // a filter left on from before is easy to miss: say what it hides
+    if (n && r.anywhere > n) sum.append(' ', h('button', { type: 'button', class: 'quiet', text: `Without the filters: ${nf.format(r.anywhere)}`, onclick: () => go(unfiltered(st)) }));
+    if (n && r.maybe) sum.append(' ', meant(st, r.maybe));
   } else sum.append(h('b', { text: nf.format(n) }), n === D.docs.length ? ' public-domain pictures' : ` of ${nf.format(D.docs.length)} pictures`);
 
-  const intro = $('#intro'), col = st.c && D.bySlug.get(st.c), g = st.t && groupOf(st.t);
-  intro.textContent = ''; intro.hidden = !col && !st.t;
-  if (st.t) intro.append(h('h1', { tabindex: '-1', text: g ? LABELS[st.t] : 'No such category' }),
-    h('p', { text: g ? 'Sorted from the pictures’ own titles and tags' + (g.wide ? ', wide ones first.' : '.') : `There’s no category called “${st.t}”.` }));
-  if (col) intro.append(h(st.t ? 'h2' : 'h1', { tabindex: st.t ? null : '-1', text: col.name }), h('p', { text: col.intro }));
-  $('#r-title').hidden = !intro.hidden;
+  const intro = $('#intro'), col = only(st.c) && D.bySlug.get(st.c), t = only(st.t), g = t && groupOf(t);
+  intro.textContent = ''; intro.hidden = !col && !t;
+  if (t) intro.append(h('h1', { tabindex: '-1', text: g ? LABELS[t] : 'No such category' }),
+    h('p', { text: g ? 'Sorted from the pictures’ own titles and tags' + (g.wide ? ', wide ones first.' : '.') : `There’s no category called “${t}”.` }));
+  if (col) intro.append(h(t ? 'h2' : 'h1', { tabindex: t ? null : '-1', text: col.name }), h('p', { text: col.intro }));
+  $('#r-title').hidden = !intro.hidden; $('#nudity-note').hidden = !n;
 
   if (!n) {
+    const several = FACETS.flatMap(f => chosen(st[f.key])).length > 1;
     $('#grid').append(h('li', { class: 'empty', style: 'height:auto;width:100%' },
-      st.q ? `Nothing matches “${st.q}”${FACETS.some(f => st[f.key]) ? ' with these filters' : ''}. Try a broader word (dragon rather than wyrmling), or the artist’s name.`
-        : 'Nothing matches these filters.'));
+      ...(!st.q ? ['Nothing matches these filters. ', h('button', { type: 'button', class: 'quiet', text: 'Clear all filters', onclick: () => go(orAll(unfiltered(st))) })]
+        : r.anywhere ? [`Nothing matches “${st.q}” with ${several ? 'these filters' : 'this filter'}. `,
+          h('button', { type: 'button', class: 'tool', text: `See ${nf.format(r.anywhere)} without ${several ? 'them' : 'it'}`, onclick: () => go(unfiltered(st)) })]
+          : r.maybe ? [`Nothing matches “${st.q}”. `, meant(st, r.maybe)]
+            : [`Nothing matches “${st.q}”. If that’s how it’s spelled, Plates hasn’t got one. Try a broader word (dragon rather than wyrmling), or the artist’s name.`])));
     $('#more-wrap').hidden = true;
     return;
   }
@@ -292,7 +307,7 @@ function renderFront() {
 /** A real link that also works without leaving the page. */
 function follow(st, a) {
   a.href = urlFor(st);
-  a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(st); });
+  a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); tapped(a); go(st); });
   return a;
 }
 
@@ -373,6 +388,14 @@ async function renderDetail(st) {
   creditNotice($('#d-needs'), needsCredit(it) && { credit, licence: lic.name }, say);
   $('#d-copy').onclick = async () => {
     try { await navigator.clipboard.writeText(credit); say('Credit line copied.'); } catch { say('Couldn’t copy: select the text instead.'); }
+  };
+
+  // the phone's own share sheet; on a desk, the link on the clipboard
+  const url = new URL('?i=' + d.key, location.origin + location.pathname).href, sheet = onTouch() && !!navigator.share;
+  $('#d-share').textContent = sheet ? 'Share' : 'Copy link';
+  $('#d-share').onclick = async () => {
+    if (sheet) { try { await navigator.share({ title: d.title, url }); } catch (e) { if (e.name !== 'AbortError') say('Couldn’t open the share menu: copy the address instead.'); } return; }
+    try { await navigator.clipboard.writeText(url); say('Link copied.'); } catch { say('Couldn’t copy: use the address at the top of the browser.'); }
   };
 
   const ps = printSize(it.w, it.h);
@@ -458,11 +481,13 @@ async function render() {
   $('#front').hidden = !front; $('#browse').hidden = detail || front; $('#detail').hidden = !detail;
   document.body.classList.toggle('fronting', front);
   if (detail) {
-    await renderDetail(st); scrollTo(0, 0);
+    await renderDetail(st); settled(); scrollTo(0, 0);
     if (wired) $('#d-title').focus({ preventScroll: true });   // not on first load: the page itself is the start
     lastDetail = st.i; return;
   }
-  document.title = [st.q, st.t && LABELS[st.t], st.e && SETTING_LABELS[st.e], st.c && D.bySlug.get(st.c)?.name, 'Pictures', 'Plates'].filter(Boolean).join(' · ');
+  const names = (v, of) => chosen(v).map(of).filter(Boolean).join(', ');
+  document.title = [st.q, names(st.t, v => LABELS[v]), names(st.e, v => SETTING_LABELS[v]), names(st.c, v => D.bySlug.get(v)?.name), 'Pictures', 'Plates'].filter(Boolean).join(' · ');
+  settled();
   if (front) {
     renderFront(); lastDetail = null;
     const y = scrolls.get(location.search); requestAnimationFrame(() => scrollTo(0, y ?? 0));
@@ -488,7 +513,7 @@ function chooseLook(off) {
   setLookOff(off);
   lastQueryKey = null; lastBrowse = null; render();
   if (!off) wantLook(lookArrived);
-  $('#q').focus({ preventScroll: true });
+  if (!onTouch()) $('#q').focus({ preventScroll: true });      // there, it would bring the keyboard up
 }
 // The look tables came after the results were drawn: draw them again, but not under someone who
 // has already scrolled down them or moved into them (their next search has the lot). Only the
@@ -507,7 +532,7 @@ function wire() {
     clearTimeout(t);
     t = setTimeout(() => go({ ...readState(), q: $('#q').value.trim(), i: '' }, { replace: !!readState().q && !readState().i }), 160);
   });
-  $('#find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); go({ ...readState(), q: $('#q').value.trim(), i: '' }); });
+  $('#find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); putAway($('#q')); go({ ...readState(), q: $('#q').value.trim(), i: '' }); });
   // the skip link: focus the results (or the picture) without touching the address
   $('#skip')?.addEventListener('click', e => {
     e.preventDefault();
@@ -549,3 +574,4 @@ function wire() {
   }
   await render(); wired = true;
 })();
+

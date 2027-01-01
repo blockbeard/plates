@@ -62,3 +62,10 @@ test('a word is left out only when everything together finds nothing, and the re
 });
 
 test('no query is no search', () => { assert.equal(ask(D, null, '  ').hits, null); });
+
+test('a word nothing knows offers the nearest one that finds something', () => {
+  const r = ask(D, null, 'hounde');
+  assert.equal(r.maybe, 'hound');
+  assert.equal(ask(D, null, 'hound').maybe, '');
+  assert.equal(ask(D, null, 'zzyzx').maybe, '');
+});

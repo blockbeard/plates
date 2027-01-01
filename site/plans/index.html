@@ -24,7 +24,7 @@
   <nav aria-label="Site"><a href="../pictures/">Pictures</a><a href="./" aria-current="page">Plans</a><a href="../tokens/">Tokens</a><a href="../about/">About</a></nav>
   <form class="find" role="search" id="find">
     <label for="q" class="sr">Search the plans</label>
-    <input id="q" type="search" name="q" autocomplete="off" spellcheck="false"
+    <input id="q" type="search" name="q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
       placeholder="inn, watermill, Kyoto, crypt…">
   </form>
 </header>
@@ -56,6 +56,7 @@
   <div class="d-top"><p class="back"><a href="./" id="back">← Back to the results</a></p></div>
   <h1 id="p-title" tabindex="-1"></h1>
   <p class="who" id="p-who"></p>
+  <p class="note" id="p-note"></p>
   <ul id="p-plans" class="sheets"></ul>
   <section class="related" aria-labelledby="also-h">
     <h2 id="also-h">Pictures of it</h2>

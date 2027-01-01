@@ -4,6 +4,8 @@
 // (?q=inn&w=England, ?p=harlech-castle-wales), as there.
 import { placesFrom, results, nearby, alike, hash, FACETS } from './places.js';
 import { thumbProps, rowWidth, boxWidth, watchPictures } from '../js/thumbs.js';
+import { chosen, toggle } from '../js/filters.js';
+import { putAway, tapped, settled } from '../js/touch.js';
 
 const $ = s => document.querySelector(s), PAGE = 60, nf = new Intl.NumberFormat('en-GB');
 function h(tag, props = {}, ...kids) {
@@ -31,6 +33,7 @@ const KEYS = ['q', ...FACETS.map(f => f.key), 'sort', 'all', 'p'];
 function readState() { const u = new URLSearchParams(location.search); return Object.fromEntries(KEYS.map(k => [k, u.get(k) || ''])); }
 const narrowed = st => !!st.q || FACETS.some(f => st[f.key]);
 const isFront = st => !st.p && !st.all && !st.sort && !narrowed(st);
+const unfiltered = st => ({ ...st, ...Object.fromEntries(FACETS.map(f => [f.key, ''])), p: '' });
 const orAll = st => (narrowed(st) ? st : { ...st, all: '1' });
 function urlFor(st) {
   const u = new URLSearchParams();
@@ -49,7 +52,7 @@ function go(st, { replace = false } = {}) {
 /** A real link that also works without leaving the page. */
 function follow(st, a) {
   a.href = urlFor(st);
-  a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(st); });
+  a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); tapped(a); go(st); });
   return a;
 }
 
@@ -99,11 +102,12 @@ function renderFacets(st, counts) {
   const want = had && (had.dataset.fk ? [had.dataset.fk, had.dataset.fv] : had.dataset.chip ? [had.dataset.chip, null] : null);
   const opened = new Set([...box.querySelectorAll('details[open]')].map(d => d.dataset.k)), narrow = matchMedia('(max-width:860px)').matches;
   box.textContent = '';
-  const chosen = FACETS.filter(f => st[f.key]);
-  // taking the country off takes its region off too
-  const without = f => orAll({ ...st, [f.key]: '', ...(f.key === 'w' ? { r: '' } : {}), p: '' });
-  if (chosen.length) box.append(h('div', { class: 'chips' }, chosen.map(f => h('button', { class: 'chip', type: 'button', 'data-chip': f.key,
-    'aria-label': `Remove filter: ${f.title}, ${label[f.key](st[f.key])}`, onclick: () => go(without(f)) }, label[f.key](st[f.key]) + ' ×'))));
+  const on = FACETS.flatMap(f => chosen(st[f.key]).map(v => [f, v]));
+  // changing the countries takes the region off: it belongs to one of them
+  const flip = (f, v) => orAll({ ...st, [f.key]: toggle(st[f.key], v), ...(f.key === 'w' ? { r: '' } : {}), p: '' });
+  if (on.length) box.append(h('div', { class: 'chips' }, on.map(([f, v]) => h('button', { class: 'chip', type: 'button', 'data-chip': f.key,
+    'aria-label': `Remove filter: ${f.title}, ${label[f.key](v)}`, onclick: () => go(flip(f, v)) }, label[f.key](v) + ' ×')),
+  on.length > 1 ? h('button', { class: 'quiet', type: 'button', text: 'Clear all filters', onclick: () => go(orAll(unfiltered(st))) }) : null));
   for (const f of FACETS) {
     if (f.only && !f.only(st) && !st[f.key]) continue;
     const m = counts[f.key]; let vals = [...m.keys()];
@@ -111,14 +115,15 @@ function renderFacets(st, counts) {
     else if (f.order === 'value') vals.sort((a, b) => (+a || 9999) - (+b || 9999));
     else vals.sort((a, b) => (a === '') - (b === '') || m.get(b) - m.get(a) || label[f.key](a).localeCompare(label[f.key](b)));
     if (f.key !== 't') vals = vals.filter(v => v !== '');
-    if (st[f.key] && !vals.includes(st[f.key])) vals.unshift(st[f.key]);
+    const mine = chosen(st[f.key]);
+    vals.unshift(...mine.filter(v => !vals.includes(v)));
     if (vals.length < 2 && !st[f.key] && f.key !== 'h') continue;
     if (!vals.length) continue;
     const cut = f.top && vals.length > f.top && !box.dataset['all' + f.key], list = cut ? vals.slice(0, f.top) : vals;
-    if (st[f.key] && !list.includes(st[f.key])) list.unshift(st[f.key]);
+    list.unshift(...mine.filter(v => !list.includes(v)));
     box.append(h('details', { class: 'facet', 'data-k': f.key, open: !narrow || opened.has(f.key) || null }, h('summary', {}, h('h2', { text: f.title })),
-      h('ul', {}, list.map(v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(st[f.key] === v), 'data-fk': f.key, 'data-fv': v,
-        onclick: () => go(st[f.key] === v ? without(f) : { ...st, [f.key]: v, ...(f.key === 'w' ? { r: '' } : {}), all: '', p: '' }) },
+      h('ul', {}, list.map(v => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(mine.includes(v)), 'data-fk': f.key, 'data-fv': v,
+        onclick: () => go(flip(f, v)) },
       h('span', { text: label[f.key](v) }), h('span', { class: 'n', text: nf.format(m.get(v) || 0) }))))),
       cut ? h('button', { class: 'all', type: 'button', onclick: () => { box.dataset['all' + f.key] = '1'; renderFacets(st, counts); box.querySelector(`details[data-k=${f.key}] li:nth-child(${f.top + 1}) button`)?.focus(); } }, `All ${vals.length}`) : null));
   }
@@ -133,7 +138,8 @@ function showMore(st) {
   showing += next.length; $('#more-wrap').hidden = showing >= shown.length;
 }
 function heading(st) {
-  const what = st.t ? label.t(st.t) : 'Plans', at = [st.r, st.w].filter(Boolean).join(', ');
+  const all = (k, name) => chosen(st[k]).map(name).join(' or ');
+  const what = st.t ? all('t', label.t) : 'Plans', at = [all('r', label.r), all('w', label.w)].filter(Boolean).join(', ');
   return what + (at ? ` in ${at}` : '') + (st.q ? ` matching “${st.q}”` : '');
 }
 function renderBrowse(st) {
@@ -144,8 +150,20 @@ function renderBrowse(st) {
   $('#r-title').textContent = heading(st);
   const plans = shown.reduce((n, p) => n + p.plans.length, 0), sum = $('#summary');
   sum.textContent = ''; sum.append(h('b', { text: many(shown.length, 'place', 'places') }), `, ${many(plans, 'plan', 'plans')}`);
+  const more = st.q && shown.length && r.found > shown.length;      // a filter left on from before is easy to miss
+  if (more) sum.append('. ', h('button', { type: 'button', class: 'quiet', text: `Without the filters: ${nf.format(r.found)}`, onclick: () => go(unfiltered(st)) }));
   if (!shown.length) {
     sum.textContent = 'No places';
+    const filters = FACETS.flatMap(f => chosen(st[f.key])).length, them = filters > 1;
+    if (filters && r.found) {
+      $('#grid').append(h('li', { class: 'empty' }, st.q ? `Nothing matches “${st.q}” with ${them ? 'these filters' : 'this filter'}. ` : 'Nothing matches these filters. ',
+        h('button', { type: 'button', class: 'tool', text: st.q ? `See ${nf.format(r.found)} without ${them ? 'them' : 'it'}` : 'Clear all filters', onclick: () => go(orAll(unfiltered(st))) })));
+      $('#more-wrap').hidden = true; return;
+    }
+    if (r.maybe) {
+      $('#grid').append(h('li', { class: 'empty' }, `Nothing matches “${st.q}”. Did you mean `, h('button', { type: 'button', class: 'quiet', text: r.maybe, onclick: () => go({ ...st, q: r.maybe }) }), '?'));
+      $('#more-wrap').hidden = true; return;
+    }
     $('#grid').append(h('li', { class: 'empty' }, st.q ? `Nothing matches “${st.q}”${FACETS.some(f => st[f.key]) ? ' with these filters' : ''}. Try a kind of building (inn, mill, temple) or a country${st.q ? ', or ' : '.'}` : 'Nothing matches these filters.',
       st.q ? h('a', { href: '../pictures/?q=' + encodeURIComponent(st.q), text: 'look for it in the pictures' }) : null, st.q ? '.' : null));
     $('#more-wrap').hidden = true; return;
@@ -167,6 +185,7 @@ function renderPlace(st) {
     p.region && follow({ w: p.country, r: p.region }, h('a', { text: p.region })), p.country && follow({ w: p.country }, h('a', { text: p.country }))].filter(Boolean);
   bits.forEach((b, i) => who.append(i ? ' · ' : '', b));
   if (p.from) who.append(` · ${p.from === p.to ? 'from ' + p.from : `drawn ${p.from} to ${p.to}`}`);
+  $('#p-note').textContent = `Open ${p.plans.length === 1 ? 'the' : 'a'} plan to zoom in, download it or make a token.`;
   $('#p-plans').textContent = '';
   // "Harlech Castle: ground plan" under the heading Harlech Castle needs only "Ground plan"
   const short = d => cap(d.title.startsWith(p.name + ': ') ? d.title.slice(p.name.length + 2) : d.title);
@@ -185,6 +204,7 @@ function renderPlace(st) {
 let lastPlace = null, wired = false;
 function render() {
   const st = readState(), front = isFront(st), place = !!st.p;
+  settled();
   // the address holds the search without its last space: leave the box alone, or "round tower" can't be typed
   if ($('#q').value.trim() !== st.q) $('#q').value = st.q;
   $('#front').hidden = !front; $('#browse').hidden = front || place; $('#place').hidden = !place;
@@ -211,7 +231,7 @@ function wire() {
   let t;
   const typed = () => { const st = readState(), q = $('#q').value.trim(); return { ...st, q, p: '', all: q || narrowed({ ...st, q: '' }) ? '' : st.all, sort: st.sort === 'rel' ? '' : st.sort }; };
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go(typed(), { replace: !!readState().q && !readState().p }), 160); });
-  $('#find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); go(typed()); });
+  $('#find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); putAway($('#q')); go(typed()); });
   $('#skip').addEventListener('click', e => { e.preventDefault(); const m = [$('#place'), $('#front'), $('#results')].find(x => !x.hidden && !x.closest('[hidden]')); m.focus({ preventScroll: true }); m.scrollIntoView({ block: 'start' }); });
   $('#sort').addEventListener('change', () => go({ ...readState(), sort: $('#sort').value }, { replace: true }));
   follow({ all: '1' }, $('#f-all'));

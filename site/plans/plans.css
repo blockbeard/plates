@@ -22,6 +22,8 @@
 #place .related .places{margin-top:4px}
 .tiles .pic{background:#fff}
 .tiles .pic img{object-fit:contain;object-position:50% 50%;padding:8px;mix-blend-mode:multiply}
+.places a:active .sheet,.places a.tapped .sheet,.sheets a:active .sheet{border-color:var(--ox);box-shadow:0 0 0 2px var(--ox)}
+#place .note{margin:0}
 @media (max-width:760px){
   .places{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px 10px}
   .sheets{grid-template-columns:1fr}

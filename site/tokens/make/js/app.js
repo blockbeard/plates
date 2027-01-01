@@ -12,6 +12,8 @@ import * as db from './store.js';
 import { pictureNumber, factsFor } from './from.js';
 import { creditNotice } from '../../../js/catalogue.js';
 import { trayCredits } from './files.js';
+import { guardSliders } from '../../../js/touch.js';
+import { twoFingers, startTurn, turned } from './turn.js';
 
 const $ = s => document.querySelector(s);
 const PREVIEW = 720, THUMB = 112, WORK_MAX = 2048;
@@ -34,9 +36,15 @@ const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = se
 const tokenPngNow = t => pngNow(renderFor(t, S.style.size), tokenText(t));
 const tokenPng = t => pngBlob(renderFor(t, S.style.size), tokenText(t));
 let statusTimer;
-function say(msg) {
+function say(msg, undo = null) {
   const el = $('#status'); el.textContent = msg; el.classList.add('on');
-  clearTimeout(statusTimer); statusTimer = setTimeout(() => el.classList.remove('on'), 3500);
+  if (undo) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo';
+    b.addEventListener('click', () => { el.classList.remove('on'); el.textContent = ''; undo(); }, { once: true });
+    el.append(' ', b);
+  }
+  el.classList.toggle('asks', !!undo);
+  clearTimeout(statusTimer); statusTimer = setTimeout(() => el.classList.remove('on', 'asks'), undo ? 9000 : 3500);
 }
 const loadImage = url => new Promise((res, rej) => {
   const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('That image couldn’t be read.')); im.src = url;
@@ -84,7 +92,7 @@ function renderFrameSelect() {
 
 // --- tokens --------------------------------------------------------------------------------
 const cur = () => S.tokens.find(t => t.id === S.current) || null;
-const record = t => ({ id: t.id, name: t.name, blob: t.blob, crop: t.crop, paper: t.paper, added: t.added,
+const record = t => ({ id: t.id, name: t.name, blob: t.blob, crop: t.crop, start: t.start, paper: t.paper, added: t.added,
   source: t.source || "", from: t.from || "",       // source, from: a picture on this site and its page
   credit: t.credit || "", author: t.author || "", licence: t.licence || "" });
 // Safari's private windows can't keep pictures, and refuse with no error at all: the token still works
@@ -133,6 +141,7 @@ async function addFiles(files, extra = {}) {
       paper: { on: false, threshold: 0.86 }, added: Date.now(), ...extra };
     try { await prepare(t); } catch { bad++; continue; }
     t.crop = { ...defaultCrop(t.work.width, t.work.height), ...t.startCrop }; delete t.startCrop;
+    t.start = { ...t.crop };      // how it opened, for Reset crop and Start again
     S.tokens.push(t); await saveToken(t); last = t;
   }
   if (last) select(last.id); else renderTray();
@@ -228,6 +237,7 @@ function renderTray() {
   const has = !!cur();
   $('#empty').hidden = has;
   $('#crop').querySelectorAll('input, button').forEach(e => { e.disabled = !has; });
+  $('#again').disabled = !has;
   $('#dl').disabled = $('#copy').disabled = !has;
   $('#dl-all').disabled = !S.tokens.length; $('#clear').hidden = !S.tokens.length;
   if (hadFocus) (ol.querySelector(`li[data-id="${CSS.escape(S.current || '')}"]`) || ol.querySelector('li') || $('#add')).focus();
@@ -260,19 +270,22 @@ function pan(dx, dy) {
 }
 const preview = $('#preview'), pointers = new Map();
 let pinch = null;
-const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
 preview.addEventListener('pointerdown', e => {
   const t = cur(); if (!t) return;
   preview.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   preview.classList.add('dragging');
-  if (pointers.size === 2) pinch = { d: spread(), zoom: t.crop.zoom };
+  if (pointers.size === 2) { const f = twoFingers(pointers); pinch = { d: f.d, zoom: t.crop.zoom, rot: t.crop.rot, turn: startTurn(f.a) }; }
 });
 preview.addEventListener('pointermove', e => {
   const p = pointers.get(e.pointerId); if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
   if (pointers.size === 1) pan(dx, dy);
-  else if (pointers.size === 2 && pinch) setZoom(pinch.zoom * spread() / pinch.d);
+  else if (pointers.size === 2 && pinch) {
+    const f = twoFingers(pointers), t = cur();
+    t.crop.rot = turned(pinch.turn, f.a, pinch.rot); $('#rot').value = t.crop.rot;
+    setZoom(pinch.zoom * f.d / pinch.d);
+  }
 });
 const lift = e => {
   pointers.delete(e.pointerId);
@@ -299,11 +312,26 @@ preview.addEventListener('keydown', e => {
   else return;
   e.preventDefault();
 });
+guardSliders();
 $('#zoom').addEventListener('input', e => setZoom(Math.exp(Number(e.target.value))));
 $('#rot').addEventListener('input', e => { const t = cur(); if (!t) return; t.crop.rot = Number(e.target.value); cropChanged(t); });
 $('#reset').addEventListener('click', () => {
   const t = cur(); if (!t) return;
-  t.crop = defaultCrop(t.work.width, t.work.height); syncCrop(); cropChanged(t);
+  t.crop = startOf(t); syncCrop(); cropChanged(t);
+});
+const startOf = t => ({ ...(t.start || defaultCrop(t.work.width, t.work.height)) });
+// The token as it first opened: its crop, its paper, and the chosen preset without the changes made
+// to it since. The look covers the whole tray, so there's an Undo.
+$('#again').addEventListener('click', () => {
+  const t = cur(); if (!t) return;
+  const was = { crop: { ...t.crop }, paper: { ...t.paper }, style: structuredClone(S.style) };
+  const put = (crop, paper, style) => {
+    t.crop = { ...crop }; t.paper = { ...paper }; S.style = normaliseStyle(structuredClone(style));
+    if (S.style.frame.id && !S.frames.has(S.style.frame.id)) S.style.frame.id = null;
+    renderFrameSelect(); syncControls(); styleChanged(); if (cur() === t) syncCrop(); cropChanged(t);
+  };
+  put(startOf(t), { on: false, threshold: 0.86 }, presetById(S.presetId)?.style || S.style);
+  say('Back to how it started.', () => { if (S.tokens.includes(t)) put(was.crop, was.paper, was.style); });
 });
 $('#paper').addEventListener('change', e => {
   const t = cur(); if (!t) return;

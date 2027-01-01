@@ -90,3 +90,15 @@ test('neighbours: the same region first by kind; the same kind elsewhere, never 
   assert.deepEqual(alike(D, p).map(x => x.slug).sort(), ['bell', 'krug']);
   assert.deepEqual(nearby(D, D.bySlug.get('peel')), []);
 });
+
+test('two kinds or two countries at once, and what a filter hides is counted', () => {
+  assert.deepEqual(slugs(results(D, st({ t: 'castle|tower', sort: 'az' }))), ['peel', 'dover']);
+  const r = results(D, st({ q: 'inn', w: 'Scotland' }));
+  assert.deepEqual([r.list.length, r.found], [0, 3]);
+});
+
+test('a misspelt place offers the nearest word, only when nothing was found', () => {
+  const r = results(D, st({ q: 'gorge' }));
+  assert.deepEqual([r.list.length, r.maybe], [0, 'george']);
+  assert.equal(results(D, st({ q: 'george' })).maybe, '');
+});

@@ -6,6 +6,7 @@
 //   and the page says so.
 import { fold, stem, STOP, search, words } from './search.js';
 import { withLook } from './look.js';
+import { suggest, wordCounts } from './spell.js';
 
 const PICKS = 12;             // the most chosen pictures put first
 const NOT_NAMES = new Set(['unknown', 'artist', 'artists', 'various', 'after', 'school', 'workshop', 'anonymous', 'circle', 'illuminators',
@@ -89,8 +90,17 @@ export function split(w, known) {
   return w;
 }
 
+/** The words a misspelling may have meant: the pictures' own, the artists' names and the creatures with tokens. */
+function spellings(D) {
+  const counts = wordCounts(D.index), add = (w, n) => { if ((counts.get(w) || 0) < n) counts.set(w, n); };
+  for (const [name, set] of D.names) for (const w of name.split(' ')) add(w, set.size);
+  for (const [name, ids] of D.picked) for (const w of name) add(w, ids.length);
+  return counts;
+}
+
 /** D: { docs, index, vocab, names, picked, byId }, look: the look tables or null.
-    Returns { hits, looked, chosen (ids, in order), widened, artist, text, without: [words left out] }; hits null for no query. */
+    Returns { hits, looked, chosen (ids, in order), widened, artist, text, without: [words left out], maybe }; hits null for no query.
+    maybe: the query respelled, when it has a word nothing knows and that finds something ("hyenna" -> "hyena"). */
 export function ask(D, look, q) {
   const known = knower(D.index, D.vocab, look, D.picked);
   const described = t => { const ws = typed(t); return !!look && (look.looks.has(ws.join(' ')) || look.looks.has([...ws.slice(0, -1), stem(ws[ws.length - 1] || '')].join(' '))); };
@@ -106,7 +116,7 @@ export function ask(D, look, q) {
   let who = takeArtist(D.names, q);
   if (!who.rest) who = { docs: null, rest: q };        // an artist's name alone is an ordinary search
   let artist = who.docs ? commonest([...who.docs].map(i => D.docs[i].artist)).replace(/,? (and|&) others$/, '') : '';
-  const none = { hits: null, looked: [], chosen: [], widened: [], artist: '', text: '', without: [] };
+  const none = { hits: null, looked: [], chosen: [], widened: [], artist: '', text: '', without: [], maybe: '' };
   const text = typed(who.rest).map(w => split(w, known)).join(' ');
   let r = run(text), without = [];
   if (!r) return none;
@@ -125,6 +135,11 @@ export function ask(D, look, q) {
     const all = run(text);
     if (all && all.n) { r = all; artist = ''; without = mine; }
   }
+  let maybe = '';
+  if (!r.n || without.some(w => !known(w))) {
+    maybe = suggest(q, w => known(w) || D.names.has(w), D.counts ||= spellings(D));
+    if (maybe && !run(maybe)?.n) maybe = '';
+  }
   if (!r.n) without = [];
-  return { ...r, artist, without };
+  return { ...r, artist, without, maybe };
 }

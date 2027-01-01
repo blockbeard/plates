@@ -2,6 +2,7 @@
 // chosen look by the token maker's own code, so a downloaded token is the same as one made there.
 // The address holds the set, name and type (?set=old&q=wolf); ticks last for the visit, and the
 // look, its custom colours, the size and swapped pictures are kept in this browser.
+import { putAway } from '../../js/touch.js';
 import { readTokens, findCreatures, byType, makerCrop, credit, needsCredit, creditsText, creditNotice } from './sets.js';
 import { normaliseStyle, SHIPPED, shippedStyle, PALETTES, customStyle, isColour } from '../make/js/presets.js';
 import { renderToken, makeCanvas } from '../make/js/render.js';
@@ -286,7 +287,7 @@ async function ownLooks() {
 // --- the page --------------------------------------------------------------------------------
 function wire() {
   let t;
-  $('#controls').addEventListener('submit', e => e.preventDefault());
+  $('#controls').addEventListener('submit', e => { e.preventDefault(); putAway($('#q')); });
   $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go({ ...readState(), q: $('#q').value.trim() }), 120); });
   $('#type').addEventListener('change', () => go({ ...readState(), type: $('#type').value }));
   $('#sort').addEventListener('change', () => go({ ...readState(), sort: $('#sort').value }));
