@@ -97,7 +97,7 @@ export function hostName(url) {
 export function creditLine(d, it, { changed = false } = {}) {
   // a pack by several artists names each picture's own ({artist} in its credit)
   if (it.licence) return `${d.title}. ${(changed && it.licence.changed) || it.licence.credit}`.replace('{artist}', it.artist || 'its artist');
-  return `${d.title}${it.artist ? ', ' + it.artist : ''}${it.year ? ' (' + it.year + ')' : ''}. Public domain` +
+  return `${d.title}${it.artist ? ', ' + it.artist : ''}${it.year ? ' (' + it.year + (it.to ? '–' + it.to : '') + ')' : ''}. Public domain` +
     `${it.source ? '; scan via ' + hostName(it.source) : ''}.`;
 }
 

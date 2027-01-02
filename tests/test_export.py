@@ -48,7 +48,7 @@ class ChooseCopies(unittest.TestCase):
 
 class LeftOut(unittest.TestCase):
     ROW = {"artist": "", "key": "C1029000027", "collection": "victor-hugo-drawings", "title": "Carnet", "tags": "",
-           "description": "", "grp": "Drawings", "nsfw": 0, "artist_dates": "1802–1885", "year": 1856}
+           "description": "", "grp": "Drawings", "nsfw": 0, "artist_dates": "1802–1885", "year": 1856, "date": "1856"}
     FACTS = {"nationality": "FR", "origin": "FR", "scan": "free"}
 
     def test_a_left_out_image_is_held_with_its_reason(self):
@@ -144,7 +144,7 @@ class CorrectedTitles(unittest.TestCase):
 class OpenLicence(unittest.TestCase):
     ROW = {"artist": "", "key": "C1036000001", "collection": "terrible-character-portraits", "title": "Troll 3", "tags": "",
            "description": "", "grp": "Terrible Character Portraits", "nsfw": 0, "artist_dates": None,
-           "year": 2011, "image_licence": "CC BY 3.0 (Jeff Preston)"}
+           "year": 2011, "date": "", "image_licence": "CC BY 3.0 (Jeff Preston)"}
     FACTS = {"scan": "free", "licence": {"name": "CC BY 3.0", "url": "u", "credit": "c"}}
 
     def args(self, tmp):

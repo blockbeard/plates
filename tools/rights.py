@@ -28,12 +28,20 @@ OLD_WORK_YEARS = 150                            # neither date known: the work i
 OLD_BIRTH_YEARS = OLD_WORK_YEARS + YOUNGEST     # only the birth known: born at least this long ago
 
 
+# The US gave foreign work its copyright back on 1 January 1996, but only if it was still in copyright
+# at home that day (17 USC 104A). Years after the artist's death that copyright then lasted there, to
+# the end of the last year. Japan: 50, so an artist who died in 1945 was free from that very day.
+US_RESTORED = 1996
+HOME_TERM_1996 = {"JP": 50}
+
+
 @dataclass
 class Facts:
     death_year: Optional[int]       # the artist's; None if unknown
     year: Optional[int]             # first publication (or making, for unpublished work)
     nationality: Optional[str]      # ISO country code of the artist
     origin: Optional[str]           # ISO country code of first publication
+    span: Optional[tuple] = None    # (first, last) year in the source's own words (years_in)
 
 
 @dataclass
@@ -49,6 +57,25 @@ def death_year(artist_dates: Optional[str]) -> Optional[int]:
         return None
     m = re.search(r"[–—-]\s*(?:c\.\s*)?(\d{4})\s*$", artist_dates.strip())
     return int(m.group(1)) if m else None
+
+
+def years_in(date: Optional[str]) -> Optional[tuple]:
+    """The first and last year a written date names: '1900 - 1936' -> (1900, 1936), '1881–86' ->
+    (1881, 1886), '1936' -> (1936, 1936). None without one. '1904-12' is a month, not a range."""
+    text = date or ""
+    years = [int(y) for y in re.findall(r"(?<!\d)(1\d{3}|20\d{2})(?!\d)", text)]
+    for first, dash, end in re.findall(r"(?<!\d)(1\d{3}|20\d{2})\s*([–—/-])\s*(\d{2})(?!\d)", text):
+        if int(end) > int(first[2:]) and (dash != "-" or int(end) > 12):
+            years.append(int(first[:2] + end))
+    return (min(years), max(years)) if years else None
+
+
+def home_term_ended(f: Facts) -> bool:
+    """Whether US copyright was never given back, because the work was already free at home in 1996.
+    Work dated wholly after the artist's death doesn't count: the credit is probably wrong."""
+    term = HOME_TERM_1996.get(f.origin) if f.origin == f.nationality else None
+    first = f.year if f.year is not None else f.span[0] if f.span else None
+    return bool(term and f.death_year + term < US_RESTORED and (first is None or first <= f.death_year))
 
 
 GOVERNMENT_TERM = {"GB": 50, "IN": 60}      # years from publication (Crown copyright, CDPA s.163; Indian Act s.28)
@@ -87,18 +114,28 @@ def classify(f: Facts, build_year: int) -> Verdict:
     us_cutoff = build_year - 95      # US: published before this year is public domain
 
     if f.death_year is None:
-        if f.year is not None and f.year <= build_year - OLD_WORK_YEARS:
-            return Verdict(PD_BOTH, f"no author dates, but made in {f.year}")
-        return Verdict(UNKNOWN, "no author dates", f.year + OLD_WORK_YEARS if f.year is not None else None)
+        made = max(f.year, f.span[1]) if f.year is not None and f.span else f.year
+        if made is not None and made <= build_year - OLD_WORK_YEARS:
+            return Verdict(PD_BOTH, f"no author dates, but made in {made}" if made == f.year
+                           else f"no author dates, but made between {f.year} and {made}")
+        return Verdict(UNKNOWN, "no author dates", made + OLD_WORK_YEARS if made is not None else None)
 
-    year = f.year
-    assumed = ""
+    # The latest it could be: the last year of a range; with no year at all, the artist's death year,
+    # or a later one in the written date.
+    last = f.span[1] if f.span else None
+    year, assumed = f.year, ""
     if year is None:
-        # unknown publication year: assume the latest it could be
-        year, assumed = f.death_year, " (year unknown: assumed the artist's death year)"
+        if last is not None and last > f.death_year:
+            year = last
+        else:
+            year, assumed = f.death_year, " (year unknown: assumed the artist's death year)"
+    published = f"published in {year}"
+    if last is not None and last > year:
+        published, year = f"dated {year} to {last}", last
 
     uk_free = f.death_year < uk_cutoff
-    us_free = year < us_cutoff
+    at_home = year >= us_cutoff and home_term_ended(f)
+    us_free = year < us_cutoff or at_home
     uk_free_from = f.death_year + 71
     us_free_from = year + 96
 
@@ -106,16 +143,17 @@ def classify(f: Facts, build_year: int) -> Verdict:
         # comparison of terms (CDPA s.12(6)): a non-UK author first published outside the UK gets
         # no longer in the UK than at home; for US first publication, the US term has ended
         if f.origin == "US" and f.nationality not in (None, "GB") :
-            return Verdict(PD_BOTH, f"US work published in {year}: UK term follows the US term{assumed}")
+            return Verdict(PD_BOTH, f"US work {published}: UK term follows the US term{assumed}")
         if f.nationality is None or f.origin is None:
             return Verdict(UNKNOWN, "artist died too recently for the UK, and nationality or origin is missing")
         return Verdict(UK_PROTECTED, f"artist died in {f.death_year}{assumed}", uk_free_from)
 
     if uk_free and us_free:
-        return Verdict(PD_BOTH, f"artist died in {f.death_year}; published in {year}{assumed}")
+        return Verdict(PD_BOTH, f"artist died in {f.death_year}; {published}{assumed}"
+                       + ("; already out of copyright in Japan in 1996, so not protected in the US" if at_home else ""))
     if uk_free and not us_free:
-        return Verdict(US_PROTECTED, f"published in {year}, still in US copyright{assumed}", us_free_from)
-    return Verdict(UK_PROTECTED, f"artist died in {f.death_year} and published in {year}{assumed}",
+        return Verdict(US_PROTECTED, f"{published}, still in US copyright{assumed}", us_free_from)
+    return Verdict(UK_PROTECTED, f"artist died in {f.death_year}; {published}{assumed}",
                    max(uk_free_from, us_free_from))
 
 

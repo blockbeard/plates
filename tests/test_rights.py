@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-from rights import (Facts, classify, classify_artist, death_year, scan_ok, PD_BOTH, UK_PROTECTED, US_PROTECTED,  # noqa: E402
+from rights import (Facts, classify, classify_artist, death_year, scan_ok, years_in, PD_BOTH, UK_PROTECTED, US_PROTECTED,  # noqa: E402
                     UNKNOWN)
 
 Y = 2026
@@ -103,6 +103,27 @@ class Classify(unittest.TestCase):
             facts = json.load(open(os.path.join(root, name + ".json"), encoding="utf-8"))[name]
             self.assertFalse([k for k, f in facts.items() if "undated_ok" in f or (name == "artists" and "undated" in f)])
 
+    def test_a_range_counts_by_its_last_year(self):
+        self.check(Facts(1939, 1920, "GB", "GB", (1920, 1930)), PD_BOTH)
+        self.check(Facts(1939, 1920, "GB", "GB", (1920, 1935)), US_PROTECTED, 2031)
+        self.check(Facts(None, 1870, "US", "US", (1870, 1880)), UNKNOWN, 2030)
+        self.assertIn("dated 1920 to 1930", classify(Facts(1939, 1920, "GB", "GB", (1920, 1930)), Y).reason)
+
+    def test_a_written_date_counts_when_the_year_is_blank(self):    # a namesake's prints, January 2027
+        self.check(Facts(1861, None, "JP", "JP", (1936, 1936)), US_PROTECTED, 2032)
+        self.check(Facts(1861, None, "GB", "GB", (1936, 1936)), US_PROTECTED, 2032)
+        self.check(Facts(1861, None, "JP", "JP", (1840, 1850)), PD_BOTH)
+
+    def test_japanese_artists_free_at_home_by_1996(self):
+        self.check(Facts(1945, 1935, "JP", "JP"), PD_BOTH)
+        self.check(Facts(1945, 1900, "JP", "JP", (1900, 1936)), PD_BOTH)
+        self.assertIn("dated 1900 to 1936", classify(Facts(1945, 1900, "JP", "JP", (1900, 1936)), Y).reason)
+        self.check(Facts(1946, 1935, "JP", "JP"), US_PROTECTED, 2031)    # still protected there in 1996
+        self.check(Facts(1945, 1935, "JP", "US"), US_PROTECTED, 2031)    # first published in the US
+        self.check(Facts(1945, 1935, "DE", "DE"), US_PROTECTED, 2031)    # other countries aren't worked out
+        self.check(Facts(1861, 1936, "JP", "JP"), US_PROTECTED, 2032)    # long after the artist's death
+        self.check(Facts(1945, None, "JP", "JP"), PD_BOTH)
+
     def test_missing_nationality_when_it_matters(self):
         self.check(Facts(1966, 1925, None, "US"), UNKNOWN)
 
@@ -113,6 +134,15 @@ class Classify(unittest.TestCase):
         g = Facts(1900, 1931, "GB", "GB")
         self.assertEqual(classify(g, 2026).status, US_PROTECTED)
         self.assertEqual(classify(g, 2027).status, PD_BOTH)
+
+
+class YearsIn(unittest.TestCase):
+    def test_reads_written_dates(self):
+        for text, want in (("1900 - 1936", (1900, 1936)), ("c. 1900 - c. 1945", (1900, 1945)), ("1881–86", (1881, 1886)),
+                           ("1936", (1936, 1936)), ("1897-06", (1897, 1897)), ("1904-12", (1904, 1904)),
+                           ("1925-36", (1925, 1936)), ("blade, dated 1525; mounting, 19th century", (1525, 1525)),
+                           ("19th century", None), ("", None), (None, None)):
+            self.assertEqual(years_in(text), want, text)
 
 
 class Scan(unittest.TestCase):

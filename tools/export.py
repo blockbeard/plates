@@ -48,7 +48,7 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from rights import Facts, Verdict, classify, classify_artist, death_year, scan_ok, PD_BOTH  # noqa: E402
+from rights import Facts, Verdict, classify, classify_artist, death_year, scan_ok, years_in, PD_BOTH  # noqa: E402
 import looks  # noqa: E402
 import plans  # noqa: E402
 import previews  # noqa: E402
@@ -252,6 +252,7 @@ def main():
         if not r["source_url"] and dl:
             lw, lh = dl["a5"] or dl["a6"]
 
+        span = years_in(r["date"])
         est = "" if r["year"] else (working_life(r["artist_dates"]) or facts[slug].get("undated", ""))
         list_rows.append([
             num,                                   # 0 id
@@ -276,6 +277,7 @@ def main():
             "rights": v.reason, "description": desc, "tags": tags, "blur": bool(blur),
             **({"licence": facts[slug]["licence"]} if "licence" in facts[slug] else {}),
             **({"est": est} if est else {}),
+            **({"to": span[1]} if r["year"] and span and span[1] > r["year"] else {}),   # a range's last year
             **({"dl": dl} if dl else {}),
         })
         tally["with download sizes"] += bool(dl)
@@ -470,7 +472,9 @@ def check(r, f, args):
         return (("no file", "no picture file") if not os.path.exists(os.path.join(args.thumbs, r["key"] + ".webp"))
                 else ("ok", lic, lic))
     says = getattr(args, "artists", {}).get(r["artist"] or "") if not death_year(r["artist_dates"]) else None
-    v = (classify_artist(says, r["year"], args.year) if says else None) or classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"]), args.year)
+    span = years_in(r["date"])
+    v = (classify_artist(says, r["year"] and max(r["year"], span[1] if span else 0), args.year) if says else None) \
+        or classify(Facts(death_year(r["artist_dates"]), r["year"], f["nationality"], f["origin"], span), args.year)
     if v.status != PD_BOTH:
         return (v.status, f"{v.status}: {v.reason}" + (f"; free from 1 January {v.free_from}" if v.free_from else ""))
     s = scan_ok(r["image_licence"], f["scan"])

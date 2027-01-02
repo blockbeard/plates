@@ -104,6 +104,7 @@ test('open-licence art gets its licence credit, and the changed wording for a to
   const tcp = { licence: { name: 'CC BY 3.0', credit: 'Art by Jeff Preston, CC BY 3.0' } };
   assert.equal(creditLine({ title: 'Troll 3' }, tcp, { changed: true }), 'Troll 3. Art by Jeff Preston, CC BY 3.0');
   assert.match(creditLine({ title: 'Goblin' }, { artist: 'Ford', year: 1900 }), /Public domain/);
+  assert.match(creditLine({ title: 'Crow' }, { artist: 'Koson', year: 1900, to: 1936 }), /^Crow, Koson \(1900–1936\)\. Public domain/);
 });
 
 test('download sizes: A6 then A5 from the manifest, a small original as itself', async () => {

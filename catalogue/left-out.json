@@ -1,5 +1,5 @@
 {
- "_about": "Images left out of the site by eye, though their rights are fine: notebook covers, blank pages, pages that are mostly writing, modern colourings, files enlarged with AI. apelles keeps them. Keyed by apelles key (C + image id); export.py holds each one and lists it in withheld.json with the reason.",
+ "_about": "Images left out of the site by eye, though their rights are fine: notebook covers, blank pages, pages that are mostly writing, modern colourings, files enlarged with AI, pictures credited to the wrong artist. apelles keeps them. Keyed by apelles key (C + image id); export.py holds each one and lists it in withheld.json with the reason.",
  "images": [
   {
    "key": "C1029000026",
@@ -1926,6 +1926,492 @@
    "collection": "dore",
    "title": "Bpt6k10470488 f26",
    "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1008000006",
+   "collection": "japanese-prints",
+   "title": "Woodstock",
+   "why": "credited to Utagawa Kuniyoshi (died 1861) but dated 1936 or 1938, so by someone else, and too recent"
+  },
+  {
+   "key": "C1008000007",
+   "collection": "japanese-prints",
+   "title": "Trapeze Girl",
+   "why": "credited to Utagawa Kuniyoshi (died 1861) but dated 1936 or 1938, so by someone else, and too recent"
+  },
+  {
+   "key": "C1008000008",
+   "collection": "japanese-prints",
+   "title": "Tight Rope Performer",
+   "why": "credited to Utagawa Kuniyoshi (died 1861) but dated 1936 or 1938, so by someone else, and too recent"
+  },
+  {
+   "key": "C1008000001",
+   "collection": "japanese-prints",
+   "title": "Blade and Mounting for a Dagger (Tantō)",
+   "why": "a weapon credited to a print artist of the same name"
+  },
+  {
+   "key": "C1008000309",
+   "collection": "japanese-prints",
+   "title": "Arrowhead (<i>Yanone</i>)",
+   "why": "a weapon credited to a print artist of the same name"
+  },
+  {
+   "key": "C1026000031",
+   "collection": "bilibin",
+   "title": "Maria Morevna (Bilibin) old orph. - 05",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1026000032",
+   "collection": "bilibin",
+   "title": "Maria Morevna (Bilibin) old orph. - 07",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1026000033",
+   "collection": "bilibin",
+   "title": "Maria Morevna (Bilibin) old orph. - 06",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1026000035",
+   "collection": "bilibin",
+   "title": "Maria Morevna (Bilibin) old orph. - 09",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1026000110",
+   "collection": "bilibin",
+   "title": "Билибин img559",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1011000201",
+   "collection": "kley",
+   "title": "Skizzenbuch I 1909 pg. 03",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1011000319",
+   "collection": "kley",
+   "title": "Skizzenbuch II 1910 pg. 03",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000464",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur (Page 5) BHL47388505",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000627",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388034",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000628",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47387972",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000629",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388071",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000630",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388168",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000631",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388171",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000632",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388224",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000633",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388227",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000634",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388282",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000635",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388285",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000636",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388332",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000637",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388335",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000638",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388386",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000639",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388389",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000640",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388444",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000641",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388447",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1012000652",
+   "collection": "haeckel",
+   "title": "Kunstformen der Natur BHL47388498",
+   "why": "a page of writing, with no picture"
+  },
+  {
+   "key": "C1020000448",
+   "collection": "hokusai",
+   "title": "Beroemde blikken op de Oostelijke hoofdstad",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000449",
+   "collection": "hokusai",
+   "title": "Beroemde blikken op de Oostelijke hoofdstad",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000450",
+   "collection": "hokusai",
+   "title": "Schetsboek van Hokusai",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000451",
+   "collection": "hokusai",
+   "title": "Schetsboek van Hokusai",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000453",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000454",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000455",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000456",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000457",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000458",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000459",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000460",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000553",
+   "collection": "hokusai",
+   "title": "Beroemde blikken op de Oostelijke hoofdstad",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000554",
+   "collection": "hokusai",
+   "title": "Geïilustreerde Senjimon",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000572",
+   "collection": "hokusai",
+   "title": "Schetsboek van Hokusai - derde deel",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000573",
+   "collection": "hokusai",
+   "title": "Schetsboek met tekeningen uit één penseelstreek",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000574",
+   "collection": "hokusai",
+   "title": "Geïllustreerd boek over aanvoerders",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000575",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000599",
+   "collection": "hokusai",
+   "title": "Spiegel van meesterlijke ambachtslieden",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000620",
+   "collection": "hokusai",
+   "title": "Hokusai`s verzameling fatsoenlijke vrouwen",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000621",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000622",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000623",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000624",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000625",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000626",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000627",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000628",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000629",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000630",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000631",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000650",
+   "collection": "hokusai",
+   "title": "Hokusai manga",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000651",
+   "collection": "hokusai",
+   "title": "Reisalbum van Hokusai",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000656",
+   "collection": "hokusai",
+   "title": "Transmitting the Spirit, Revealing the Form of Things: Hokusai Sketchbooks, volume 2 (Denshin kaishu: Hokusai manga, nihen )",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000657",
+   "collection": "hokusai",
+   "title": "Transmitting the Spirit, Revealing the Form of Things: Hokusai Sketchbooks, volume 13 (Denshin kaishu: Hokusai manga, jūsanpen)",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000658",
+   "collection": "hokusai",
+   "title": "Random Sketches by Hokusai, Volume 12",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000131",
+   "collection": "japanese-prints",
+   "title": "De geschiedenis van de verdiensten van Toyotomi",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000132",
+   "collection": "japanese-prints",
+   "title": "Verhalen over de ware loyaliteit van de trouwe samoerai",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000202",
+   "collection": "japanese-prints",
+   "title": "Hemelse lantaarn",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000394",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, eerste deel, deel 1",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000395",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, eerste deel, deel 2",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000396",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, vervolg, deel 1",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000397",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, vervolg, deel twee",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000398",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, supplement, deel 1",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000399",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, supplement, deel 2",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000400",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, verzamelingen, deel 1",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000401",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, verzamelingen, deel 2",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000402",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, overige boeken, deel 1",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000403",
+   "collection": "japanese-prints",
+   "title": "De wassende maan, overige boeken, deel 2",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1008000464",
+   "collection": "japanese-prints",
+   "title": "Sketches of Kyōsai",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000392",
+   "collection": "hokusai",
+   "title": "New Year's Day at the Ogiya Seiro (Yoshiwara yūkaku no kei) 吉原遊郭の景",
+   "why": "a plain book cover"
+  },
+  {
+   "key": "C1020000616",
+   "collection": "hokusai",
+   "title": "Honderd gezichten op de berg Fuji - deel drie",
+   "why": "a plain book cover"
   }
  ]
 }
