@@ -146,6 +146,20 @@
    "collection": "jonston",
    "was": "Slender water snake",
    "title": "Skeleton of a snake (Natrix)"
+  },
+  {
+   "key": "C1070000071",
+   "collection": "dungeons-and-maps",
+   "was": "The catacombs of Rome",
+   "title": "The catacombs of Paris"
+  },
+  {
+   "key": "C1070000160",
+   "collection": "dungeons-and-maps",
+   "was": "A torture room",
+   "title": "A table of musical instruments",
+   "was_group": "Prisons and traps",
+   "group": "Halls, taverns and temples"
   }
  ]
 }
