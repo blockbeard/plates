@@ -125,12 +125,19 @@ class CorrectedTitles(unittest.TestCase):
         with self.assertRaises(SystemExit):
             with_title({"key": "C1", "title": "Alpaca"}, self.FIX)
 
+    def test_a_wrong_group_is_replaced_and_stops_if_the_catalogue_changes(self):
+        fix = {"C1": {"was": "Boar", "title": "Bat", "was_group": "Pigs", "group": "Bats"}}
+        self.assertEqual(with_title({"key": "C1", "title": "Boar", "grp": "Pigs"}, fix)["grp"], "Bats")
+        with self.assertRaises(SystemExit):
+            with_title({"key": "C1", "title": "Boar", "grp": "Bears"}, fix)
+
     def test_the_list_is_well_formed(self):
         rows = json.load(open(os.path.join(ROOT, "catalogue", "titles.json")))["titles"]
         self.assertEqual(len(rows), len({r["key"] for r in rows}))
         for r in rows:
             self.assertRegex(r["key"], r"^C\d{10}$")
             self.assertTrue(r["title"] and r["collection"] and r["title"] != r["was"])
+            self.assertEqual("group" in r, "was_group" in r)
             self.assertIsNone(NUDITY.search(r["title"]) or EXPLICIT.search(r["title"]))
 
 

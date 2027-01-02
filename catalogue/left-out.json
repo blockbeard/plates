@@ -1,5 +1,5 @@
 {
- "_about": "Images left out of the site by eye, though their rights are fine: notebook covers, blank pages, pages that are mostly writing. apelles keeps them. Keyed by apelles key (C + image id); export.py holds each one and lists it in withheld.json with the reason.",
+ "_about": "Images left out of the site by eye, though their rights are fine: notebook covers, blank pages, pages that are mostly writing, modern colourings, files enlarged with AI. apelles keeps them. Keyed by apelles key (C + image id); export.py holds each one and lists it in withheld.json with the reason.",
  "images": [
   {
    "key": "C1029000026",
@@ -1848,6 +1848,84 @@
    "collection": "hj-ford",
    "title": "The Blue Fairy Book-0353",
    "why": "a page of text, with no picture"
+  },
+  {
+   "key": "C1045000034",
+   "collection": "dictionnaire-infernal",
+   "title": "Astaroth colorida",
+   "why": "a modern colouring of a print we have uncoloured"
+  },
+  {
+   "key": "C1027000068",
+   "collection": "dore",
+   "title": "Paolo and Francesca da Rimini-topaz-high fidelity v2-3x",
+   "why": "enlarged with AI"
+  },
+  {
+   "key": "C1027000757",
+   "collection": "dore",
+   "title": "La marche des chevaliers Gustave Doré-topaz-high fidelity v2-2x",
+   "why": "enlarged with AI"
+  },
+  {
+   "key": "C1027000974",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f17",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027000975",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f18",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027000976",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f19",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001020",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f20",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001021",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f21",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001022",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f22",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001023",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f23",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001024",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f24",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001025",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f25",
+   "why": "a contents page, with no picture"
+  },
+  {
+   "key": "C1027001026",
+   "collection": "dore",
+   "title": "Bpt6k10470488 f26",
+   "why": "a contents page, with no picture"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "_about": "Titles corrected by eye where the one on Wikimedia Commons names the wrong thing. export.py uses these instead of the catalogue's. 'was' is the title it replaces: if the catalogue's ever changes, the export stops so that someone looks again. Keyed by apelles key (C + image id).",
+ "_about": "Titles corrected by eye where the one on Wikimedia Commons names the wrong thing. export.py uses these instead of the catalogue's. 'was' is the title it replaces: if the catalogue's ever changes, the export stops so that someone looks again. A picture in the wrong group can have 'group' and 'was_group' too. Keyed by apelles key (C + image id).",
  "titles": [
   {
    "key": "C1048000042",
@@ -126,6 +126,26 @@
    "collection": "gessner",
    "was": "Long-necked deer",
    "title": "Giraffe with its handler"
+  },
+  {
+   "key": "C1069000248",
+   "collection": "found-creatures",
+   "was": "A wild boar, 1780",
+   "title": "The Ternate bat, 1780",
+   "was_group": "Pigs and boars",
+   "group": "Bats"
+  },
+  {
+   "key": "C1055000287",
+   "collection": "jonston",
+   "was": "Two snakes",
+   "title": "Snake"
+  },
+  {
+   "key": "C1055000294",
+   "collection": "jonston",
+   "was": "Slender water snake",
+   "title": "Skeleton of a snake (Natrix)"
   }
  ]
 }

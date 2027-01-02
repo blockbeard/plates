@@ -158,6 +158,7 @@ def main():
     written = json.load(open(os.path.join(ROOT, "catalogue", "tags.json")))["tags"]
     titles = {x["key"]: x for x in json.load(open(os.path.join(ROOT, "catalogue", "titles.json")))["titles"]}
     rows = [with_title(with_tags(r, written), titles) for r in db.execute("select * from images order by collection, grp, seq")]
+    rows.sort(key=lambda r: (r["collection"], r["grp"] or ""))    # a picture moved to another group goes last in it
 
     out_dir = os.path.join(ROOT, "site", "data")
     os.makedirs(os.path.join(out_dir, "c"), exist_ok=True)
@@ -431,13 +432,18 @@ def with_tags(r, written):
 
 
 def with_title(r, titles):
-    """A catalogue row with its title corrected from catalogue/titles.json. Stops if the catalogue's
-    title isn't the one that was corrected, so a fix at the source is never hidden by an old one."""
+    """A catalogue row with its title, and its group if that's wrong too, corrected from
+    catalogue/titles.json. Stops if the catalogue doesn't have what was corrected, so a fix at the
+    source is never hidden by an old one."""
     fix = titles.get(r["key"])
     if fix:
         if r["title"] != fix["was"]:
             raise SystemExit(f"titles.json: {r['key']} is now called {r['title']!r}, not {fix['was']!r}: look again")
         r["title"] = fix["title"]
+        if "group" in fix:
+            if r["grp"] != fix["was_group"]:
+                raise SystemExit(f"titles.json: {r['key']} is now in {r['grp']!r}, not {fix['was_group']!r}: look again")
+            r["grp"] = fix["group"]
     return r
 
 
