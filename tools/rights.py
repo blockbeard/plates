@@ -61,12 +61,16 @@ def death_year(artist_dates: Optional[str]) -> Optional[int]:
 
 def years_in(date: Optional[str]) -> Optional[tuple]:
     """The first and last year a written date names: '1900 - 1936' -> (1900, 1936), '1881–86' ->
-    (1881, 1886), '1936' -> (1936, 1936). None without one. '1904-12' is a month, not a range."""
+    (1881, 1886), '1936' -> (1936, 1936). '1904-12' is a month, not a range. With no year at all, the
+    centuries it names: '18th–19th century' -> (1701, 1900). None without either."""
     text = date or ""
     years = [int(y) for y in re.findall(r"(?<!\d)(1\d{3}|20\d{2})(?!\d)", text)]
     for first, dash, end in re.findall(r"(?<!\d)(1\d{3}|20\d{2})\s*([–—/-])\s*(\d{2})(?!\d)", text):
         if int(end) > int(first[2:]) and (dash != "-" or int(end) > 12):
             years.append(int(first[:2] + end))
+    if not years and re.search(r"centur", text, re.I):
+        for n in re.findall(r"(?<!\d)(1\d|2[01])(?:st|th)", text):
+            years += [int(n) * 100 - 99, int(n) * 100]
     return (min(years), max(years)) if years else None
 
 
@@ -126,7 +130,7 @@ def classify(f: Facts, build_year: int) -> Verdict:
     year, assumed = f.year, ""
     if year is None:
         if last is not None and last > f.death_year:
-            year = last
+            year = f.span[0]
         else:
             year, assumed = f.death_year, " (year unknown: assumed the artist's death year)"
     published = f"published in {year}"

@@ -113,6 +113,9 @@ class Classify(unittest.TestCase):
         self.check(Facts(1861, None, "JP", "JP", (1936, 1936)), US_PROTECTED, 2032)
         self.check(Facts(1861, None, "GB", "GB", (1936, 1936)), US_PROTECTED, 2032)
         self.check(Facts(1861, None, "JP", "JP", (1840, 1850)), PD_BOTH)
+        self.check(Facts(1849, None, "JP", "JP", years_in("20th century.")), US_PROTECTED, 2096)    # a later copy
+        v = classify(Facts(1849, None, "JP", "JP", years_in("19th century")), Y)
+        self.assertEqual((v.status, v.reason), (PD_BOTH, "artist died in 1849; dated 1801 to 1900"))
 
     def test_japanese_artists_free_at_home_by_1996(self):
         self.check(Facts(1945, 1935, "JP", "JP"), PD_BOTH)
@@ -141,7 +144,8 @@ class YearsIn(unittest.TestCase):
         for text, want in (("1900 - 1936", (1900, 1936)), ("c. 1900 - c. 1945", (1900, 1945)), ("1881–86", (1881, 1886)),
                            ("1936", (1936, 1936)), ("1897-06", (1897, 1897)), ("1904-12", (1904, 1904)),
                            ("1925-36", (1925, 1936)), ("blade, dated 1525; mounting, 19th century", (1525, 1525)),
-                           ("19th century", None), ("", None), (None, None)):
+                           ("19th century", (1801, 1900)), ("18th–19th century", (1701, 1900)), ("20th century.", (1901, 2000)),
+                           ("late 19th century, before 1870", (1870, 1870)), ("undated", None), ("", None), (None, None)):
             self.assertEqual(years_in(text), want, text)
 
 
